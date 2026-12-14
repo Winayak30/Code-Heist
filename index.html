@@ -1,0 +1,2326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE CODE HEIST: Official Registration | GDG on Campus LNCTS</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Anton, Barlow Condensed, Pacifico, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Anton', 'Impact', 'sans-serif'],
+            condensed: ['Barlow Condensed', 'sans-serif'],
+            script: ['Pacifico', 'cursive'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            void: '#090314',
+            twilight: '#140729',
+            indigoDeep: '#240b44',
+            magenta: '#ff1e8a',
+            neonPink: '#ff4da6',
+            deepPink: '#d91674',
+            coral: '#ff6b35',
+            sunsetOrange: '#ff9e2c',
+            heistGold: '#ffe875',
+            warmGold: '#f5b82e',
+            creamGold: '#fff3b0',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #090314;
+      background-image:
+        radial-gradient(ellipse 85% 42% at 50% 0%, rgba(255, 30, 138, 0.24) 0%, rgba(36, 11, 68, 0.48) 50%, rgba(9, 3, 20, 1) 100%),
+        linear-gradient(180deg, #140729 0%, #090314 55%, #070210 100%);
+      color: #F8FAFC;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Poster Hero Title: THE CODE HEIST */
+    .heist-title {
+      font-family: 'Anton', Impact, sans-serif;
+      letter-spacing: 0.03em;
+      line-height: 0.92;
+      background: linear-gradient(180deg, #fff6cc 0%, #ffe875 45%, #f5b82e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter:
+        drop-shadow(0 4px 0 #1b0636)
+        drop-shadow(0 7px 0 #0d021c)
+        drop-shadow(0 0 22px rgba(255, 30, 138, 0.85));
+    }
+
+    .heist-code-tag {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      color: #ff4da6;
+      text-shadow:
+        0 3px 0 #1b0636,
+        0 0 14px #ff1e8a,
+        0 0 28px rgba(255, 30, 138, 0.85);
+    }
+
+    .script-subtitle {
+      font-family: 'Pacifico', cursive;
+      color: #ffffff;
+      text-shadow:
+        0 2px 10px rgba(255, 30, 138, 0.85),
+        0 4px 20px rgba(9, 3, 20, 0.95);
+    }
+
+    /* Skewed Pre-Registrations Open Now Ribbon */
+    .skew-ribbon {
+      transform: skewX(-11deg);
+      background: linear-gradient(135deg, rgba(16, 6, 34, 0.96) 0%, rgba(36, 11, 68, 0.95) 100%);
+      border: 2px solid #ffe875;
+      box-shadow:
+        0 0 0 2px rgba(255, 30, 138, 0.65),
+        0 0 26px rgba(255, 30, 138, 0.55),
+        inset 0 0 18px rgba(255, 30, 138, 0.22);
+    }
+    .skew-ribbon-inner {
+      transform: skewX(11deg);
+    }
+
+    /* Twilight Glassmorphism Card with Viewfinder Corner Brackets */
+    .heist-card {
+      position: relative;
+      background: rgba(18, 8, 38, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 30, 138, 0.42);
+      box-shadow:
+        0 14px 40px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 232, 117, 0.14);
+    }
+
+    /* Corner Viewfinder Brackets matching poster's QR box */
+    .corner-bracket {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .corner-tl {
+      top: -1px;
+      left: -1px;
+      border-top: 2.5px solid #ffe875;
+      border-left: 2.5px solid #ffe875;
+      border-top-left-radius: 10px;
+      box-shadow: -2px -2px 8px rgba(255, 30, 138, 0.45);
+    }
+    .corner-tr {
+      top: -1px;
+      right: -1px;
+      border-top: 2.5px solid #ffffff;
+      border-right: 2.5px solid #ffffff;
+      border-top-right-radius: 10px;
+      box-shadow: 2px -2px 8px rgba(255, 30, 138, 0.45);
+    }
+    .corner-bl {
+      bottom: -1px;
+      left: -1px;
+      border-bottom: 2.5px solid #ffffff;
+      border-left: 2.5px solid #ffffff;
+      border-bottom-left-radius: 10px;
+      box-shadow: -2px 2px 8px rgba(255, 30, 138, 0.45);
+    }
+    .corner-br {
+      bottom: -1px;
+      right: -1px;
+      border-bottom: 2.5px solid #ffe875;
+      border-right: 2.5px solid #ffe875;
+      border-bottom-right-radius: 10px;
+      box-shadow: 2px 2px 8px rgba(255, 30, 138, 0.45);
+    }
+
+    /* Dark Synthwave Form Controls */
+    .heist-input {
+      background-color: rgba(10, 4, 24, 0.92);
+      border: 1px solid rgba(255, 77, 166, 0.36);
+      color: #ffffff;
+      transition: all 0.18s ease;
+    }
+    .heist-input::placeholder {
+      color: rgba(203, 213, 225, 0.42);
+    }
+    .heist-input:focus {
+      outline: none;
+      border-color: #ffe875;
+      box-shadow: 0 0 0 3px rgba(255, 30, 138, 0.25), 0 0 16px rgba(255, 232, 117, 0.2);
+    }
+    .heist-input option {
+      background-color: #140729;
+      color: #ffffff;
+    }
+
+    /* Primary Heist CTA Button */
+    .heist-cta-btn {
+      background: linear-gradient(135deg, #ff1e8a 0%, #d91674 52%, #ff6b35 100%);
+      border: 1.5px solid #ffe875;
+      box-shadow:
+        0 0 22px rgba(255, 30, 138, 0.55),
+        inset 0 1px 0 rgba(255, 243, 176, 0.5);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .heist-cta-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+      box-shadow:
+        0 0 30px rgba(255, 30, 138, 0.8),
+        0 0 14px rgba(255, 232, 117, 0.45);
+    }
+
+    /* Custom Scrollbar */
+    pre::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    pre::-webkit-scrollbar-track {
+      background: rgba(9, 3, 20, 0.8);
+      border-radius: 4px;
+    }
+    pre::-webkit-scrollbar-thumb {
+      background: rgba(255, 30, 138, 0.5);
+      border-radius: 4px;
+    }
+
+    @media print {
+      body { background: #090314 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      header, #wizardProgressSection, #codeHeistWizardForm, footer, .no-print { display: none !important; }
+      #crewPassSection { display: block !important; box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#ff1e8a] selection:text-white">
+
+  <!-- =======================================================================
+       VICE CITY / SYNTHWAVE HEIST POSTER HERO
+       ======================================================================= -->
+  <header class="relative overflow-hidden border-b border-[#ff1e8a]/40 bg-[#090314]">
+
+    <!-- Custom Inline SVG Synthwave Horizon Artwork -->
+    <div class="absolute inset-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
+      <svg class="w-full h-full object-cover" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <!-- Twilight Sky Gradient -->
+          <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#090314" />
+            <stop offset="30%" stop-color="#240b44" />
+            <stop offset="60%" stop-color="#8b1462" />
+            <stop offset="82%" stop-color="#ff1e8a" />
+            <stop offset="100%" stop-color="#ff6b35" />
+          </linearGradient>
+
+          <!-- Striped Synthwave Sunset Orb Gradient -->
+          <linearGradient id="sunGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#fff3b0" />
+            <stop offset="38%" stop-color="#ffe875" />
+            <stop offset="72%" stop-color="#ff9e2c" />
+            <stop offset="100%" stop-color="#ff1e8a" />
+          </linearGradient>
+
+          <!-- Cutout Mask for Synthwave Sun Stripes -->
+          <mask id="sunStripeMask">
+            <rect x="0" y="0" width="1440" height="560" fill="white" />
+            <rect x="520" y="285" width="400" height="4" fill="black" />
+            <rect x="520" y="300" width="400" height="5" fill="black" />
+            <rect x="520" y="317" width="400" height="6" fill="black" />
+            <rect x="520" y="335" width="400" height="8" fill="black" />
+            <rect x="520" y="355" width="400" height="10" fill="black" />
+            <rect x="520" y="377" width="400" height="12" fill="black" />
+          </mask>
+
+          <!-- Water Reflection Gradient -->
+          <linearGradient id="waterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#2b0849" />
+            <stop offset="35%" stop-color="#140729" />
+            <stop offset="100%" stop-color="#090314" />
+          </linearGradient>
+
+          <!-- Helicopter Searchlight Beam -->
+          <linearGradient id="beamGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#fff3b0" stop-opacity="0.65" />
+            <stop offset="55%" stop-color="#ff4da6" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#ff1e8a" stop-opacity="0" />
+          </linearGradient>
+
+          <!-- Neon Glow Filter -->
+          <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="4" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- Sky Backdrop -->
+        <rect width="1440" height="415" fill="url(#skyGrad)" />
+
+        <!-- Twinkling Stars -->
+        <g fill="#fff3b0" opacity="0.55">
+          <circle cx="140" cy="48" r="1.3" />
+          <circle cx="290" cy="82" r="1" />
+          <circle cx="430" cy="36" r="1.5" />
+          <circle cx="990" cy="44" r="1.4" />
+          <circle cx="1150" cy="76" r="1.1" />
+          <circle cx="1310" cy="38" r="1.5" />
+          <circle cx="840" cy="28" r="1" />
+          <circle cx="560" cy="64" r="1.2" />
+        </g>
+
+        <!-- Golden Striped Setting Sun -->
+        <circle cx="720" cy="290" r="144" fill="url(#sunGrad)" mask="url(#sunStripeMask)" opacity="0.92" />
+
+        <!-- Helicopter Silhouette & Searchlight Beam -->
+        <g transform="translate(1150, 62)">
+          <polygon points="18,22 -55,195 38,195" fill="url(#beamGrad)" />
+          <ellipse cx="26" cy="18" rx="22" ry="9" fill="#0d031c" />
+          <polygon points="44,16 86,12 86,17 44,21" fill="#0d031c" />
+          <polygon points="82,6 89,6 87,22 81,22" fill="#0d031c" />
+          <rect x="-12" y="5" width="76" height="2.2" rx="1" fill="#0d031c" />
+          <rect x="24" y="6" width="3" height="5" fill="#0d031c" />
+          <path d="M12,26 L10,32 M36,26 L38,32 M4,32 L44,32" stroke="#0d031c" stroke-width="2" fill="none" />
+          <circle cx="18" cy="23" r="2.8" fill="#fff3b0" filter="url(#neonGlow)" />
+        </g>
+
+        <!-- Downtown Skyline Silhouette -->
+        <g fill="#120526">
+          <rect x="190" y="335" width="34" height="80" />
+          <rect x="230" y="310" width="42" height="105" />
+          <rect x="280" y="345" width="36" height="70" />
+          <rect x="330" y="295" width="48" height="120" />
+          <rect x="385" y="320" width="38" height="95" />
+          <rect x="435" y="278" width="46" height="137" />
+          <rect x="490" y="328" width="40" height="87" />
+          <rect x="545" y="305" width="36" height="110" />
+          <rect x="850" y="302" width="44" height="113" />
+          <rect x="902" y="265" width="52" height="150" />
+          <rect x="923" y="242" width="10" height="25" />
+          <rect x="962" y="290" width="46" height="125" />
+          <rect x="1015" y="315" width="42" height="100" />
+        </g>
+
+        <!-- Right-Side Neon 'LNCTS' Rooftop Building -->
+        <g transform="translate(1070, 300)">
+          <rect x="0" y="18" width="175" height="97" rx="3" fill="#170733" stroke="#ff4da6" stroke-width="1.5" />
+          <g fill="#4285F4" opacity="0.45">
+            <rect x="12" y="34" width="28" height="14" rx="1" />
+            <rect x="48" y="34" width="28" height="14" rx="1" />
+            <rect x="84" y="34" width="28" height="14" rx="1" />
+            <rect x="120" y="34" width="28" height="14" rx="1" />
+            <rect x="12" y="56" width="28" height="14" rx="1" />
+            <rect x="48" y="56" width="28" height="14" rx="1" />
+            <rect x="84" y="56" width="28" height="14" rx="1" />
+            <rect x="120" y="56" width="28" height="14" rx="1" />
+          </g>
+          <rect x="26" y="0" width="96" height="22" rx="3" fill="#090314" stroke="#ff1e8a" stroke-width="1.5" filter="url(#neonGlow)" />
+          <text x="74" y="16" text-anchor="middle" fill="#ffe875" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="15" letter-spacing="2">
+            LNCTS
+          </text>
+        </g>
+
+        <!-- Horizon Water & Shimmering Neon Reflections -->
+        <rect x="0" y="415" width="1440" height="145" fill="url(#waterGrad)" />
+        <line x1="0" y1="415" x2="1440" y2="415" stroke="#ff4da6" stroke-width="2" opacity="0.85" />
+        <g fill="#ff9e2c" opacity="0.45">
+          <rect x="630" y="424" width="180" height="3" rx="1.5" />
+          <rect x="650" y="434" width="140" height="2.5" rx="1.2" />
+          <rect x="615" y="445" width="210" height="3" rx="1.5" />
+          <rect x="665" y="458" width="110" height="2" rx="1" />
+          <rect x="640" y="472" width="160" height="2.5" rx="1.2" />
+        </g>
+        <g fill="#ff1e8a" opacity="0.35">
+          <rect x="1085" y="426" width="120" height="2.5" rx="1" />
+          <rect x="1100" y="440" width="90" height="2" rx="1" />
+          <rect x="240" y="432" width="110" height="2" rx="1" />
+        </g>
+
+        <!-- Cyberpunk Sports Car Silhouette (Bottom-Left Waterfront) -->
+        <g transform="translate(155, 438)">
+          <!-- Underglow -->
+          <ellipse cx="120" cy="48" rx="115" ry="7" fill="#ff1e8a" opacity="0.45" filter="url(#neonGlow)" />
+          <!-- Sleek Wedge Chassis -->
+          <path d="M12,38 L38,20 L95,12 L162,13 L216,24 L236,34 L232,44 L10,44 Z" fill="#0d031e" stroke="#ff4da6" stroke-width="1.3" />
+          <!-- Rear Spoiler -->
+          <path d="M16,22 L8,13 L34,13 L30,21 Z" fill="#090314" stroke="#ffe875" stroke-width="1" />
+          <!-- Tinted Cabin Glass -->
+          <path d="M84,15 L148,15 L182,24 L76,24 Z" fill="#240b44" stroke="#7dd3fc" stroke-width="0.9" />
+          <!-- Neon Tail Light Bar -->
+          <path d="M16,31 L56,31 L62,27" stroke="#ff1e8a" stroke-width="3" stroke-linecap="round" fill="none" filter="url(#neonGlow)" />
+          <line x1="18" y1="35" x2="52" y2="35" stroke="#ffe875" stroke-width="1.5" />
+          <!-- Wheels -->
+          <circle cx="58" cy="43" r="13" fill="#070210" stroke="#ff4da6" stroke-width="1.5" />
+          <circle cx="58" cy="43" r="6" fill="#1b0636" stroke="#ffe875" stroke-width="1" />
+          <circle cx="186" cy="43" r="13" fill="#070210" stroke="#ff4da6" stroke-width="1.5" />
+          <circle cx="186" cy="43" r="6" fill="#1b0636" stroke="#ffe875" stroke-width="1" />
+        </g>
+
+        <!-- Left Palm Tree Silhouette -->
+        <g fill="#080212">
+          <path d="M55,560 Q72,375 95,185 L106,187 Q86,375 72,560 Z" />
+          <path d="M98,187 Q45,150 5,180 Q48,167 94,193 Z" />
+          <path d="M99,185 Q55,120 15,127 Q58,137 95,189 Z" />
+          <path d="M101,185 Q95,110 62,87 Q88,123 98,187 Z" />
+          <path d="M102,186 Q145,117 185,129 Q142,137 104,189 Z" />
+          <path d="M102,188 Q158,157 195,190 Q152,173 102,192 Z" />
+        </g>
+
+        <!-- Right Palm Tree Silhouette -->
+        <g fill="#080212">
+          <path d="M1385,560 Q1365,385 1340,210 L1330,212 Q1352,385 1368,560 Z" />
+          <path d="M1336,212 Q1388,177 1430,203 Q1385,191 1340,217 Z" />
+          <path d="M1335,210 Q1378,147 1418,153 Q1376,163 1338,214 Z" />
+          <path d="M1333,210 Q1338,137 1370,115 Q1345,150 1336,212 Z" />
+          <path d="M1332,211 Q1288,143 1248,155 Q1290,163 1330,214 Z" />
+          <path d="M1332,213 Q1278,183 1242,213 Q1284,197 1332,217 Z" />
+        </g>
+      </svg>
+      <div class="absolute inset-0 bg-gradient-to-b from-[#090314]/55 via-[#090314]/25 to-[#090314]"></div>
+    </div>
+
+    <!-- Hero Foreground Content -->
+    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-8 sm:pt-7 sm:pb-10 text-center">
+
+      <!-- Top Brand Bar: 4-Color GDG '<>' Emblem | Google Developer Groups on Campus • LNCTS -->
+      <div class="inline-flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 px-4 py-2 rounded-full bg-[#090314]/85 border border-white/15 backdrop-blur-md">
+        <svg class="w-7 h-5 shrink-0" viewBox="0 0 44 28" fill="none" aria-hidden="true">
+          <path d="M16 4L5 14" stroke="#4285F4" stroke-width="4.5" stroke-linecap="round" />
+          <path d="M5 14L16 24" stroke="#EA4335" stroke-width="4.5" stroke-linecap="round" />
+          <path d="M28 4L39 14" stroke="#34A853" stroke-width="4.5" stroke-linecap="round" />
+          <path d="M39 14L28 24" stroke="#FBBC04" stroke-width="4.5" stroke-linecap="round" />
+        </svg>
+        <span class="h-4 w-[1px] bg-white/25 hidden sm:inline-block"></span>
+        <span class="text-xs sm:text-sm font-semibold tracking-wide text-white">
+          Google Developer Groups on Campus <span class="text-[#ffe875] mx-1">•</span> <span class="text-[#7dd3fc] font-bold">LNCTS</span>
+        </span>
+      </div>
+
+      <!-- Wide-Tracked PRESENTS -->
+      <p class="mt-3 text-[11px] sm:text-xs font-condensed font-bold uppercase tracking-[0.45em] text-white/90">
+        PRESENTS
+      </p>
+
+      <!-- Main Poster Lockup: THE CODE </> HEIST -->
+      <div class="mt-1 sm:mt-2 flex flex-col items-center">
+        <div class="relative inline-block">
+          <span class="block font-display text-2xl sm:text-3xl md:text-4xl text-[#ffe875] tracking-wider -mb-1 sm:-mb-2 drop-shadow-[0_3px_0_#140729]">
+            THE
+          </span>
+          <div class="flex items-center justify-center gap-1 sm:gap-2">
+            <h1 class="heist-title text-6xl sm:text-7xl md:text-8xl uppercase select-none">
+              CODE
+            </h1>
+            <span class="heist-code-tag text-4xl sm:text-5xl md:text-6xl select-none" aria-hidden="true">
+              &lt;/&gt;
+            </span>
+          </div>
+          <div class="heist-title text-6xl sm:text-7xl md:text-8xl uppercase -mt-1 sm:-mt-2 select-none">
+            HEIST
+          </div>
+        </div>
+
+        <!-- White Brush-Script Subtitle -->
+        <p class="script-subtitle text-xl sm:text-2xl md:text-3xl -mt-1 sm:-mt-2">
+          Not Your Ordinary Hackathon
+        </p>
+
+        <!-- Skewed Neon-Pink & Gold Ribbon: REGISTRATIONS OPEN NOW -->
+        <div class="mt-5">
+          <div class="skew-ribbon px-6 sm:px-9 py-2.5 sm:py-3 rounded-md inline-block">
+            <div class="skew-ribbon-inner text-center">
+              <span class="block font-condensed font-extrabold italic text-xs sm:text-sm tracking-[0.18em] text-white uppercase">
+                REGISTRATIONS
+              </span>
+              <span class="block font-display text-2xl sm:text-3xl tracking-wider text-[#ff1e8a] drop-shadow-[0_0_12px_rgba(255,30,138,0.85)] uppercase leading-none mt-0.5">
+                OPEN NOW
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Motto Strip: PATCH. TEST. RACE. -->
+        <div class="mt-5 space-y-2.5">
+          <p class="font-condensed font-extrabold italic text-lg sm:text-xl tracking-[0.16em] text-white uppercase drop-shadow-[0_2px_10px_rgba(255,30,138,0.7)]">
+            PATCH. <span class="text-[#ffe875]">TEST.</span> RACE.
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-5 text-[11px] sm:text-xs font-condensed font-bold tracking-[0.2em] text-white/90 uppercase">
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-[#ff4da6]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              COMING SOON
+            </span>
+            <span class="text-white/35">|</span>
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-[#ff1e8a] drop-shadow-[0_0_6px_#ff1e8a]" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/>
+              </svg>
+              LNCTS, BHOPAL
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       MAIN PRE-REGISTRATION WORKSPACE
+       ======================================================================= -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-10 space-y-7">
+
+    <!-- EXACT PAGE 1 EVENT BRIEFING BANNER -->
+    <section class="heist-card rounded-xl p-5 sm:p-7 space-y-4 border-[#ff1e8a]/60">
+      <span class="corner-bracket corner-tl"></span>
+      <span class="corner-bracket corner-tr"></span>
+      <span class="corner-bracket corner-bl"></span>
+      <span class="corner-bracket corner-br"></span>
+
+      <!-- System Instability Warning Badge -->
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#2b0614] border border-[#ff1e8a] shadow-[0_0_16px_rgba(255,30,138,0.4)]">
+        <span class="text-xs sm:text-sm font-mono font-semibold text-[#ffe875]">
+          Warning: System instability detected across campus. 🔴
+        </span>
+      </div>
+
+      <!-- Format Pitch -->
+      <div class="space-y-1.5">
+        <p class="text-sm sm:text-base text-slate-100 leading-relaxed">
+          GDG on Campus LNCTS is planning a brand-new, high-energy competitive format:
+          <strong class="text-[#ffe875] font-semibold">The Code Heist — Bug Bounty Checkpoint Race.</strong>
+        </p>
+        <p class="font-condensed font-extrabold uppercase tracking-wider text-base sm:text-lg text-[#ff4da6] pt-1">
+          What’s the format?
+        </p>
+      </div>
+
+      <!-- 3 Format Highlights -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+        <div class="p-3.5 rounded-lg bg-[#090314]/85 border border-white/10 space-y-1">
+          <span class="inline-block font-mono text-[10px] font-bold uppercase tracking-widest text-[#ffe875]">01 // CHECKPOINTS</span>
+          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+            <strong class="text-white">No boring lectures:</strong> Just you, a broken full-stack app, and 10 sequential bug checkpoints to fix.
+          </p>
+        </div>
+
+        <div class="p-3.5 rounded-lg bg-[#090314]/85 border border-white/10 space-y-1">
+          <span class="inline-block font-mono text-[10px] font-bold uppercase tracking-widest text-[#7dd3fc]">02 // LIVE RADAR</span>
+          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+            <strong class="text-white">Live Seminar Hall Map:</strong> Watch your team's avatar climb the interactive progression map in real time on the big screen.
+          </p>
+        </div>
+
+        <div class="p-3.5 rounded-lg bg-[#090314]/85 border border-white/10 space-y-1">
+          <span class="inline-block font-mono text-[10px] font-bold uppercase tracking-widest text-[#ff4da6]">03 // HACKER COINS</span>
+          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+            <strong class="text-white">Tactical Sabotage:</strong> Solve bugs fast to earn Hacker Coins and deploy debuffs against rival squads—or buy a Firewall Shield to defend yourself.
+          </p>
+        </div>
+      </div>
+
+      <!-- Official Registration Bounty Callout -->
+      <div class="p-3.5 sm:p-4 rounded-lg bg-gradient-to-r from-[#ff1e8a]/20 via-[#240b44]/80 to-[#ff6b35]/20 border border-[#ffe875]/60 flex items-start gap-3">
+        <span class="text-lg shrink-0" aria-hidden="true">⚡</span>
+        <p class="text-xs sm:text-sm text-white leading-relaxed">
+          Complete your official 2–3 member squad registration for <strong class="text-[#ffe875] font-bold">The Code Heist</strong> to provision your private GitHub repository, seed your Firebase RTDB arena node, and unlock <strong class="text-[#ffe875] font-bold">+100 starting Hacker Coins</strong>!
+        </p>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         OFFICIAL HEIST CREW PASS (Shown after successful submission)
+         ===================================================================== -->
+    <section id="crewPassSection" class="hidden heist-card rounded-xl p-6 sm:p-8 border-2 border-[#ffe875] shadow-[0_0_40px_rgba(255,30,138,0.45)] space-y-6">
+      <span class="corner-bracket corner-tl"></span>
+      <span class="corner-bracket corner-tr"></span>
+      <span class="corner-bracket corner-bl"></span>
+      <span class="corner-bracket corner-br"></span>
+
+      <!-- Pass Header -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#ff1e8a]/40">
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#34A853]/20 border border-[#34A853]/70 text-[#86efac] text-xs font-mono font-bold">
+              <span class="w-2 h-2 rounded-full bg-[#34A853] animate-pulse"></span>
+              OFFICIAL REGISTRATION CONFIRMED
+            </div>
+            <span id="sheetSyncStatusPill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-slate-200 text-xs font-mono">
+              SAVED LOCALLY
+            </span>
+          </div>
+          <h2 class="font-display text-3xl sm:text-4xl tracking-wider uppercase text-white">
+            OFFICIAL HEIST CREW PASS
+          </h2>
+          <p class="text-xs sm:text-sm font-mono text-[#ffe875] font-bold">
+            🪙 +100 STARTING HACKER COINS CREDITED TO YOUR SQUAD
+          </p>
+        </div>
+
+        <!-- Pass ID & Copy Controls -->
+        <div class="p-4 rounded-lg bg-[#090314]/95 border border-[#ffe875]/70 text-left sm:text-right shrink-0">
+          <span class="block text-[10px] font-mono uppercase tracking-widest text-[#ff4da6]">HEIST PASS ID</span>
+          <span id="crewPassIdText" class="block text-xl sm:text-2xl font-mono font-bold text-[#ffe875] mt-0.5">GDG-HEIST-000000</span>
+          <div class="mt-2.5 flex sm:justify-end gap-2 no-print">
+            <button
+              type="button"
+              id="copyCrewPassIdBtn"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#ff1e8a]/25 hover:bg-[#ff1e8a]/40 border border-[#ff1e8a] text-xs font-mono font-semibold text-white transition"
+            >
+              <svg class="w-3.5 h-3.5 text-[#ffe875]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span>Copy Pass ID</span>
+            </button>
+            <button
+              type="button"
+              id="printCrewPassBtn"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-mono font-semibold text-slate-200 transition"
+            >
+              Print
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pass Details Grid -->
+      <div id="crewPassDetailsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs sm:text-sm">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Pass Footer -->
+      <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 no-print">
+        <p class="text-xs text-slate-400">
+          Screenshot or copy your Pass ID for live venue check-in &amp; +100 Hacker Coins at LNCTS, Bhopal.
+        </p>
+        <button
+          type="button"
+          id="registerAnotherBtn"
+          class="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-[#ffe875] hover:bg-[#fff3b0] text-[#090314] text-xs font-mono font-bold uppercase tracking-wider transition"
+        >
+          + Register Another Operative
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3-STEP WIZARD PROGRESS STEPPER
+         ===================================================================== -->
+    <section id="wizardProgressSection" class="heist-card rounded-xl p-4 sm:p-5">
+      <span class="corner-bracket corner-tl" style="width: 11px; height: 11px;"></span>
+      <span class="corner-bracket corner-tr" style="width: 11px; height: 11px;"></span>
+      <span class="corner-bracket corner-bl" style="width: 11px; height: 11px;"></span>
+      <span class="corner-bracket corner-br" style="width: 11px; height: 11px;"></span>
+
+      <div class="flex items-center justify-between mb-3">
+        <span id="wizardStepIndicatorText" class="font-mono text-xs font-bold uppercase tracking-wider text-[#ffe875]">
+          STEP 1 OF 3 · TEAM IDENTITY &amp; ARENA SETUP
+        </span>
+        <span id="wizardPercentText" class="font-mono text-xs font-bold text-[#ff4da6]">33%</span>
+      </div>
+
+      <!-- Neon Progress Bar -->
+      <div class="w-full h-2 rounded-full bg-[#090314] border border-white/10 overflow-hidden mb-4">
+        <div
+          id="wizardProgressBar"
+          class="h-full bg-gradient-to-r from-[#ff1e8a] via-[#ff6b35] to-[#ffe875] transition-all duration-300"
+          style="width: 33.33%"
+        ></div>
+      </div>
+
+      <!-- Clickable Step Pills -->
+      <div class="grid grid-cols-3 gap-2 sm:gap-3">
+        <button
+          type="button"
+          data-step-nav="1"
+          class="step-pill p-2.5 rounded-lg border text-left transition flex items-center gap-2 bg-[#ff1e8a]/20 border-[#ffe875] text-white"
+        >
+          <span class="w-6 h-6 rounded-full bg-[#ffe875] text-[#090314] font-mono text-xs font-extrabold flex items-center justify-center shrink-0">1</span>
+          <span class="text-[11px] sm:text-xs font-condensed font-bold uppercase tracking-wider truncate">Team &amp; Arena</span>
+        </button>
+
+        <button
+          type="button"
+          data-step-nav="2"
+          class="step-pill p-2.5 rounded-lg border text-left transition flex items-center gap-2 bg-[#090314]/70 border-white/15 text-slate-400"
+        >
+          <span class="w-6 h-6 rounded-full bg-white/10 text-slate-300 font-mono text-xs font-extrabold flex items-center justify-center shrink-0">2</span>
+          <span class="text-[11px] sm:text-xs font-condensed font-bold uppercase tracking-wider truncate">Team Leader</span>
+        </button>
+
+        <button
+          type="button"
+          data-step-nav="3"
+          class="step-pill p-2.5 rounded-lg border text-left transition flex items-center gap-2 bg-[#090314]/70 border-white/15 text-slate-400"
+        >
+          <span class="w-6 h-6 rounded-full bg-white/10 text-slate-300 font-mono text-xs font-extrabold flex items-center justify-center shrink-0">3</span>
+          <span class="text-[11px] sm:text-xs font-condensed font-bold uppercase tracking-wider truncate">Squad Roster</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3-STEP INTERACTIVE WIZARD FORM
+         ===================================================================== -->
+    <form id="codeHeistWizardForm" novalidate class="space-y-6">
+
+      <!-- ===================================================================
+           STEP 1 — TEAM IDENTITY & ARENA SETUP (Maps Directly to Firebase RTDB)
+           =================================================================== -->
+      <section id="wizardStep1" class="heist-card rounded-xl p-5 sm:p-7 space-y-6">
+        <span class="corner-bracket corner-tl"></span>
+        <span class="corner-bracket corner-tr"></span>
+        <span class="corner-bracket corner-bl"></span>
+        <span class="corner-bracket corner-br"></span>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3.5">
+          <div class="flex items-center gap-3">
+            <span class="px-2.5 py-1 rounded bg-[#ff1e8a]/25 border border-[#ff1e8a] font-mono text-xs font-bold text-[#ffe875]">
+              STEP 01
+            </span>
+            <h2 class="font-condensed font-extrabold text-xl sm:text-2xl tracking-wide uppercase text-white">
+              Team Identity &amp; Arena Setup
+            </h2>
+          </div>
+          <span class="text-[11px] font-mono text-[#7dd3fc]">FIREBASE RTDB /TEAMS NODE</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+          <!-- 1. Team Name (Required, max 18 chars) -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label for="teamName" class="block text-xs sm:text-sm font-semibold text-slate-100">
+                Team Name <span class="text-[#ff1e8a]">*</span>
+              </label>
+              <span id="teamNameCounter" class="text-[11px] font-mono text-slate-400">0 / 18</span>
+            </div>
+            <input
+              type="text"
+              id="teamName"
+              name="teamName"
+              maxlength="18"
+              placeholder="e.g. Byte Bandits"
+              autocomplete="off"
+              class="heist-input w-full px-3.5 py-2.5 rounded-lg text-sm"
+            />
+            <p class="text-[11px] text-slate-400">Displays on the live projector leaderboard &amp; checkpoint map (max 18 chars).</p>
+            <p id="teamNameError" class="hidden text-xs font-medium text-[#ff4da6]"></p>
+          </div>
+
+          <!-- 2. Team Tag / 3-Letter Callsign (Required) -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label for="teamTag" class="block text-xs sm:text-sm font-semibold text-slate-100">
+                Team Tag / 3-Letter Callsign <span class="text-[#ff1e8a]">*</span>
+              </label>
+              <span class="text-[11px] font-mono text-[#ffe875]">3 CHARS</span>
+            </div>
+            <input
+              type="text"
+              id="teamTag"
+              name="teamTag"
+              maxlength="3"
+              placeholder="e.g. ALP, SYN"
+              autocomplete="off"
+              class="heist-input w-full px-3.5 py-2.5 rounded-lg text-sm font-mono uppercase tracking-widest"
+            />
+            <p class="text-[11px] text-slate-400">Clean 3-letter identifier for compact seminar hall map badges.</p>
+            <p id="teamTagError" class="hidden text-xs font-medium text-[#ff4da6]"></p>
+          </div>
+
+          <!-- 3. Team Avatar / Color Preference (Optional Dropdown) -->
+          <div class="sm:col-span-2 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label for="teamAvatarColor" class="block text-xs sm:text-sm font-semibold text-slate-100">
+                Team Avatar / Color Preference
+              </label>
+              <span class="text-[11px] font-mono text-slate-400">OPTIONAL</span>
+            </div>
+            <select id="teamAvatarColor" name="teamAvatarColor" class="heist-input w-full px-3.5 py-2.5 rounded-lg text-sm">
+              <option value="Neon Magenta|#ff1e8a|⚡">⚡ Neon Magenta (#ff1e8a) — Arena Default</option>
+              <option value="Heist Gold|#ffe875|👑">👑 Heist Gold (#ffe875)</option>
+              <option value="Cyber Cyan|#38bdf8|🛰️">🛰️ Cyber Cyan (#38bdf8)</option>
+              <option value="Sunset Coral|#ff6b35|🔥">🔥 Sunset Coral (#ff6b35)</option>
+              <option value="Emerald Matrix|#34a853|👾">👾 Emerald Matrix (#34a853)</option>
+              <option value="Electric Violet|#a855f7|🔮">🔮 Electric Violet (#a855f7)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Live Seminar Hall Map Badge Preview -->
+        <div id="previewBadgeCard" class="p-4 rounded-lg bg-[#090314]/90 border border-[#ff1e8a]/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div
+              id="previewBadgeIcon"
+              class="w-11 h-11 rounded-lg flex items-center justify-center text-xl font-bold shrink-0 border"
+              style="background: rgba(255, 30, 138, 0.18); border-color: #ff1e8a; color: #ff1e8a;"
+            >
+              ⚡
+            </div>
+            <div>
+              <span class="block text-[10px] font-mono uppercase tracking-widest text-slate-400">
+                LIVE SEMINAR HALL MAP AVATAR PREVIEW
+              </span>
+              <div class="flex items-center gap-2 mt-0.5">
+                <span
+                  id="previewBadgeTag"
+                  class="px-2 py-0.5 rounded font-mono text-xs font-extrabold tracking-widest border"
+                  style="background: rgba(255, 30, 138, 0.2); border-color: #ff1e8a; color: #ffe875;"
+                >
+                  TAG
+                </span>
+                <span id="previewBadgeName" class="font-condensed font-extrabold text-lg tracking-wide text-white uppercase">
+                  YOUR TEAM NAME
+                </span>
+              </div>
+            </div>
+          </div>
+          <div class="text-left sm:text-right font-mono text-[11px] text-slate-300">
+            <span class="block text-[#ffe875] font-bold">CHECKPOINT 0 / 10</span>
+            <span id="previewBadgeStack" class="text-slate-400">Stack: Not selected</span>
+          </div>
+        </div>
+
+        <!-- 4. Preferred Debugging Tech Stack (Kept as-is) -->
+        <fieldset class="space-y-2.5 pt-1">
+          <legend class="text-xs sm:text-sm font-semibold text-white">
+            Which tech stack would you feel most comfortable debugging during the event? <span class="text-[#ff1e8a]">*</span>
+          </legend>
+          <div class="space-y-2.5">
+            <label class="flex items-center gap-3 p-3.5 rounded-lg bg-[#090314]/85 border border-white/15 hover:border-[#ffe875] cursor-pointer transition has-[:checked]:border-[#ffe875] has-[:checked]:bg-[#ff1e8a]/15">
+              <input
+                type="radio"
+                name="preferredStack"
+                value="React (Vite) + Node.js / Express (Modern JavaScript full-stack)"
+                class="w-4 h-4 accent-[#ff1e8a]"
+              />
+              <span class="text-xs sm:text-sm font-medium text-white">React (Vite) + Node.js / Express (Modern JavaScript full-stack)</span>
+            </label>
+
+            <label class="flex items-center gap-3 p-3.5 rounded-lg bg-[#090314]/85 border border-white/15 hover:border-[#ffe875] cursor-pointer transition has-[:checked]:border-[#ffe875] has-[:checked]:bg-[#ff1e8a]/15">
+              <input
+                type="radio"
+                name="preferredStack"
+                value="HTML / CSS / Vanilla JS + Node.js / Express (Lightweight web fundamentals)"
+                class="w-4 h-4 accent-[#ff1e8a]"
+              />
+              <span class="text-xs sm:text-sm font-medium text-white">HTML / CSS / Vanilla JS + Node.js / Express (Lightweight web fundamentals)</span>
+            </label>
+
+            <label class="flex items-center gap-3 p-3.5 rounded-lg bg-[#090314]/85 border border-white/15 hover:border-[#ffe875] cursor-pointer transition has-[:checked]:border-[#ffe875] has-[:checked]:bg-[#ff1e8a]/15">
+              <input
+                type="radio"
+                name="preferredStack"
+                value="Next.js (Full-Stack React) (Unified frontend & backend)"
+                class="w-4 h-4 accent-[#ff1e8a]"
+              />
+              <span class="text-xs sm:text-sm font-medium text-white">Next.js (Full-Stack React) (Unified frontend &amp; backend)</span>
+            </label>
+
+            <label class="flex items-center gap-3 p-3.5 rounded-lg bg-[#090314]/85 border border-white/15 hover:border-[#ffe875] cursor-pointer transition has-[:checked]:border-[#ffe875] has-[:checked]:bg-[#ff1e8a]/15">
+              <input
+                type="radio"
+                name="preferredStack"
+                value="Python (Flask / FastAPI) + HTML / JS (Python backend with web frontend)"
+                class="w-4 h-4 accent-[#ff1e8a]"
+              />
+              <span class="text-xs sm:text-sm font-medium text-white">Python (Flask / FastAPI) + HTML / JS (Python backend with web frontend)</span>
+            </label>
+
+            <label class="flex items-center gap-3 p-3.5 rounded-lg bg-[#090314]/85 border border-white/15 hover:border-[#ffe875] cursor-pointer transition has-[:checked]:border-[#ffe875] has-[:checked]:bg-[#ff1e8a]/15">
+              <input
+                type="radio"
+                name="preferredStack"
+                value="Any stack works — I'm here for the chaos!"
+                class="w-4 h-4 accent-[#ff1e8a]"
+              />
+              <span class="text-xs sm:text-sm font-medium text-white">Any stack works — I'm here for the chaos!</span>
+            </label>
+          </div>
+          <p id="preferredStackError" class="hidden text-xs font-medium text-[#ff4da6]"></p>
+        </fieldset>
+
+        <!-- Step 1 Navigation -->
+        <div class="pt-4 border-t border-white/10 flex items-center justify-end">
+          <button
+            type="button"
+            id="step1NextBtn"
+            class="heist-cta-btn w-full sm:w-auto px-7 py-3 rounded-lg font-condensed font-extrabold text-base sm:text-lg tracking-widest uppercase text-white flex items-center justify-center gap-2"
+          >
+            <span>NEXT: TEAM LEADER DETAILS</span>
+            <svg class="w-5 h-5 text-[#ffe875]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           STEP 2 — TEAM LEADER DETAILS (Primary Point of Contact)
+           =================================================================== -->
+      <section id="wizardStep2" class="hidden heist-card rounded-xl p-5 sm:p-7 space-y-6">
+        <span class="corner-bracket corner-tl"></span>
+        <span class="corner-bracket corner-tr"></span>
+        <span class="corner-bracket corner-bl"></span>
+        <span class="corner-bracket corner-br"></span>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3.5">
+          <div class="flex items-center gap-3">
+            <span class="px-2.5 py-1 rounded bg-[#ff1e8a]/25 border border-[#ff1e8a] font-mono text-xs font-bold text-[#ffe875]">
+              STEP 02
+            </span>
+            <h2 class="font-condensed font-extrabold text-xl sm:text-2xl tracking-wide uppercase text-white">
+              Team Leader Details (Primary Point of Contact)
+            </h2>
+          </div>
+          <span class="text-[11px] font-mono text-[#7dd3fc]">SQUAD LEAD · REPO OWNER</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+          <!-- 1. Full Name -->
+          <div class="space-y-1.5">
+            <label for="leaderName" class="block text-xs sm:text-sm font-semibold text-slate-100">
+              Full Name <span class="text-[#ff1e8a]">*</span>
+            </label>
+            <input
+              type="text"
+              id="leaderName"
+              name="leaderName"
+              placeholder="Team Leader full name"
+              autocomplete="off"
+              class="heist-input w-full px-3.5 py-2.5 rounded-lg text-sm"
+            />
+            <p id="leaderNameError" class="hidden text-xs font-medium text-[#ff4da6]"></p>
+          </div>
+
+          <!-- 2. Enrollment Number / Scholar ID -->
+          <div class="space-y-1.5">
+            <label for="leaderEnrollment" class="block text-xs sm:text-sm font-semibold text-slate-100">
+              Enrollment Number / Scholar ID <span class="text-[#ff1e8a]">*</span>
+            </label>
+            <input
+              type="text"
+              id="leaderEnrollment"
+              name="leaderEnrollment"
+              placeholder="e.g. 0157CS231001"
+              autocomplete="off"
+              class="heist-input w-full px-3.5 py-2.5 rounded-lg text-sm font-mono uppercase"
+            />
+            <p id="leaderEnrollmentError" class="hidden text-xs font-medium text-[#ff4da6]"></p>
+          </div>
+
+          <!-- 3. Branch & Year -->
+          <div class="space-y-1.5">
+            <label for="leaderBranch" class="block text-xs sm:text-sm font-semibold text-slate-100">
+              Branch <span class="text-[#ff1e8a]">*</span>
+            </label>
+            <select id="leaderBranch" name="leaderBranch" class="heist-input w-full px-3.5 py-2.5 rounded-lg text-sm">
+              <option value="">Select branch...</option>
+              <option value="CSE">CSE</option>
+              <option value="CSE - AIML">CSE - AIML</option>
+              <option value="CSE - Cyber Security">CSE - Cyber Security</option>
+              <option value="CSE - Data Science">CSE - Data Science</option>
+              <option value="IT">IT</option>
+              <option value="ECE">ECE</option>
+              <option value="Other">Other</option>
+            </select>
+            <p id="leaderBranchError" class="hidden text-xs font-medium text-[#ff4da6]"></p>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="leaderYear" class="block text-xs sm:text-sm font-semibold text-slate-100">
+              Year of Study <span class="text-[#ff1e8a]">*</span>
+            </label>
+            <select id="leaderYear" name="leaderYear" class="heist-input w-full px-3.5 py-2.5 rounded-lg text-sm">
+              <option value="">Select year...</option>
+              <option value="1st Year">1st Year</option>
+              <option value="2nd Year">2nd Year</option>
+              <option value="3rd Year">3rd Year</option>
+              <option value="4th Year">4th Year</option>
+            </select>
+            <p id="leaderYearError" class="hidden text-xs font-medium text-[#ff4da6]"></p>
+          </div>
+
+          <!-- 4. WhatsApp Number -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label for="leaderWhatsapp" class="block text-xs sm:text-sm font-semibold text-slate-100">
+                WhatsApp Number <span class="text-[#ff1e8a]">*</span>
+              </label>
+              <span id="leaderWhatsappTag" class="text-[11px] font-mono text-slate-400">10 DIGITS</span>
+            </div>
+            <div class="flex items-center">
+              <span class="px-3 py-2.5 rounded-l-lg bg-[#140729] border border-r-0 border-[#ff4da6]/35 text-xs font-mono text-[#ffe875]">
+                +91
+              </span>
+              <input
+                type="tel"
+                id="leaderWhatsapp"
+                name="leaderWhatsapp"
+                inputmode="numeric"
+                maxlength="16"
+                placeholder="10-digit WhatsApp number"
+                autocomplete="off"
+                class="heist-input w-full px-3.5 py-2.5 rounded-r-lg text-sm font-mono"
+              />
+            </div>
+            <p class="text-[11px] text-slate-400">For instant event-day repo links &amp; Sabotage Shop access.</p>
+            <p id="leaderWhatsappError" class="hidden text-xs font-medium text-[#ff4da6]"></p>
+          </div>
+
+          <!-- 5. Email Address -->
+          <div class="space-y-1.5">
+            <label for="leaderEmail" class="block text-xs sm:text-sm font-semibold text-slate-100">
+              Email Address <span class="text-[#ff1e8a]">*</span>
+            </label>
+            <input
+              type="email"
+              id="leaderEmail"
+              name="leaderEmail"
+              placeholder="leader@example.com"
+              autocomplete="off"
+              class="heist-input w-full px-3.5 py-2.5 rounded-lg text-sm"
+            />
+            <p class="text-[11px] text-slate-400">For calendar invite and official GDG on Campus certificates.</p>
+            <p id="leaderEmailError" class="hidden text-xs font-medium text-[#ff4da6]"></p>
+          </div>
+
+          <!-- 6. GitHub Username (Required for Collaborator REST API) -->
+          <div class="sm:col-span-2 space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="leaderGithub" class="block text-xs sm:text-sm font-semibold text-slate-100">
+                GitHub Username <span class="text-[#ff1e8a]">*</span>
+              </label>
+              <span id="leaderGithubPreview" class="text-[11px] font-mono text-[#7dd3fc]">github.com/username</span>
+            </div>
+            <div class="flex items-center">
+              <span class="px-3 py-2.5 rounded-l-lg bg-[#140729] border border-r-0 border-[#ff4da6]/35 text-xs font-mono text-[#ffe875]">
+                @
+              </span>
+              <input
+                type="text"
+                id="leaderGithub"
+                name="leaderGithub"
+                maxlength="39"
+                placeholder="exact-github-username (not email)"
+                autocomplete="off"
+                class="heist-input w-full px-3.5 py-2.5 rounded-r-lg text-sm font-mono"
+              />
+            </div>
+            <p class="text-[11px] text-slate-400">
+              Required to programmatically grant repository <code class="text-[#ffe875]">push</code> access via GitHub's Collaborator REST API.
+            </p>
+            <p id="leaderGithubError" class="hidden text-xs font-medium text-[#ff4da6]"></p>
+          </div>
+        </div>
+
+        <!-- Step 2 Navigation -->
+        <div class="pt-4 border-t border-white/10 flex flex-col-reverse sm:flex-row items-center justify-between gap-3">
+          <button
+            type="button"
+            id="step2BackBtn"
+            class="w-full sm:w-auto px-5 py-3 rounded-lg bg-white/10 hover:bg-white/15 border border-white/20 font-condensed font-bold text-base tracking-wider uppercase text-slate-200 transition"
+          >
+            ← Back to Team Setup
+          </button>
+
+          <button
+            type="button"
+            id="step2NextBtn"
+            class="heist-cta-btn w-full sm:w-auto px-7 py-3 rounded-lg font-condensed font-extrabold text-base sm:text-lg tracking-widest uppercase text-white flex items-center justify-center gap-2"
+          >
+            <span>NEXT: TEAMMATE 2 &amp; 3 DETAILS</span>
+            <svg class="w-5 h-5 text-[#ffe875]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           STEP 3 — TEAMMATE 2 & TEAMMATE 3 DETAILS (2–3 Member Squad Roster)
+           =================================================================== -->
+      <section id="wizardStep3" class="hidden heist-card rounded-xl p-5 sm:p-7 space-y-6">
+        <span class="corner-bracket corner-tl"></span>
+        <span class="corner-bracket corner-tr"></span>
+        <span class="corner-bracket corner-bl"></span>
+        <span class="corner-bracket corner-br"></span>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3.5">
+          <div class="flex items-center gap-3">
+            <span class="px-2.5 py-1 rounded bg-[#ff1e8a]/25 border border-[#ff1e8a] font-mono text-xs font-bold text-[#ffe875]">
+              STEP 03
+            </span>
+            <h2 class="font-condensed font-extrabold text-xl sm:text-2xl tracking-wide uppercase text-white">
+              Teammate 2 &amp; Teammate 3 Details
+            </h2>
+          </div>
+          <span class="text-[11px] font-mono text-[#7dd3fc]">2–3 MEMBER SQUAD · REPO COLLABORATORS</span>
+        </div>
+
+        <!-- TEAMMATE 2 (REQUIRED FOR 2–3 MEMBER SQUADS) -->
+        <div class="p-4 sm:p-5 rounded-lg bg-[#090314]/90 border border-[#ffe875]/55 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded bg-[#ffe875]/20 border border-[#ffe875]/70 font-mono text-[11px] font-bold text-[#ffe875]">
+              TEAMMATE 02 · MANDATORY SQUAD MEMBER
+            </span>
+            <span class="text-[11px] font-mono text-[#ff4da6] font-bold">REQUIRED</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Full Name -->
+            <div class="space-y-1.5">
+              <label for="m2Name" class="block text-xs font-semibold text-slate-100">
+                Full Name <span class="text-[#ff1e8a]">*</span>
+              </label>
+              <input
+                type="text"
+                id="m2Name"
+                name="m2Name"
+                placeholder="Teammate 2 full name"
+                autocomplete="off"
+                class="heist-input w-full px-3.5 py-2.5 rounded-lg text-sm"
+              />
+              <p id="m2NameError" class="hidden text-xs font-medium text-[#ff4da6]"></p>
+            </div>
+
+            <!-- Enrollment Number -->
+            <div class="space-y-1.5">
+              <label for="m2Enrollment" class="block text-xs font-semibold text-slate-100">
+                Enrollment Number <span class="text-[#ff1e8a]">*</span>
+              </label>
+              <input
+                type="text"
+                id="m2Enrollment"
+                name="m2Enrollment"
+                placeholder="e.g. 0157AL231042"
+                autocomplete="off"
+                class="heist-input w-full px-3.5 py-2.5 rounded-lg text-sm font-mono uppercase"
+              />
+              <p id="m2EnrollmentError" class="hidden text-xs font-medium text-[#ff4da6]"></p>
+            </div>
+
+            <!-- Branch & Year -->
+            <div class="space-y-1.5">
+              <label for="m2Branch" class="block text-xs font-semibold text-slate-100">
+                Branch <span class="text-[#ff1e8a]">*</span>
+              </label>
+              <select id="m2Branch" name="m2Branch" class="heist-input w-full px-3.5 py-2.5 rounded-lg text-sm">
+                <option value="">Select branch...</option>
+                <option value="CSE">CSE</option>
+                <option value="CSE - AIML">CSE - AIML</option>
+                <option value="CSE - Cyber Security">CSE - Cyber Security</option>
+                <option value="CSE - Data Science">CSE - Data Science</option>
+                <option value="IT">IT</option>
+                <option value="ECE">ECE</option>
+                <option value="Other">Other</option>
+              </select>
+              <p id="m2BranchError" class="hidden text-xs font-medium text-[#ff4da6]"></p>
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="m2Year" class="block text-xs font-semibold text-slate-100">
+                Year of Study <span class="text-[#ff1e8a]">*</span>
+              </label>
+              <select id="m2Year" name="m2Year" class="heist-input w-full px-3.5 py-2.5 rounded-lg text-sm">
+                <option value="">Select year...</option>
+                <option value="1st Year">1st Year</option>
+                <option value="2nd Year">2nd Year</option>
+                <option value="3rd Year">3rd Year</option>
+                <option value="4th Year">4th Year</option>
+              </select>
+              <p id="m2YearError" class="hidden text-xs font-medium text-[#ff4da6]"></p>
+            </div>
+
+            <!-- WhatsApp Number -->
+            <div class="space-y-1.5">
+              <label for="m2Whatsapp" class="block text-xs font-semibold text-slate-100">
+                WhatsApp Number <span class="text-[#ff1e8a]">*</span>
+              </label>
+              <div class="flex items-center">
+                <span class="px-3 py-2.5 rounded-l-lg bg-[#140729] border border-r-0 border-[#ff4da6]/35 text-xs font-mono text-[#ffe875]">
+                  +91
+                </span>
+                <input
+                  type="tel"
+                  id="m2Whatsapp"
+                  name="m2Whatsapp"
+                  inputmode="numeric"
+                  maxlength="16"
+                  placeholder="10-digit WhatsApp number"
+                  autocomplete="off"
+                  class="heist-input w-full px-3.5 py-2.5 rounded-r-lg text-sm font-mono"
+                />
+              </div>
+              <p id="m2WhatsappError" class="hidden text-xs font-medium text-[#ff4da6]"></p>
+            </div>
+
+            <!-- GitHub Username -->
+            <div class="space-y-1.5">
+              <label for="m2Github" class="block text-xs font-semibold text-slate-100">
+                GitHub Username <span class="text-[#ff1e8a]">*</span>
+              </label>
+              <div class="flex items-center">
+                <span class="px-3 py-2.5 rounded-l-lg bg-[#140729] border border-r-0 border-[#ff4da6]/35 text-xs font-mono text-[#ffe875]">
+                  @
+                </span>
+                <input
+                  type="text"
+                  id="m2Github"
+                  name="m2Github"
+                  maxlength="39"
+                  placeholder="exact-github-username"
+                  autocomplete="off"
+                  class="heist-input w-full px-3.5 py-2.5 rounded-r-lg text-sm font-mono"
+                />
+              </div>
+              <p id="m2GithubError" class="hidden text-xs font-medium text-[#ff4da6]"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TEAMMATE 3 (OPTIONAL 3RD OPERATIVE TOGGLE & FIELDS) -->
+        <div class="p-4 sm:p-5 rounded-lg bg-[#090314]/80 border border-white/15 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="block font-mono text-[11px] font-bold uppercase tracking-wider text-[#7dd3fc]">
+                TEAMMATE 03 · OPTIONAL 3RD OPERATIVE
+              </span>
+              <p class="text-xs text-slate-400 mt-0.5">
+                Competing as a 3-member squad? Add Teammate 3 so they also receive GitHub repo push access.
+              </p>
+            </div>
+            <button
+              type="button"
+              id="toggleMember3Btn"
+              aria-expanded="false"
+              class="px-3.5 py-2 rounded-lg bg-[#ff1e8a]/20 hover:bg-[#ff1e8a]/35 border border-[#ff1e8a] text-xs font-mono font-bold text-[#ffe875] transition shrink-0"
+            >
+              + Add 3rd Teammate
+            </button>
+          </div>
+
+          <div id="member3FieldsWrapper" class="hidden pt-3 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Full Name -->
+            <div class="space-y-1.5">
+              <label for="m3Name" class="block text-xs font-semibold text-slate-100">
+                Full Name <span class="text-[#ff1e8a]">*</span>
+              </label>
+              <input
+                type="text"
+                id="m3Name"
+                name="m3Name"
+                placeholder="Teammate 3 full name"
+                autocomplete="off"
+                class="heist-input w-full px-3.5 py-2.5 rounded-lg text-sm"
+              />
+              <p id="m3NameError" class="hidden text-xs font-medium text-[#ff4da6]"></p>
+            </div>
+
+            <!-- Enrollment Number -->
+            <div class="space-y-1.5">
+              <label for="m3Enrollment" class="block text-xs font-semibold text-slate-100">
+                Enrollment Number <span class="text-[#ff1e8a]">*</span>
+              </label>
+              <input
+                type="text"
+                id="m3Enrollment"
+                name="m3Enrollment"
+                placeholder="e.g. 0157CY231019"
+                autocomplete="off"
+                class="heist-input w-full px-3.5 py-2.5 rounded-lg text-sm font-mono uppercase"
+              />
+              <p id="m3EnrollmentError" class="hidden text-xs font-medium text-[#ff4da6]"></p>
+            </div>
+
+            <!-- Branch & Year -->
+            <div class="space-y-1.5">
+              <label for="m3Branch" class="block text-xs font-semibold text-slate-100">
+                Branch <span class="text-[#ff1e8a]">*</span>
+              </label>
+              <select id="m3Branch" name="m3Branch" class="heist-input w-full px-3.5 py-2.5 rounded-lg text-sm">
+                <option value="">Select branch...</option>
+                <option value="CSE">CSE</option>
+                <option value="CSE - AIML">CSE - AIML</option>
+                <option value="CSE - Cyber Security">CSE - Cyber Security</option>
+                <option value="CSE - Data Science">CSE - Data Science</option>
+                <option value="IT">IT</option>
+                <option value="ECE">ECE</option>
+                <option value="Other">Other</option>
+              </select>
+              <p id="m3BranchError" class="hidden text-xs font-medium text-[#ff4da6]"></p>
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="m3Year" class="block text-xs font-semibold text-slate-100">
+                Year of Study <span class="text-[#ff1e8a]">*</span>
+              </label>
+              <select id="m3Year" name="m3Year" class="heist-input w-full px-3.5 py-2.5 rounded-lg text-sm">
+                <option value="">Select year...</option>
+                <option value="1st Year">1st Year</option>
+                <option value="2nd Year">2nd Year</option>
+                <option value="3rd Year">3rd Year</option>
+                <option value="4th Year">4th Year</option>
+              </select>
+              <p id="m3YearError" class="hidden text-xs font-medium text-[#ff4da6]"></p>
+            </div>
+
+            <!-- WhatsApp Number -->
+            <div class="space-y-1.5">
+              <label for="m3Whatsapp" class="block text-xs font-semibold text-slate-100">
+                WhatsApp Number <span class="text-[#ff1e8a]">*</span>
+              </label>
+              <div class="flex items-center">
+                <span class="px-3 py-2.5 rounded-l-lg bg-[#140729] border border-r-0 border-[#ff4da6]/35 text-xs font-mono text-[#ffe875]">
+                  +91
+                </span>
+                <input
+                  type="tel"
+                  id="m3Whatsapp"
+                  name="m3Whatsapp"
+                  inputmode="numeric"
+                  maxlength="16"
+                  placeholder="10-digit WhatsApp number"
+                  autocomplete="off"
+                  class="heist-input w-full px-3.5 py-2.5 rounded-r-lg text-sm font-mono"
+                />
+              </div>
+              <p id="m3WhatsappError" class="hidden text-xs font-medium text-[#ff4da6]"></p>
+            </div>
+
+            <!-- GitHub Username -->
+            <div class="space-y-1.5">
+              <label for="m3Github" class="block text-xs font-semibold text-slate-100">
+                GitHub Username <span class="text-[#ff1e8a]">*</span>
+              </label>
+              <div class="flex items-center">
+                <span class="px-3 py-2.5 rounded-l-lg bg-[#140729] border border-r-0 border-[#ff4da6]/35 text-xs font-mono text-[#ffe875]">
+                  @
+                </span>
+                <input
+                  type="text"
+                  id="m3Github"
+                  name="m3Github"
+                  maxlength="39"
+                  placeholder="exact-github-username"
+                  autocomplete="off"
+                  class="heist-input w-full px-3.5 py-2.5 rounded-r-lg text-sm font-mono"
+                />
+              </div>
+              <p id="m3GithubError" class="hidden text-xs font-medium text-[#ff4da6]"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Duplicate Entry Warning Banner -->
+        <div id="duplicateWarningBanner" class="hidden p-4 rounded-lg bg-[#2b0614] border-2 border-[#ff1e8a] shadow-[0_0_24px_rgba(255,30,138,0.4)] flex items-start gap-3">
+          <svg class="w-5 h-5 text-[#ffe875] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+          </svg>
+          <div class="text-xs sm:text-sm space-y-1">
+            <p class="font-mono font-bold uppercase text-[#ffe875]">Duplicate Squad / Operative Blocked</p>
+            <p id="duplicateWarningText" class="text-rose-100 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- Step 3 Navigation & Final Submit -->
+        <div class="pt-4 border-t border-white/10 flex flex-col-reverse sm:flex-row items-center justify-between gap-3">
+          <button
+            type="button"
+            id="step3BackBtn"
+            class="w-full sm:w-auto px-5 py-3 rounded-lg bg-white/10 hover:bg-white/15 border border-white/20 font-condensed font-bold text-base tracking-wider uppercase text-slate-200 transition"
+          >
+            ← Back to Team Leader
+          </button>
+
+          <button
+            type="submit"
+            id="submitRegBtn"
+            class="heist-cta-btn w-full sm:w-auto px-8 py-3.5 rounded-lg font-condensed font-extrabold text-lg sm:text-xl tracking-widest uppercase text-white flex items-center justify-center gap-2.5 disabled:opacity-60 disabled:cursor-not-allowed"
+          >
+            <span id="submitBtnLabel">LOCK IN SQUAD REGISTRATION</span>
+            <svg class="w-5 h-5 text-[#ffe875]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </button>
+        </div>
+      </section>
+    </form>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 bg-[#070210] py-5 px-4 text-center text-xs text-slate-400">
+    <p class="font-condensed tracking-widest uppercase text-slate-300">
+      Google Developer Groups on Campus • <span class="text-[#ffe875]">LNCTS, Bhopal</span> · THE CODE HEIST
+    </p>
+  </footer>
+
+  <!-- Non-Blocking Toast Notification -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm px-4 py-3 rounded-lg bg-[#140729] border border-[#ffe875] shadow-[0_0_20px_rgba(255,30,138,0.55)] text-xs font-mono text-white flex items-center gap-2.5">
+    <span class="w-2 h-2 rounded-full bg-[#ff1e8a]"></span>
+    <span id="toastMessage">Notification</span>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =======================================================================
+      // CONFIGURATION & VALIDATION REGEXES
+      // =======================================================================
+      // Paste your deployed Google Apps Script Web App URL below before hosting:
+      const GOOGLE_SHEET_WEBHOOK_URL = '';
+      const STORAGE_KEY = 'gdg_lncts_the_code_heist_squads_v2';
+
+      const TEAM_TAG_REGEX = /^[A-Z0-9]{3}$/;
+      const MOBILE_REGEX = /^[6-9]\d{9}$/;
+      const EMAIL_REGEX = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
+      const ENROLLMENT_REGEX = /^[A-Z0-9]{8,16}$/;
+      const GITHUB_USERNAME_REGEX = /^[a-zA-Z0-9](?:[a-zA-Z0-9]|-(?=[a-zA-Z0-9])){0,38}$/;
+
+      // =======================================================================
+      // DOM REFERENCES
+      // =======================================================================
+      const dom = {
+        form: document.getElementById('codeHeistWizardForm'),
+        wizardProgressSection: document.getElementById('wizardProgressSection'),
+        wizardStepIndicatorText: document.getElementById('wizardStepIndicatorText'),
+        wizardPercentText: document.getElementById('wizardPercentText'),
+        wizardProgressBar: document.getElementById('wizardProgressBar'),
+        stepPills: document.querySelectorAll('.step-pill'),
+
+        // Steps
+        step1: document.getElementById('wizardStep1'),
+        step2: document.getElementById('wizardStep2'),
+        step3: document.getElementById('wizardStep3'),
+
+        // Step 1: Team Identity & Arena Setup
+        teamName: document.getElementById('teamName'),
+        teamNameCounter: document.getElementById('teamNameCounter'),
+        teamNameError: document.getElementById('teamNameError'),
+        teamTag: document.getElementById('teamTag'),
+        teamTagError: document.getElementById('teamTagError'),
+        teamAvatarColor: document.getElementById('teamAvatarColor'),
+        previewBadgeCard: document.getElementById('previewBadgeCard'),
+        previewBadgeIcon: document.getElementById('previewBadgeIcon'),
+        previewBadgeTag: document.getElementById('previewBadgeTag'),
+        previewBadgeName: document.getElementById('previewBadgeName'),
+        previewBadgeStack: document.getElementById('previewBadgeStack'),
+        preferredStackRadios: document.querySelectorAll('input[name="preferredStack"]'),
+        preferredStackError: document.getElementById('preferredStackError'),
+        step1NextBtn: document.getElementById('step1NextBtn'),
+
+        // Step 2: Team Leader Details
+        leaderName: document.getElementById('leaderName'),
+        leaderNameError: document.getElementById('leaderNameError'),
+        leaderEnrollment: document.getElementById('leaderEnrollment'),
+        leaderEnrollmentError: document.getElementById('leaderEnrollmentError'),
+        leaderBranch: document.getElementById('leaderBranch'),
+        leaderBranchError: document.getElementById('leaderBranchError'),
+        leaderYear: document.getElementById('leaderYear'),
+        leaderYearError: document.getElementById('leaderYearError'),
+        leaderWhatsapp: document.getElementById('leaderWhatsapp'),
+        leaderWhatsappTag: document.getElementById('leaderWhatsappTag'),
+        leaderWhatsappError: document.getElementById('leaderWhatsappError'),
+        leaderEmail: document.getElementById('leaderEmail'),
+        leaderEmailError: document.getElementById('leaderEmailError'),
+        leaderGithub: document.getElementById('leaderGithub'),
+        leaderGithubPreview: document.getElementById('leaderGithubPreview'),
+        leaderGithubError: document.getElementById('leaderGithubError'),
+        step2BackBtn: document.getElementById('step2BackBtn'),
+        step2NextBtn: document.getElementById('step2NextBtn'),
+
+        // Step 3: Teammate 2 & Teammate 3 Details
+        m2Name: document.getElementById('m2Name'),
+        m2NameError: document.getElementById('m2NameError'),
+        m2Enrollment: document.getElementById('m2Enrollment'),
+        m2EnrollmentError: document.getElementById('m2EnrollmentError'),
+        m2Branch: document.getElementById('m2Branch'),
+        m2BranchError: document.getElementById('m2BranchError'),
+        m2Year: document.getElementById('m2Year'),
+        m2YearError: document.getElementById('m2YearError'),
+        m2Whatsapp: document.getElementById('m2Whatsapp'),
+        m2WhatsappError: document.getElementById('m2WhatsappError'),
+        m2Github: document.getElementById('m2Github'),
+        m2GithubError: document.getElementById('m2GithubError'),
+
+        toggleMember3Btn: document.getElementById('toggleMember3Btn'),
+        member3FieldsWrapper: document.getElementById('member3FieldsWrapper'),
+        m3Name: document.getElementById('m3Name'),
+        m3NameError: document.getElementById('m3NameError'),
+        m3Enrollment: document.getElementById('m3Enrollment'),
+        m3EnrollmentError: document.getElementById('m3EnrollmentError'),
+        m3Branch: document.getElementById('m3Branch'),
+        m3BranchError: document.getElementById('m3BranchError'),
+        m3Year: document.getElementById('m3Year'),
+        m3YearError: document.getElementById('m3YearError'),
+        m3Whatsapp: document.getElementById('m3Whatsapp'),
+        m3WhatsappError: document.getElementById('m3WhatsappError'),
+        m3Github: document.getElementById('m3Github'),
+        m3GithubError: document.getElementById('m3GithubError'),
+
+        duplicateWarningBanner: document.getElementById('duplicateWarningBanner'),
+        duplicateWarningText: document.getElementById('duplicateWarningText'),
+        step3BackBtn: document.getElementById('step3BackBtn'),
+        submitRegBtn: document.getElementById('submitRegBtn'),
+        submitBtnLabel: document.getElementById('submitBtnLabel'),
+
+        // Crew Pass Controls
+        crewPassSection: document.getElementById('crewPassSection'),
+        sheetSyncStatusPill: document.getElementById('sheetSyncStatusPill'),
+        crewPassIdText: document.getElementById('crewPassIdText'),
+        copyCrewPassIdBtn: document.getElementById('copyCrewPassIdBtn'),
+        printCrewPassBtn: document.getElementById('printCrewPassBtn'),
+        crewPassDetailsGrid: document.getElementById('crewPassDetailsGrid'),
+        registerAnotherBtn: document.getElementById('registerAnotherBtn'),
+
+        // Toast
+        toastBanner: document.getElementById('toastBanner'),
+        toastMessage: document.getElementById('toastMessage')
+      };
+
+      let currentStep = 1;
+      let hasMember3 = false;
+      let toastTimer = null;
+
+      // =======================================================================
+      // HELPERS & STORAGE
+      // =======================================================================
+      function showToast(msg) {
+        dom.toastMessage.textContent = msg;
+        dom.toastBanner.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          dom.toastBanner.classList.add('hidden');
+        }, 3000);
+      }
+
+      function copyToClipboard(text, feedback) {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand('copy');
+          showToast(feedback);
+        } catch (err) {
+          showToast('Unable to copy text.');
+        }
+        document.body.removeChild(temp);
+      }
+
+      function escapeHtml(val) {
+        return String(val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function sanitizeIndianMobile(raw) {
+        return raw.trim().replace(/^\+?91[\s-]*/, '').replace(/\D/g, '').slice(0, 10);
+      }
+
+      function sanitizeGithubUsername(raw) {
+        return raw
+          .trim()
+          .replace(/^https?:\/\/(www\.)?github\.com\//i, '')
+          .replace(/^@+/, '')
+          .replace(/\/.*$/, '')
+          .trim();
+      }
+
+      function getRadioValue(nodeList) {
+        for (const r of nodeList) {
+          if (r.checked) return r.value;
+        }
+        return '';
+      }
+
+      function parseAvatarPreference() {
+        const parts = (dom.teamAvatarColor.value || 'Neon Magenta|#ff1e8a|⚡').split('|');
+        return {
+          label: parts[0] || 'Neon Magenta',
+          hex: parts[1] || '#ff1e8a',
+          icon: parts[2] || '⚡'
+        };
+      }
+
+      function getStoredSubmissions() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveSubmission(record) {
+        const list = getStoredSubmissions();
+        list.push(record);
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        } catch (e) {
+          // Ignore quota limits
+        }
+      }
+
+      async function syncRecordToGoogleSheet(record) {
+        const webhookUrl = GOOGLE_SHEET_WEBHOOK_URL.trim();
+        if (!webhookUrl) {
+          return { synced: false, reason: 'no_url' };
+        }
+
+        try {
+          const response = await fetch(webhookUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(record)
+          });
+          const result = await response.json();
+          if (result && result.status === 'duplicate') {
+            return { synced: false, reason: 'duplicate' };
+          }
+          if (result && result.status === 'ok') {
+            return {
+              synced: true,
+              mode: 'verified',
+              teamId: result.team_id || record.teamId,
+              assignedRepo: result.assigned_repo || record.assignedRepo
+            };
+          }
+          return { synced: true, mode: 'sent', teamId: record.teamId, assignedRepo: record.assignedRepo };
+        } catch (err) {
+          try {
+            await fetch(webhookUrl, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(record)
+            });
+            return { synced: true, mode: 'no_cors', teamId: record.teamId, assignedRepo: record.assignedRepo };
+          } catch (fallbackErr) {
+            return { synced: false, reason: 'network_error' };
+          }
+        }
+      }
+
+      function showFieldError(inputEl, errorEl, msg) {
+        if (msg) {
+          errorEl.textContent = msg;
+          errorEl.classList.remove('hidden');
+          if (inputEl) inputEl.style.borderColor = '#ff1e8a';
+        } else {
+          errorEl.classList.add('hidden');
+          if (inputEl) {
+            inputEl.style.borderColor = inputEl.value.trim() ? '#34A853' : '';
+          }
+        }
+      }
+
+      // =======================================================================
+      // LIVE MAP BADGE PREVIEW
+      // =======================================================================
+      function updateMapBadgePreview() {
+        const nameVal = dom.teamName.value.trim().replace(/\s+/g, ' ');
+        const tagVal = dom.teamTag.value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 3);
+        const avatar = parseAvatarPreference();
+        const stackVal = getRadioValue(dom.preferredStackRadios);
+
+        dom.teamNameCounter.textContent = `${dom.teamName.value.length} / 18`;
+        dom.previewBadgeName.textContent = nameVal || 'YOUR TEAM NAME';
+        dom.previewBadgeTag.textContent = tagVal || 'TAG';
+        dom.previewBadgeIcon.textContent = avatar.icon;
+        dom.previewBadgeIcon.style.borderColor = avatar.hex;
+        dom.previewBadgeIcon.style.color = avatar.hex;
+        dom.previewBadgeCard.style.borderColor = avatar.hex;
+        dom.previewBadgeTag.style.borderColor = avatar.hex;
+        dom.previewBadgeStack.textContent = stackVal
+          ? `Stack: ${stackVal.split('(')[0].trim()}`
+          : 'Stack: Not selected';
+      }
+
+      // =======================================================================
+      // WIZARD STEP NAVIGATION
+      // =======================================================================
+      function goToStep(stepNum) {
+        currentStep = stepNum;
+        dom.step1.classList.toggle('hidden', stepNum !== 1);
+        dom.step2.classList.toggle('hidden', stepNum !== 2);
+        dom.step3.classList.toggle('hidden', stepNum !== 3);
+
+        const titles = {
+          1: 'STEP 1 OF 3 · TEAM IDENTITY & ARENA SETUP',
+          2: 'STEP 2 OF 3 · TEAM LEADER DETAILS (PRIMARY CONTACT)',
+          3: 'STEP 3 OF 3 · TEAMMATE 2 & TEAMMATE 3 DETAILS'
+        };
+        const percents = { 1: 33, 2: 67, 3: 100 };
+
+        dom.wizardStepIndicatorText.textContent = titles[stepNum];
+        dom.wizardPercentText.textContent = `${percents[stepNum]}%`;
+        dom.wizardProgressBar.style.width = `${(stepNum / 3) * 100}%`;
+
+        dom.stepPills.forEach((pill) => {
+          const s = Number(pill.getAttribute('data-step-nav'));
+          const badge = pill.querySelector('span:first-child');
+          if (s === stepNum) {
+            pill.className = 'step-pill p-2.5 rounded-lg border text-left transition flex items-center gap-2 bg-[#ff1e8a]/25 border-[#ffe875] text-white';
+            badge.className = 'w-6 h-6 rounded-full bg-[#ffe875] text-[#090314] font-mono text-xs font-extrabold flex items-center justify-center shrink-0';
+          } else if (s < stepNum) {
+            pill.className = 'step-pill p-2.5 rounded-lg border text-left transition flex items-center gap-2 bg-[#34A853]/15 border-[#34A853]/60 text-[#86efac]';
+            badge.className = 'w-6 h-6 rounded-full bg-[#34A853] text-[#090314] font-mono text-xs font-extrabold flex items-center justify-center shrink-0';
+          } else {
+            pill.className = 'step-pill p-2.5 rounded-lg border text-left transition flex items-center gap-2 bg-[#090314]/70 border-white/15 text-slate-400';
+            badge.className = 'w-6 h-6 rounded-full bg-white/10 text-slate-300 font-mono text-xs font-extrabold flex items-center justify-center shrink-0';
+          }
+        });
+      }
+
+      // =======================================================================
+      // STEP 1 VALIDATION (TEAM IDENTITY & ARENA SETUP)
+      // =======================================================================
+      function validateStep1(showErrors = true) {
+        let valid = true;
+
+        // 1. Team Name (2..18 chars)
+        const cleanTeamName = dom.teamName.value.trim().replace(/\s+/g, ' ');
+        if (!cleanTeamName || cleanTeamName.length < 2 || cleanTeamName.length > 18) {
+          if (showErrors) {
+            showFieldError(dom.teamName, dom.teamNameError, 'Team Name is required (2 to 18 characters).');
+          }
+          valid = false;
+        } else {
+          showFieldError(dom.teamName, dom.teamNameError, '');
+        }
+
+        // 2. Team Tag / 3-Letter Callsign
+        const cleanTag = dom.teamTag.value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 3);
+        if (dom.teamTag.value !== cleanTag) {
+          dom.teamTag.value = cleanTag;
+        }
+        if (!TEAM_TAG_REGEX.test(cleanTag)) {
+          if (showErrors) {
+            showFieldError(dom.teamTag, dom.teamTagError, 'Enter an exact 3-character callsign (e.g. ALP, SYN).');
+          }
+          valid = false;
+        } else {
+          showFieldError(dom.teamTag, dom.teamTagError, '');
+        }
+
+        // 3. Preferred Debugging Tech Stack
+        const stack = getRadioValue(dom.preferredStackRadios);
+        if (!stack) {
+          if (showErrors) {
+            dom.preferredStackError.textContent = 'Please select your squad’s preferred debugging tech stack.';
+            dom.preferredStackError.classList.remove('hidden');
+          }
+          valid = false;
+        } else {
+          dom.preferredStackError.classList.add('hidden');
+        }
+
+        updateMapBadgePreview();
+        return valid;
+      }
+
+      // =======================================================================
+      // STEP 2 VALIDATION (TEAM LEADER DETAILS)
+      // =======================================================================
+      function validateStep2(showErrors = true) {
+        let valid = true;
+
+        // 1. Leader Full Name
+        const lName = dom.leaderName.value.trim().replace(/\s+/g, ' ');
+        if (!lName || lName.length < 2) {
+          if (showErrors) showFieldError(dom.leaderName, dom.leaderNameError, 'Team Leader full name is required.');
+          valid = false;
+        } else {
+          showFieldError(dom.leaderName, dom.leaderNameError, '');
+        }
+
+        // 2. Enrollment Number / Scholar ID
+        const lEnroll = dom.leaderEnrollment.value.trim().toUpperCase().replace(/\s+/g, '');
+        if (dom.leaderEnrollment.value !== lEnroll) dom.leaderEnrollment.value = lEnroll;
+        if (!ENROLLMENT_REGEX.test(lEnroll)) {
+          if (showErrors) showFieldError(dom.leaderEnrollment, dom.leaderEnrollmentError, 'Enter a valid alphanumeric LNCTS Enrollment / Scholar ID.');
+          valid = false;
+        } else {
+          showFieldError(dom.leaderEnrollment, dom.leaderEnrollmentError, '');
+        }
+
+        // 3. Branch & Year
+        if (!dom.leaderBranch.value) {
+          if (showErrors) showFieldError(dom.leaderBranch, dom.leaderBranchError, 'Select branch.');
+          valid = false;
+        } else {
+          showFieldError(dom.leaderBranch, dom.leaderBranchError, '');
+        }
+
+        if (!dom.leaderYear.value) {
+          if (showErrors) showFieldError(dom.leaderYear, dom.leaderYearError, 'Select year of study.');
+          valid = false;
+        } else {
+          showFieldError(dom.leaderYear, dom.leaderYearError, '');
+        }
+
+        // 4. WhatsApp Number
+        const lPhone = sanitizeIndianMobile(dom.leaderWhatsapp.value);
+        if (dom.leaderWhatsapp.value !== lPhone) dom.leaderWhatsapp.value = lPhone;
+        if (!lPhone) {
+          dom.leaderWhatsappTag.textContent = '0/10 DIGITS';
+          dom.leaderWhatsappTag.className = 'text-[11px] font-mono text-slate-400';
+          if (showErrors) showFieldError(dom.leaderWhatsapp, dom.leaderWhatsappError, '10-digit WhatsApp number is required.');
+          valid = false;
+        } else if (!MOBILE_REGEX.test(lPhone)) {
+          dom.leaderWhatsappTag.textContent = `${lPhone.length}/10 INVALID`;
+          dom.leaderWhatsappTag.className = 'text-[11px] font-mono text-[#ff4da6]';
+          if (showErrors) showFieldError(dom.leaderWhatsapp, dom.leaderWhatsappError, 'Must be a valid 10-digit Indian mobile number.');
+          valid = false;
+        } else {
+          dom.leaderWhatsappTag.textContent = '10/10 VALID ✓';
+          dom.leaderWhatsappTag.className = 'text-[11px] font-mono text-[#86efac] font-bold';
+          showFieldError(dom.leaderWhatsapp, dom.leaderWhatsappError, '');
+        }
+
+        // 5. Email Address
+        const lEmail = dom.leaderEmail.value.trim().toLowerCase();
+        if (!lEmail || !EMAIL_REGEX.test(lEmail)) {
+          if (showErrors) showFieldError(dom.leaderEmail, dom.leaderEmailError, 'Enter a valid email address.');
+          valid = false;
+        } else {
+          showFieldError(dom.leaderEmail, dom.leaderEmailError, '');
+        }
+
+        // 6. GitHub Username
+        const lGh = sanitizeGithubUsername(dom.leaderGithub.value);
+        if (dom.leaderGithub.value !== lGh) dom.leaderGithub.value = lGh;
+        dom.leaderGithubPreview.textContent = lGh ? `github.com/${lGh}` : 'github.com/username';
+        if (!lGh || !GITHUB_USERNAME_REGEX.test(lGh)) {
+          if (showErrors) {
+            showFieldError(dom.leaderGithub, dom.leaderGithubError, 'Enter a valid GitHub username (alphanumeric or single hyphens, not an email).');
+          }
+          valid = false;
+        } else {
+          showFieldError(dom.leaderGithub, dom.leaderGithubError, '');
+        }
+
+        return valid;
+      }
+
+      // =======================================================================
+      // STEP 3 VALIDATION (TEAMMATE 2 REQUIRED & TEAMMATE 3 OPTIONAL)
+      // =======================================================================
+      function validateStep3(showErrors = true) {
+        let valid = true;
+
+        const lEnroll = dom.leaderEnrollment.value.trim().toUpperCase();
+        const lGh = sanitizeGithubUsername(dom.leaderGithub.value).toLowerCase();
+
+        // --- TEAMMATE 2 (MANDATORY) ---
+        const m2Name = dom.m2Name.value.trim().replace(/\s+/g, ' ');
+        if (!m2Name || m2Name.length < 2) {
+          if (showErrors) showFieldError(dom.m2Name, dom.m2NameError, 'Teammate 2 full name is required.');
+          valid = false;
+        } else {
+          showFieldError(dom.m2Name, dom.m2NameError, '');
+        }
+
+        const m2Enroll = dom.m2Enrollment.value.trim().toUpperCase().replace(/\s+/g, '');
+        if (dom.m2Enrollment.value !== m2Enroll) dom.m2Enrollment.value = m2Enroll;
+        if (!ENROLLMENT_REGEX.test(m2Enroll)) {
+          if (showErrors) showFieldError(dom.m2Enrollment, dom.m2EnrollmentError, 'Enter a valid Enrollment Number.');
+          valid = false;
+        } else if (m2Enroll === lEnroll) {
+          if (showErrors) showFieldError(dom.m2Enrollment, dom.m2EnrollmentError, 'Teammate 2 Enrollment cannot match Team Leader.');
+          valid = false;
+        } else {
+          showFieldError(dom.m2Enrollment, dom.m2EnrollmentError, '');
+        }
+
+        if (!dom.m2Branch.value) {
+          if (showErrors) showFieldError(dom.m2Branch, dom.m2BranchError, 'Select branch.');
+          valid = false;
+        } else {
+          showFieldError(dom.m2Branch, dom.m2BranchError, '');
+        }
+
+        if (!dom.m2Year.value) {
+          if (showErrors) showFieldError(dom.m2Year, dom.m2YearError, 'Select year.');
+          valid = false;
+        } else {
+          showFieldError(dom.m2Year, dom.m2YearError, '');
+        }
+
+        const m2Phone = sanitizeIndianMobile(dom.m2Whatsapp.value);
+        if (dom.m2Whatsapp.value !== m2Phone) dom.m2Whatsapp.value = m2Phone;
+        if (!MOBILE_REGEX.test(m2Phone)) {
+          if (showErrors) showFieldError(dom.m2Whatsapp, dom.m2WhatsappError, 'Enter a valid 10-digit WhatsApp number.');
+          valid = false;
+        } else {
+          showFieldError(dom.m2Whatsapp, dom.m2WhatsappError, '');
+        }
+
+        const m2Gh = sanitizeGithubUsername(dom.m2Github.value);
+        if (dom.m2Github.value !== m2Gh) dom.m2Github.value = m2Gh;
+        if (!m2Gh || !GITHUB_USERNAME_REGEX.test(m2Gh)) {
+          if (showErrors) showFieldError(dom.m2Github, dom.m2GithubError, 'Enter a valid GitHub username.');
+          valid = false;
+        } else if (m2Gh.toLowerCase() === lGh) {
+          if (showErrors) showFieldError(dom.m2Github, dom.m2GithubError, 'Teammate 2 GitHub username cannot match Team Leader.');
+          valid = false;
+        } else {
+          showFieldError(dom.m2Github, dom.m2GithubError, '');
+        }
+
+        // --- TEAMMATE 3 (OPTIONAL — VALIDATE ALL 6 IF TOGGLED OPEN) ---
+        if (hasMember3) {
+          const m3Name = dom.m3Name.value.trim().replace(/\s+/g, ' ');
+          if (!m3Name || m3Name.length < 2) {
+            if (showErrors) showFieldError(dom.m3Name, dom.m3NameError, 'Teammate 3 full name is required (or collapse section).');
+            valid = false;
+          } else {
+            showFieldError(dom.m3Name, dom.m3NameError, '');
+          }
+
+          const m3Enroll = dom.m3Enrollment.value.trim().toUpperCase().replace(/\s+/g, '');
+          if (dom.m3Enrollment.value !== m3Enroll) dom.m3Enrollment.value = m3Enroll;
+          if (!ENROLLMENT_REGEX.test(m3Enroll)) {
+            if (showErrors) showFieldError(dom.m3Enrollment, dom.m3EnrollmentError, 'Enter a valid Enrollment Number.');
+            valid = false;
+          } else if (m3Enroll === lEnroll || m3Enroll === m2Enroll) {
+            if (showErrors) showFieldError(dom.m3Enrollment, dom.m3EnrollmentError, 'Enrollment ID already used in this squad.');
+            valid = false;
+          } else {
+            showFieldError(dom.m3Enrollment, dom.m3EnrollmentError, '');
+          }
+
+          if (!dom.m3Branch.value) {
+            if (showErrors) showFieldError(dom.m3Branch, dom.m3BranchError, 'Select branch.');
+            valid = false;
+          } else {
+            showFieldError(dom.m3Branch, dom.m3BranchError, '');
+          }
+
+          if (!dom.m3Year.value) {
+            if (showErrors) showFieldError(dom.m3Year, dom.m3YearError, 'Select year.');
+            valid = false;
+          } else {
+            showFieldError(dom.m3Year, dom.m3YearError, '');
+          }
+
+          const m3Phone = sanitizeIndianMobile(dom.m3Whatsapp.value);
+          if (dom.m3Whatsapp.value !== m3Phone) dom.m3Whatsapp.value = m3Phone;
+          if (!MOBILE_REGEX.test(m3Phone)) {
+            if (showErrors) showFieldError(dom.m3Whatsapp, dom.m3WhatsappError, 'Enter a valid 10-digit WhatsApp number.');
+            valid = false;
+          } else {
+            showFieldError(dom.m3Whatsapp, dom.m3WhatsappError, '');
+          }
+
+          const m3Gh = sanitizeGithubUsername(dom.m3Github.value);
+          if (dom.m3Github.value !== m3Gh) dom.m3Github.value = m3Gh;
+          if (!m3Gh || !GITHUB_USERNAME_REGEX.test(m3Gh)) {
+            if (showErrors) showFieldError(dom.m3Github, dom.m3GithubError, 'Enter a valid GitHub username.');
+            valid = false;
+          } else if (m3Gh.toLowerCase() === lGh || m3Gh.toLowerCase() === m2Gh.toLowerCase()) {
+            if (showErrors) showFieldError(dom.m3Github, dom.m3GithubError, 'GitHub username already listed in this squad.');
+            valid = false;
+          } else {
+            showFieldError(dom.m3Github, dom.m3GithubError, '');
+          }
+        }
+
+        return valid;
+      }
+
+      // =======================================================================
+      // BUILD SANITIZED PAYLOAD + FIREBASE RTDB SEED PREVIEW
+      // =======================================================================
+      function getNextLocalTeamHelperIds() {
+        const nextIndex = getStoredSubmissions().length + 1;
+        const padded = String(nextIndex).padStart(2, '0');
+        return {
+          teamId: `team_${padded}`,
+          assignedRepo: `code-heist-team-${padded}`
+        };
+      }
+
+      function buildSanitizedPayload(passId = 'PREVIEW-UNSUBMITTED') {
+        const avatar = parseAvatarPreference();
+        const helperIds = getNextLocalTeamHelperIds();
+
+        const lPhone = sanitizeIndianMobile(dom.leaderWhatsapp.value);
+        const lGh = sanitizeGithubUsername(dom.leaderGithub.value);
+
+        const m2Phone = sanitizeIndianMobile(dom.m2Whatsapp.value);
+        const m2Gh = sanitizeGithubUsername(dom.m2Github.value);
+
+        const m3Phone = hasMember3 ? sanitizeIndianMobile(dom.m3Whatsapp.value) : '';
+        const m3Gh = hasMember3 ? sanitizeGithubUsername(dom.m3Github.value) : '';
+
+        const collaborators = [lGh, m2Gh, ...(hasMember3 && m3Gh ? [m3Gh] : [])].filter(Boolean);
+
+        return {
+          submitted_at: new Date().toISOString(),
+          pass_id: passId,
+          teamId: helperIds.teamId,
+          assignedRepo: helperIds.assignedRepo,
+          team_name: dom.teamName.value.trim().replace(/\s+/g, ' ') || null,
+          team_tag: dom.teamTag.value.trim().toUpperCase() || null,
+          team_avatar_color: `${avatar.icon} ${avatar.label} (${avatar.hex})`,
+          preferred_stack: getRadioValue(dom.preferredStackRadios) || null,
+
+          leader_name: dom.leaderName.value.trim().replace(/\s+/g, ' ') || null,
+          leader_enrollment: dom.leaderEnrollment.value.trim().toUpperCase() || null,
+          leader_branch: dom.leaderBranch.value || null,
+          leader_year: dom.leaderYear.value || null,
+          leader_whatsapp: lPhone ? `+91${lPhone}` : null,
+          leader_email: dom.leaderEmail.value.trim().toLowerCase() || null,
+          leader_github: lGh || null,
+
+          member2_name: dom.m2Name.value.trim().replace(/\s+/g, ' ') || null,
+          member2_enrollment: dom.m2Enrollment.value.trim().toUpperCase() || null,
+          member2_branch: dom.m2Branch.value || null,
+          member2_year: dom.m2Year.value || null,
+          member2_whatsapp: m2Phone ? `+91${m2Phone}` : null,
+          member2_github: m2Gh || null,
+
+          member3_name: hasMember3 ? (dom.m3Name.value.trim().replace(/\s+/g, ' ') || null) : null,
+          member3_enrollment: hasMember3 ? (dom.m3Enrollment.value.trim().toUpperCase() || null) : null,
+          member3_branch: hasMember3 ? (dom.m3Branch.value || null) : null,
+          member3_year: hasMember3 ? (dom.m3Year.value || null) : null,
+          member3_whatsapp: hasMember3 && m3Phone ? `+91${m3Phone}` : null,
+          member3_github: hasMember3 ? (m3Gh || null) : null,
+
+          firebase_rtdb_seed: {
+            [`/teams/${helperIds.teamId}`]: {
+              name: dom.teamName.value.trim().replace(/\s+/g, ' ') || 'YOUR_TEAM',
+              tag: dom.teamTag.value.trim().toUpperCase() || 'TAG',
+              color: avatar.hex,
+              icon: avatar.icon,
+              repo: helperIds.assignedRepo,
+              collaborators: collaborators,
+              coins: 100,
+              checkpoint: 0
+            }
+          }
+        };
+      }
+
+      // =======================================================================
+      // DUPLICATE GUARD & CREW PASS RENDERING
+      // =======================================================================
+      function checkDuplicateSquad(record) {
+        const existing = getStoredSubmissions();
+        for (const item of existing) {
+          if (item.team_name && item.team_name.toLowerCase() === record.team_name.toLowerCase()) {
+            return `Team Name "${record.team_name}" is already claimed (${item.pass_id}).`;
+          }
+          if (item.team_tag && item.team_tag === record.team_tag) {
+            return `3-Letter Callsign [${record.team_tag}] is already taken by "${item.team_name}".`;
+          }
+          if (item.leader_email === record.leader_email) {
+            return `Team Leader email (${record.leader_email}) is already registered under "${item.team_name}".`;
+          }
+          if (item.leader_enrollment === record.leader_enrollment) {
+            return `Enrollment ID (${record.leader_enrollment}) is already registered under "${item.team_name}".`;
+          }
+        }
+        return null;
+      }
+
+      function generateHeistPassId() {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        let code = '';
+        for (let i = 0; i < 6; i++) {
+          code += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        return `GDG-HEIST-${code}`;
+      }
+
+      function renderCrewPass(record, syncResult = { synced: false, reason: 'no_url' }) {
+        const finalTeamId = syncResult.teamId || record.teamId;
+        const finalRepo = syncResult.assignedRepo || record.assignedRepo;
+        record.teamId = finalTeamId;
+        record.assignedRepo = finalRepo;
+
+        dom.crewPassIdText.textContent = record.pass_id;
+
+        if (syncResult.synced) {
+          dom.sheetSyncStatusPill.textContent = 'SYNCED TO ARENA SERVER ✓';
+          dom.sheetSyncStatusPill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#34A853]/20 border border-[#34A853]/70 text-[#86efac] text-xs font-mono font-bold';
+        } else {
+          dom.sheetSyncStatusPill.textContent = 'PASS ISSUED · VENUE CHECK-IN READY';
+          dom.sheetSyncStatusPill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ffe875]/15 border border-[#ffe875]/50 text-[#ffe875] text-xs font-mono';
+        }
+
+        const ghList = [
+          `@${record.leader_github} (Lead)`,
+          `@${record.member2_github}`,
+          ...(record.member3_github ? [`@${record.member3_github}`] : [])
+        ].join(' · ');
+
+        const fields = [
+          ['Squad Name & Callsign', `[${record.team_tag}] ${record.team_name} · ${record.team_avatar_color}`, false],
+          ['Firebase Node & GitHub Repo', `${finalTeamId} → ${finalRepo}`, true],
+          ['Team Leader (Primary Contact)', `${record.leader_name} (${record.leader_enrollment}) · ${record.leader_branch} (${record.leader_year})`, false],
+          ['Leader WhatsApp & Email', `${record.leader_whatsapp} · ${record.leader_email}`, true],
+          ['Teammate 2', `${record.member2_name} (${record.member2_enrollment}) · ${record.member2_branch} (${record.member2_year}) · ${record.member2_whatsapp}`, false],
+          [
+            'Teammate 3',
+            record.member3_name
+              ? `${record.member3_name} (${record.member3_enrollment}) · ${record.member3_branch} (${record.member3_year}) · ${record.member3_whatsapp}`
+              : '2-Member Squad (No 3rd Teammate)',
+            false
+          ],
+          ['GitHub Repo Collaborators (push)', ghList, true],
+          ['Preferred Debugging Stack', record.preferred_stack, false]
+        ];
+
+        dom.crewPassDetailsGrid.innerHTML = fields
+          .map(
+            ([label, value, isMono]) => `
+            <div class="p-3.5 rounded-lg bg-[#090314]/90 border border-white/10">
+              <span class="block text-[10px] font-mono uppercase tracking-wider text-[#ff4da6]">${escapeHtml(label)}</span>
+              <span class="block text-white font-medium mt-1 break-words ${isMono ? 'font-mono text-xs' : ''}">${escapeHtml(value)}</span>
+            </div>
+          `
+          )
+          .join('');
+
+        dom.wizardProgressSection.classList.add('hidden');
+        dom.form.classList.add('hidden');
+        dom.crewPassSection.classList.remove('hidden');
+        dom.crewPassSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      // =======================================================================
+      // EVENT LISTENERS
+      // =======================================================================
+      dom.step1NextBtn.addEventListener('click', () => {
+        if (validateStep1(true)) {
+          goToStep(2);
+          dom.wizardProgressSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          showToast('Complete Team Identity & Stack details first.');
+        }
+      });
+
+      dom.step2BackBtn.addEventListener('click', () => {
+        goToStep(1);
+      });
+
+      dom.step2NextBtn.addEventListener('click', () => {
+        if (validateStep2(true)) {
+          goToStep(3);
+          dom.wizardProgressSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          showToast('Complete all required Team Leader details first.');
+        }
+      });
+
+      dom.step3BackBtn.addEventListener('click', () => {
+        goToStep(2);
+      });
+
+      dom.stepPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const target = Number(pill.getAttribute('data-step-nav'));
+          if (target === 1) {
+            goToStep(1);
+          } else if (target === 2) {
+            if (validateStep1(true)) goToStep(2);
+            else showToast('Complete Step 1 first.');
+          } else if (target === 3) {
+            if (!validateStep1(true)) {
+              goToStep(1);
+              showToast('Complete Step 1 first.');
+            } else if (!validateStep2(true)) {
+              goToStep(2);
+              showToast('Complete Step 2 first.');
+            } else {
+              goToStep(3);
+            }
+          }
+        });
+      });
+
+      // Step 1 Live Listeners
+      [dom.teamName, dom.teamTag].forEach((el) => {
+        el.addEventListener('input', () => {
+          validateStep1(false);
+        });
+      });
+
+      dom.teamAvatarColor.addEventListener('change', () => {
+        updateMapBadgePreview();
+      });
+
+      dom.preferredStackRadios.forEach((r) => {
+        r.addEventListener('change', () => {
+          validateStep1(false);
+        });
+      });
+
+      // Step 2 Live Listeners
+      [
+        dom.leaderName,
+        dom.leaderEnrollment,
+        dom.leaderWhatsapp,
+        dom.leaderEmail,
+        dom.leaderGithub
+      ].forEach((el) => {
+        el.addEventListener('input', () => {
+          validateStep2(false);
+        });
+      });
+
+      [dom.leaderBranch, dom.leaderYear].forEach((el) => {
+        el.addEventListener('change', () => {
+          validateStep2(false);
+        });
+      });
+
+      // Step 3 Live Listeners & Teammate 3 Toggle
+      dom.toggleMember3Btn.addEventListener('click', () => {
+        hasMember3 = !hasMember3;
+        dom.member3FieldsWrapper.classList.toggle('hidden', !hasMember3);
+        dom.toggleMember3Btn.setAttribute('aria-expanded', String(hasMember3));
+        dom.toggleMember3Btn.textContent = hasMember3 ? '− Remove 3rd Teammate' : '+ Add 3rd Teammate';
+      });
+
+      [
+        dom.m2Name,
+        dom.m2Enrollment,
+        dom.m2Whatsapp,
+        dom.m2Github,
+        dom.m3Name,
+        dom.m3Enrollment,
+        dom.m3Whatsapp,
+        dom.m3Github
+      ].forEach((el) => {
+        el.addEventListener('input', () => {
+          validateStep3(false);
+        });
+      });
+
+      [dom.m2Branch, dom.m2Year, dom.m3Branch, dom.m3Year].forEach((el) => {
+        el.addEventListener('change', () => {
+          validateStep3(false);
+        });
+      });
+
+      // Final Form Submission
+      dom.form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        dom.duplicateWarningBanner.classList.add('hidden');
+
+        if (!validateStep1(true)) {
+          goToStep(1);
+          showToast('Please fix errors in Step 1.');
+          return;
+        }
+        if (!validateStep2(true)) {
+          goToStep(2);
+          showToast('Please fix errors in Step 2.');
+          return;
+        }
+        if (!validateStep3(true)) {
+          showToast('Please complete all required teammate fields.');
+          return;
+        }
+
+        const passId = generateHeistPassId();
+        const record = buildSanitizedPayload(passId);
+
+        const dupMsg = checkDuplicateSquad(record);
+        if (dupMsg) {
+          dom.duplicateWarningText.textContent = dupMsg;
+          dom.duplicateWarningBanner.classList.remove('hidden');
+          dom.duplicateWarningBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+
+        dom.submitRegBtn.disabled = true;
+        dom.submitBtnLabel.textContent = GOOGLE_SHEET_WEBHOOK_URL.trim()
+          ? 'REGISTERING SQUAD...'
+          : 'ISSUING CREW PASS...';
+
+        const syncResult = await syncRecordToGoogleSheet(record);
+
+        dom.submitRegBtn.disabled = false;
+        dom.submitBtnLabel.textContent = 'LOCK IN SQUAD REGISTRATION';
+
+        if (syncResult.reason === 'duplicate') {
+          dom.duplicateWarningText.textContent = `This squad name, callsign, or Team Leader is already registered.`;
+          dom.duplicateWarningBanner.classList.remove('hidden');
+          dom.duplicateWarningBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+
+        saveSubmission(record);
+        renderCrewPass(record, syncResult);
+        showToast('Squad Registered! Crew Pass & +100 Starting Hacker Coins Unlocked.');
+      });
+
+      // Crew Pass Actions
+      dom.copyCrewPassIdBtn.addEventListener('click', () => {
+        copyToClipboard(dom.crewPassIdText.textContent, 'Crew Pass ID copied to clipboard!');
+      });
+
+      dom.printCrewPassBtn.addEventListener('click', () => {
+        window.print();
+      });
+
+      dom.registerAnotherBtn.addEventListener('click', () => {
+        dom.form.reset();
+        hasMember3 = false;
+        dom.member3FieldsWrapper.classList.add('hidden');
+        dom.toggleMember3Btn.setAttribute('aria-expanded', 'false');
+        dom.toggleMember3Btn.textContent = '+ Add 3rd Teammate';
+        document.querySelectorAll('.heist-input').forEach((el) => {
+          el.style.borderColor = '';
+        });
+        dom.leaderWhatsappTag.textContent = '10 DIGITS';
+        dom.leaderWhatsappTag.className = 'text-[11px] font-mono text-slate-400';
+        dom.leaderGithubPreview.textContent = 'github.com/username';
+        dom.duplicateWarningBanner.classList.add('hidden');
+        dom.crewPassSection.classList.add('hidden');
+        dom.wizardProgressSection.classList.remove('hidden');
+        dom.form.classList.remove('hidden');
+        updateMapBadgePreview();
+        goToStep(1);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // =======================================================================
+      // INITIALIZATION
+      // =======================================================================
+      updateMapBadgePreview();
+      goToStep(1);
+    })();
+  </script>
+</body>
+</html>
