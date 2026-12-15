@@ -1418,4 +1418,936 @@
       // Connected Google Apps Script Web App (/exec) endpoint:
       const GOOGLE_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwEzL7KwOhCpIsMSOS71aluaWrZrpVGFMEBg9B6tNOut4uYmulH9adG-lqhE1rbjFO3LA/exec';
       const STORAGE_KEY = 'gdg_lncts_the_code_heist_squads_v2';
-// ... existing code ... -->
+
+      const TEAM_TAG_REGEX = /^[A-Z0-9]{3}$/;
+      const MOBILE_REGEX = /^[6-9]\d{9}$/;
+      const EMAIL_REGEX = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
+      const ENROLLMENT_REGEX = /^[A-Z0-9]{8,16}$/;
+      const GITHUB_USERNAME_REGEX = /^[a-zA-Z0-9](?:[a-zA-Z0-9]|-(?=[a-zA-Z0-9])){0,38}$/;
+
+      // =======================================================================
+      // DOM REFERENCES
+      // =======================================================================
+      const dom = {
+        form: document.getElementById('codeHeistWizardForm'),
+        wizardProgressSection: document.getElementById('wizardProgressSection'),
+        wizardStepIndicatorText: document.getElementById('wizardStepIndicatorText'),
+        wizardPercentText: document.getElementById('wizardPercentText'),
+        wizardProgressBar: document.getElementById('wizardProgressBar'),
+        stepPills: document.querySelectorAll('.step-pill'),
+
+        // Steps
+        step1: document.getElementById('wizardStep1'),
+        step2: document.getElementById('wizardStep2'),
+        step3: document.getElementById('wizardStep3'),
+
+        // Step 1: Team Identity & Arena Setup
+        teamName: document.getElementById('teamName'),
+        teamNameCounter: document.getElementById('teamNameCounter'),
+        teamNameError: document.getElementById('teamNameError'),
+        teamTag: document.getElementById('teamTag'),
+        teamTagError: document.getElementById('teamTagError'),
+        teamAvatarColor: document.getElementById('teamAvatarColor'),
+        previewBadgeCard: document.getElementById('previewBadgeCard'),
+        previewBadgeIcon: document.getElementById('previewBadgeIcon'),
+        previewBadgeTag: document.getElementById('previewBadgeTag'),
+        previewBadgeName: document.getElementById('previewBadgeName'),
+        previewBadgeStack: document.getElementById('previewBadgeStack'),
+        preferredStackRadios: document.querySelectorAll('input[name="preferredStack"]'),
+        preferredStackError: document.getElementById('preferredStackError'),
+        step1NextBtn: document.getElementById('step1NextBtn'),
+
+        // Step 2: Team Leader Details
+        leaderName: document.getElementById('leaderName'),
+        leaderNameError: document.getElementById('leaderNameError'),
+        leaderEnrollment: document.getElementById('leaderEnrollment'),
+        leaderEnrollmentError: document.getElementById('leaderEnrollmentError'),
+        leaderBranch: document.getElementById('leaderBranch'),
+        leaderBranchError: document.getElementById('leaderBranchError'),
+        leaderYear: document.getElementById('leaderYear'),
+        leaderYearError: document.getElementById('leaderYearError'),
+        leaderWhatsapp: document.getElementById('leaderWhatsapp'),
+        leaderWhatsappTag: document.getElementById('leaderWhatsappTag'),
+        leaderWhatsappError: document.getElementById('leaderWhatsappError'),
+        leaderEmail: document.getElementById('leaderEmail'),
+        leaderEmailError: document.getElementById('leaderEmailError'),
+        leaderGithub: document.getElementById('leaderGithub'),
+        leaderGithubPreview: document.getElementById('leaderGithubPreview'),
+        leaderGithubError: document.getElementById('leaderGithubError'),
+        step2BackBtn: document.getElementById('step2BackBtn'),
+        step2NextBtn: document.getElementById('step2NextBtn'),
+
+        // Step 3: Teammate 2 & Teammate 3 Details
+        m2Name: document.getElementById('m2Name'),
+        m2NameError: document.getElementById('m2NameError'),
+        m2Enrollment: document.getElementById('m2Enrollment'),
+        m2EnrollmentError: document.getElementById('m2EnrollmentError'),
+        m2Branch: document.getElementById('m2Branch'),
+        m2BranchError: document.getElementById('m2BranchError'),
+        m2Year: document.getElementById('m2Year'),
+        m2YearError: document.getElementById('m2YearError'),
+        m2Whatsapp: document.getElementById('m2Whatsapp'),
+        m2WhatsappError: document.getElementById('m2WhatsappError'),
+        m2Github: document.getElementById('m2Github'),
+        m2GithubError: document.getElementById('m2GithubError'),
+
+        toggleMember3Btn: document.getElementById('toggleMember3Btn'),
+        member3FieldsWrapper: document.getElementById('member3FieldsWrapper'),
+        m3Name: document.getElementById('m3Name'),
+        m3NameError: document.getElementById('m3NameError'),
+        m3Enrollment: document.getElementById('m3Enrollment'),
+        m3EnrollmentError: document.getElementById('m3EnrollmentError'),
+        m3Branch: document.getElementById('m3Branch'),
+        m3BranchError: document.getElementById('m3BranchError'),
+        m3Year: document.getElementById('m3Year'),
+        m3YearError: document.getElementById('m3YearError'),
+        m3Whatsapp: document.getElementById('m3Whatsapp'),
+        m3WhatsappError: document.getElementById('m3WhatsappError'),
+        m3Github: document.getElementById('m3Github'),
+        m3GithubError: document.getElementById('m3GithubError'),
+
+        duplicateWarningBanner: document.getElementById('duplicateWarningBanner'),
+        duplicateWarningText: document.getElementById('duplicateWarningText'),
+        step3BackBtn: document.getElementById('step3BackBtn'),
+        submitRegBtn: document.getElementById('submitRegBtn'),
+        submitBtnLabel: document.getElementById('submitBtnLabel'),
+
+        // Crew Pass Controls
+        crewPassSection: document.getElementById('crewPassSection'),
+        sheetSyncStatusPill: document.getElementById('sheetSyncStatusPill'),
+        crewPassIdText: document.getElementById('crewPassIdText'),
+        copyCrewPassIdBtn: document.getElementById('copyCrewPassIdBtn'),
+        printCrewPassBtn: document.getElementById('printCrewPassBtn'),
+        crewPassDetailsGrid: document.getElementById('crewPassDetailsGrid'),
+        registerAnotherBtn: document.getElementById('registerAnotherBtn'),
+
+        // Toast
+        toastBanner: document.getElementById('toastBanner'),
+        toastMessage: document.getElementById('toastMessage')
+      };
+
+      let currentStep = 1;
+      let hasMember3 = false;
+      let toastTimer = null;
+
+      // =======================================================================
+      // HELPERS & STORAGE
+      // =======================================================================
+      function showToast(msg) {
+        dom.toastMessage.textContent = msg;
+        dom.toastBanner.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          dom.toastBanner.classList.add('hidden');
+        }, 3000);
+      }
+
+      function copyToClipboard(text, feedback) {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand('copy');
+          showToast(feedback);
+        } catch (err) {
+          showToast('Unable to copy text.');
+        }
+        document.body.removeChild(temp);
+      }
+
+      function escapeHtml(val) {
+        return String(val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function sanitizeIndianMobile(raw) {
+        return raw.trim().replace(/^\+?91[\s-]*/, '').replace(/\D/g, '').slice(0, 10);
+      }
+
+      function sanitizeGithubUsername(raw) {
+        return raw
+          .trim()
+          .replace(/^https?:\/\/(www\.)?github\.com\//i, '')
+          .replace(/^@+/, '')
+          .replace(/\/.*$/, '')
+          .trim();
+      }
+
+      function getRadioValue(nodeList) {
+        for (const r of nodeList) {
+          if (r.checked) return r.value;
+        }
+        return '';
+      }
+
+      function parseAvatarPreference() {
+        const parts = (dom.teamAvatarColor.value || 'Neon Magenta|#ff1e8a|⚡').split('|');
+        return {
+          label: parts[0] || 'Neon Magenta',
+          hex: parts[1] || '#ff1e8a',
+          icon: parts[2] || '⚡'
+        };
+      }
+
+      function getStoredSubmissions() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveSubmission(record) {
+        const list = getStoredSubmissions();
+        list.push(record);
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        } catch (e) {
+          // Ignore quota limits
+        }
+      }
+
+      async function syncRecordToGoogleSheet(record) {
+        const webhookUrl = GOOGLE_SHEET_WEBHOOK_URL.trim();
+        if (!webhookUrl) {
+          return { synced: false, reason: 'no_url' };
+        }
+
+        try {
+          const response = await fetch(webhookUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(record)
+          });
+          const result = await response.json();
+          if (result && result.status === 'duplicate') {
+            return { synced: false, reason: 'duplicate' };
+          }
+          if (result && result.status === 'ok') {
+            return {
+              synced: true,
+              mode: 'verified',
+              teamId: result.team_id || record.teamId,
+              assignedRepo: result.assigned_repo || record.assignedRepo
+            };
+          }
+          return { synced: true, mode: 'sent', teamId: record.teamId, assignedRepo: record.assignedRepo };
+        } catch (err) {
+          try {
+            await fetch(webhookUrl, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(record)
+            });
+            return { synced: true, mode: 'no_cors', teamId: record.teamId, assignedRepo: record.assignedRepo };
+          } catch (fallbackErr) {
+            return { synced: false, reason: 'network_error' };
+          }
+        }
+      }
+
+      function showFieldError(inputEl, errorEl, msg) {
+        if (msg) {
+          errorEl.textContent = msg;
+          errorEl.classList.remove('hidden');
+          if (inputEl) inputEl.style.borderColor = '#ff1e8a';
+        } else {
+          errorEl.classList.add('hidden');
+          if (inputEl) {
+            inputEl.style.borderColor = inputEl.value.trim() ? '#34A853' : '';
+          }
+        }
+      }
+
+      // =======================================================================
+      // LIVE MAP BADGE PREVIEW
+      // =======================================================================
+      function updateMapBadgePreview() {
+        const nameVal = dom.teamName.value.trim().replace(/\s+/g, ' ');
+        const tagVal = dom.teamTag.value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 3);
+        const avatar = parseAvatarPreference();
+        const stackVal = getRadioValue(dom.preferredStackRadios);
+
+        dom.teamNameCounter.textContent = `${dom.teamName.value.length} / 18`;
+        dom.previewBadgeName.textContent = nameVal || 'YOUR TEAM NAME';
+        dom.previewBadgeTag.textContent = tagVal || 'TAG';
+        dom.previewBadgeIcon.textContent = avatar.icon;
+        dom.previewBadgeIcon.style.borderColor = avatar.hex;
+        dom.previewBadgeIcon.style.color = avatar.hex;
+        dom.previewBadgeCard.style.borderColor = avatar.hex;
+        dom.previewBadgeTag.style.borderColor = avatar.hex;
+        dom.previewBadgeStack.textContent = stackVal
+          ? `Stack: ${stackVal.split('(')[0].trim()}`
+          : 'Stack: Not selected';
+      }
+
+      // =======================================================================
+      // WIZARD STEP NAVIGATION
+      // =======================================================================
+      function goToStep(stepNum) {
+        currentStep = stepNum;
+        dom.step1.classList.toggle('hidden', stepNum !== 1);
+        dom.step2.classList.toggle('hidden', stepNum !== 2);
+        dom.step3.classList.toggle('hidden', stepNum !== 3);
+
+        const titles = {
+          1: 'STEP 1 OF 3 · TEAM IDENTITY & ARENA SETUP',
+          2: 'STEP 2 OF 3 · TEAM LEADER DETAILS (PRIMARY CONTACT)',
+          3: 'STEP 3 OF 3 · TEAMMATE 2 & TEAMMATE 3 DETAILS'
+        };
+        const percents = { 1: 33, 2: 67, 3: 100 };
+
+        dom.wizardStepIndicatorText.textContent = titles[stepNum];
+        dom.wizardPercentText.textContent = `${percents[stepNum]}%`;
+        dom.wizardProgressBar.style.width = `${(stepNum / 3) * 100}%`;
+
+        dom.stepPills.forEach((pill) => {
+          const s = Number(pill.getAttribute('data-step-nav'));
+          const badge = pill.querySelector('span:first-child');
+          if (s === stepNum) {
+            pill.className = 'step-pill p-2 sm:p-2.5 rounded-lg border text-center sm:text-left transition flex flex-col sm:flex-row items-center gap-1 sm:gap-2 bg-[#ff1e8a]/25 border-[#ffe875] text-white min-w-0';
+            badge.className = 'w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[#ffe875] text-[#090314] font-mono text-[11px] sm:text-xs font-extrabold flex items-center justify-center shrink-0';
+          } else if (s < stepNum) {
+            pill.className = 'step-pill p-2 sm:p-2.5 rounded-lg border text-center sm:text-left transition flex flex-col sm:flex-row items-center gap-1 sm:gap-2 bg-[#34A853]/15 border-[#34A853]/60 text-[#86efac] min-w-0';
+            badge.className = 'w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[#34A853] text-[#090314] font-mono text-[11px] sm:text-xs font-extrabold flex items-center justify-center shrink-0';
+          } else {
+            pill.className = 'step-pill p-2 sm:p-2.5 rounded-lg border text-center sm:text-left transition flex flex-col sm:flex-row items-center gap-1 sm:gap-2 bg-[#090314]/70 border-white/15 text-slate-400 min-w-0';
+            badge.className = 'w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-white/10 text-slate-300 font-mono text-[11px] sm:text-xs font-extrabold flex items-center justify-center shrink-0';
+          }
+        });
+      }
+
+      // =======================================================================
+      // STEP 1 VALIDATION (TEAM IDENTITY & ARENA SETUP)
+      // =======================================================================
+      function validateStep1(showErrors = true) {
+        let valid = true;
+
+        // 1. Team Name (2..18 chars)
+        const cleanTeamName = dom.teamName.value.trim().replace(/\s+/g, ' ');
+        if (!cleanTeamName || cleanTeamName.length < 2 || cleanTeamName.length > 18) {
+          if (showErrors) {
+            showFieldError(dom.teamName, dom.teamNameError, 'Team Name is required (2 to 18 characters).');
+          }
+          valid = false;
+        } else {
+          showFieldError(dom.teamName, dom.teamNameError, '');
+        }
+
+        // 2. Team Tag / 3-Letter Callsign
+        const cleanTag = dom.teamTag.value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 3);
+        if (dom.teamTag.value !== cleanTag) {
+          dom.teamTag.value = cleanTag;
+        }
+        if (!TEAM_TAG_REGEX.test(cleanTag)) {
+          if (showErrors) {
+            showFieldError(dom.teamTag, dom.teamTagError, 'Enter an exact 3-character callsign (e.g. ALP, SYN).');
+          }
+          valid = false;
+        } else {
+          showFieldError(dom.teamTag, dom.teamTagError, '');
+        }
+
+        // 3. Preferred Debugging Tech Stack
+        const stack = getRadioValue(dom.preferredStackRadios);
+        if (!stack) {
+          if (showErrors) {
+            dom.preferredStackError.textContent = 'Please select your squad’s preferred debugging tech stack.';
+            dom.preferredStackError.classList.remove('hidden');
+          }
+          valid = false;
+        } else {
+          dom.preferredStackError.classList.add('hidden');
+        }
+
+        updateMapBadgePreview();
+        return valid;
+      }
+
+      // =======================================================================
+      // STEP 2 VALIDATION (TEAM LEADER DETAILS)
+      // =======================================================================
+      function validateStep2(showErrors = true) {
+        let valid = true;
+
+        // 1. Leader Full Name
+        const lName = dom.leaderName.value.trim().replace(/\s+/g, ' ');
+        if (!lName || lName.length < 2) {
+          if (showErrors) showFieldError(dom.leaderName, dom.leaderNameError, 'Team Leader full name is required.');
+          valid = false;
+        } else {
+          showFieldError(dom.leaderName, dom.leaderNameError, '');
+        }
+
+        // 2. Enrollment Number / Scholar ID
+        const lEnroll = dom.leaderEnrollment.value.trim().toUpperCase().replace(/\s+/g, '');
+        if (dom.leaderEnrollment.value !== lEnroll) dom.leaderEnrollment.value = lEnroll;
+        if (!ENROLLMENT_REGEX.test(lEnroll)) {
+          if (showErrors) showFieldError(dom.leaderEnrollment, dom.leaderEnrollmentError, 'Enter a valid alphanumeric LNCTS Enrollment / Scholar ID.');
+          valid = false;
+        } else {
+          showFieldError(dom.leaderEnrollment, dom.leaderEnrollmentError, '');
+        }
+
+        // 3. Branch & Year
+        if (!dom.leaderBranch.value) {
+          if (showErrors) showFieldError(dom.leaderBranch, dom.leaderBranchError, 'Select branch.');
+          valid = false;
+        } else {
+          showFieldError(dom.leaderBranch, dom.leaderBranchError, '');
+        }
+
+        if (!dom.leaderYear.value) {
+          if (showErrors) showFieldError(dom.leaderYear, dom.leaderYearError, 'Select year of study.');
+          valid = false;
+        } else {
+          showFieldError(dom.leaderYear, dom.leaderYearError, '');
+        }
+
+        // 4. WhatsApp Number
+        const lPhone = sanitizeIndianMobile(dom.leaderWhatsapp.value);
+        if (dom.leaderWhatsapp.value !== lPhone) dom.leaderWhatsapp.value = lPhone;
+        if (!lPhone) {
+          dom.leaderWhatsappTag.textContent = '0/10 DIGITS';
+          dom.leaderWhatsappTag.className = 'text-[11px] font-mono text-slate-400';
+          if (showErrors) showFieldError(dom.leaderWhatsapp, dom.leaderWhatsappError, '10-digit WhatsApp number is required.');
+          valid = false;
+        } else if (!MOBILE_REGEX.test(lPhone)) {
+          dom.leaderWhatsappTag.textContent = `${lPhone.length}/10 INVALID`;
+          dom.leaderWhatsappTag.className = 'text-[11px] font-mono text-[#ff4da6]';
+          if (showErrors) showFieldError(dom.leaderWhatsapp, dom.leaderWhatsappError, 'Must be a valid 10-digit Indian mobile number.');
+          valid = false;
+        } else {
+          dom.leaderWhatsappTag.textContent = '10/10 VALID ✓';
+          dom.leaderWhatsappTag.className = 'text-[11px] font-mono text-[#86efac] font-bold';
+          showFieldError(dom.leaderWhatsapp, dom.leaderWhatsappError, '');
+        }
+
+        // 5. Email Address
+        const lEmail = dom.leaderEmail.value.trim().toLowerCase();
+        if (!lEmail || !EMAIL_REGEX.test(lEmail)) {
+          if (showErrors) showFieldError(dom.leaderEmail, dom.leaderEmailError, 'Enter a valid email address.');
+          valid = false;
+        } else {
+          showFieldError(dom.leaderEmail, dom.leaderEmailError, '');
+        }
+
+        // 6. GitHub Username
+        const lGh = sanitizeGithubUsername(dom.leaderGithub.value);
+        if (dom.leaderGithub.value !== lGh) dom.leaderGithub.value = lGh;
+        dom.leaderGithubPreview.textContent = lGh ? `github.com/${lGh}` : 'github.com/username';
+        if (!lGh || !GITHUB_USERNAME_REGEX.test(lGh)) {
+          if (showErrors) {
+            showFieldError(dom.leaderGithub, dom.leaderGithubError, 'Enter a valid GitHub username (alphanumeric or single hyphens, not an email).');
+          }
+          valid = false;
+        } else {
+          showFieldError(dom.leaderGithub, dom.leaderGithubError, '');
+        }
+
+        return valid;
+      }
+
+      // =======================================================================
+      // STEP 3 VALIDATION (TEAMMATE 2 REQUIRED & TEAMMATE 3 OPTIONAL)
+      // =======================================================================
+      function validateStep3(showErrors = true) {
+        let valid = true;
+
+        const lEnroll = dom.leaderEnrollment.value.trim().toUpperCase();
+        const lGh = sanitizeGithubUsername(dom.leaderGithub.value).toLowerCase();
+
+        // --- TEAMMATE 2 (MANDATORY) ---
+        const m2Name = dom.m2Name.value.trim().replace(/\s+/g, ' ');
+        if (!m2Name || m2Name.length < 2) {
+          if (showErrors) showFieldError(dom.m2Name, dom.m2NameError, 'Teammate 2 full name is required.');
+          valid = false;
+        } else {
+          showFieldError(dom.m2Name, dom.m2NameError, '');
+        }
+
+        const m2Enroll = dom.m2Enrollment.value.trim().toUpperCase().replace(/\s+/g, '');
+        if (dom.m2Enrollment.value !== m2Enroll) dom.m2Enrollment.value = m2Enroll;
+        if (!ENROLLMENT_REGEX.test(m2Enroll)) {
+          if (showErrors) showFieldError(dom.m2Enrollment, dom.m2EnrollmentError, 'Enter a valid Enrollment Number.');
+          valid = false;
+        } else if (m2Enroll === lEnroll) {
+          if (showErrors) showFieldError(dom.m2Enrollment, dom.m2EnrollmentError, 'Teammate 2 Enrollment cannot match Team Leader.');
+          valid = false;
+        } else {
+          showFieldError(dom.m2Enrollment, dom.m2EnrollmentError, '');
+        }
+
+        if (!dom.m2Branch.value) {
+          if (showErrors) showFieldError(dom.m2Branch, dom.m2BranchError, 'Select branch.');
+          valid = false;
+        } else {
+          showFieldError(dom.m2Branch, dom.m2BranchError, '');
+        }
+
+        if (!dom.m2Year.value) {
+          if (showErrors) showFieldError(dom.m2Year, dom.m2YearError, 'Select year.');
+          valid = false;
+        } else {
+          showFieldError(dom.m2Year, dom.m2YearError, '');
+        }
+
+        const m2Phone = sanitizeIndianMobile(dom.m2Whatsapp.value);
+        if (dom.m2Whatsapp.value !== m2Phone) dom.m2Whatsapp.value = m2Phone;
+        if (!MOBILE_REGEX.test(m2Phone)) {
+          if (showErrors) showFieldError(dom.m2Whatsapp, dom.m2WhatsappError, 'Enter a valid 10-digit WhatsApp number.');
+          valid = false;
+        } else {
+          showFieldError(dom.m2Whatsapp, dom.m2WhatsappError, '');
+        }
+
+        const m2Gh = sanitizeGithubUsername(dom.m2Github.value);
+        if (dom.m2Github.value !== m2Gh) dom.m2Github.value = m2Gh;
+        if (!m2Gh || !GITHUB_USERNAME_REGEX.test(m2Gh)) {
+          if (showErrors) showFieldError(dom.m2Github, dom.m2GithubError, 'Enter a valid GitHub username.');
+          valid = false;
+        } else if (m2Gh.toLowerCase() === lGh) {
+          if (showErrors) showFieldError(dom.m2Github, dom.m2GithubError, 'Teammate 2 GitHub username cannot match Team Leader.');
+          valid = false;
+        } else {
+          showFieldError(dom.m2Github, dom.m2GithubError, '');
+        }
+
+        // --- TEAMMATE 3 (OPTIONAL — VALIDATE ALL 6 IF TOGGLED OPEN) ---
+        if (hasMember3) {
+          const m3Name = dom.m3Name.value.trim().replace(/\s+/g, ' ');
+          if (!m3Name || m3Name.length < 2) {
+            if (showErrors) showFieldError(dom.m3Name, dom.m3NameError, 'Teammate 3 full name is required (or collapse section).');
+            valid = false;
+          } else {
+            showFieldError(dom.m3Name, dom.m3NameError, '');
+          }
+
+          const m3Enroll = dom.m3Enrollment.value.trim().toUpperCase().replace(/\s+/g, '');
+          if (dom.m3Enrollment.value !== m3Enroll) dom.m3Enrollment.value = m3Enroll;
+          if (!ENROLLMENT_REGEX.test(m3Enroll)) {
+            if (showErrors) showFieldError(dom.m3Enrollment, dom.m3EnrollmentError, 'Enter a valid Enrollment Number.');
+            valid = false;
+          } else if (m3Enroll === lEnroll || m3Enroll === m2Enroll) {
+            if (showErrors) showFieldError(dom.m3Enrollment, dom.m3EnrollmentError, 'Enrollment ID already used in this squad.');
+            valid = false;
+          } else {
+            showFieldError(dom.m3Enrollment, dom.m3EnrollmentError, '');
+          }
+
+          if (!dom.m3Branch.value) {
+            if (showErrors) showFieldError(dom.m3Branch, dom.m3BranchError, 'Select branch.');
+            valid = false;
+          } else {
+            showFieldError(dom.m3Branch, dom.m3BranchError, '');
+          }
+
+          if (!dom.m3Year.value) {
+            if (showErrors) showFieldError(dom.m3Year, dom.m3YearError, 'Select year.');
+            valid = false;
+          } else {
+            showFieldError(dom.m3Year, dom.m3YearError, '');
+          }
+
+          const m3Phone = sanitizeIndianMobile(dom.m3Whatsapp.value);
+          if (dom.m3Whatsapp.value !== m3Phone) dom.m3Whatsapp.value = m3Phone;
+          if (!MOBILE_REGEX.test(m3Phone)) {
+            if (showErrors) showFieldError(dom.m3Whatsapp, dom.m3WhatsappError, 'Enter a valid 10-digit WhatsApp number.');
+            valid = false;
+          } else {
+            showFieldError(dom.m3Whatsapp, dom.m3WhatsappError, '');
+          }
+
+          const m3Gh = sanitizeGithubUsername(dom.m3Github.value);
+          if (dom.m3Github.value !== m3Gh) dom.m3Github.value = m3Gh;
+          if (!m3Gh || !GITHUB_USERNAME_REGEX.test(m3Gh)) {
+            if (showErrors) showFieldError(dom.m3Github, dom.m3GithubError, 'Enter a valid GitHub username.');
+            valid = false;
+          } else if (m3Gh.toLowerCase() === lGh || m3Gh.toLowerCase() === m2Gh.toLowerCase()) {
+            if (showErrors) showFieldError(dom.m3Github, dom.m3GithubError, 'GitHub username already listed in this squad.');
+            valid = false;
+          } else {
+            showFieldError(dom.m3Github, dom.m3GithubError, '');
+          }
+        }
+
+        return valid;
+      }
+
+      // =======================================================================
+      // BUILD SANITIZED PAYLOAD + FIREBASE RTDB SEED PREVIEW
+      // =======================================================================
+      function getNextLocalTeamHelperIds() {
+        const nextIndex = getStoredSubmissions().length + 1;
+        const padded = String(nextIndex).padStart(2, '0');
+        return {
+          teamId: `team_${padded}`,
+          assignedRepo: `code-heist-team-${padded}`
+        };
+      }
+
+      function buildSanitizedPayload(passId = 'PREVIEW-UNSUBMITTED') {
+        const avatar = parseAvatarPreference();
+        const helperIds = getNextLocalTeamHelperIds();
+
+        const lPhone = sanitizeIndianMobile(dom.leaderWhatsapp.value);
+        const lGh = sanitizeGithubUsername(dom.leaderGithub.value);
+
+        const m2Phone = sanitizeIndianMobile(dom.m2Whatsapp.value);
+        const m2Gh = sanitizeGithubUsername(dom.m2Github.value);
+
+        const m3Phone = hasMember3 ? sanitizeIndianMobile(dom.m3Whatsapp.value) : '';
+        const m3Gh = hasMember3 ? sanitizeGithubUsername(dom.m3Github.value) : '';
+
+        const collaborators = [lGh, m2Gh, ...(hasMember3 && m3Gh ? [m3Gh] : [])].filter(Boolean);
+
+        return {
+          submitted_at: new Date().toISOString(),
+          pass_id: passId,
+          teamId: helperIds.teamId,
+          assignedRepo: helperIds.assignedRepo,
+          team_name: dom.teamName.value.trim().replace(/\s+/g, ' ') || null,
+          team_tag: dom.teamTag.value.trim().toUpperCase() || null,
+          team_avatar_color: `${avatar.icon} ${avatar.label} (${avatar.hex})`,
+          preferred_stack: getRadioValue(dom.preferredStackRadios) || null,
+
+          leader_name: dom.leaderName.value.trim().replace(/\s+/g, ' ') || null,
+          leader_enrollment: dom.leaderEnrollment.value.trim().toUpperCase() || null,
+          leader_branch: dom.leaderBranch.value || null,
+          leader_year: dom.leaderYear.value || null,
+          leader_whatsapp: lPhone ? `+91${lPhone}` : null,
+          leader_email: dom.leaderEmail.value.trim().toLowerCase() || null,
+          leader_github: lGh || null,
+
+          member2_name: dom.m2Name.value.trim().replace(/\s+/g, ' ') || null,
+          member2_enrollment: dom.m2Enrollment.value.trim().toUpperCase() || null,
+          member2_branch: dom.m2Branch.value || null,
+          member2_year: dom.m2Year.value || null,
+          member2_whatsapp: m2Phone ? `+91${m2Phone}` : null,
+          member2_github: m2Gh || null,
+
+          member3_name: hasMember3 ? (dom.m3Name.value.trim().replace(/\s+/g, ' ') || null) : null,
+          member3_enrollment: hasMember3 ? (dom.m3Enrollment.value.trim().toUpperCase() || null) : null,
+          member3_branch: hasMember3 ? (dom.m3Branch.value || null) : null,
+          member3_year: hasMember3 ? (dom.m3Year.value || null) : null,
+          member3_whatsapp: hasMember3 && m3Phone ? `+91${m3Phone}` : null,
+          member3_github: hasMember3 ? (m3Gh || null) : null,
+
+          firebase_rtdb_seed: {
+            [`/teams/${helperIds.teamId}`]: {
+              name: dom.teamName.value.trim().replace(/\s+/g, ' ') || 'YOUR_TEAM',
+              tag: dom.teamTag.value.trim().toUpperCase() || 'TAG',
+              color: avatar.hex,
+              icon: avatar.icon,
+              repo: helperIds.assignedRepo,
+              collaborators: collaborators,
+              coins: 100,
+              checkpoint: 0
+            }
+          }
+        };
+      }
+
+      // =======================================================================
+      // DUPLICATE GUARD & CREW PASS RENDERING
+      // =======================================================================
+      function checkDuplicateSquad(record) {
+        const existing = getStoredSubmissions();
+        for (const item of existing) {
+          if (item.team_name && item.team_name.toLowerCase() === record.team_name.toLowerCase()) {
+            return `Team Name "${record.team_name}" is already claimed (${item.pass_id}).`;
+          }
+          if (item.team_tag && item.team_tag === record.team_tag) {
+            return `3-Letter Callsign [${record.team_tag}] is already taken by "${item.team_name}".`;
+          }
+          if (item.leader_email === record.leader_email) {
+            return `Team Leader email (${record.leader_email}) is already registered under "${item.team_name}".`;
+          }
+          if (item.leader_enrollment === record.leader_enrollment) {
+            return `Enrollment ID (${record.leader_enrollment}) is already registered under "${item.team_name}".`;
+          }
+        }
+        return null;
+      }
+
+      function generateHeistPassId() {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        let code = '';
+        for (let i = 0; i < 6; i++) {
+          code += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        return `GDG-HEIST-${code}`;
+      }
+
+      function renderCrewPass(record, syncResult = { synced: false, reason: 'no_url' }) {
+        const finalTeamId = syncResult.teamId || record.teamId;
+        const finalRepo = syncResult.assignedRepo || record.assignedRepo;
+        record.teamId = finalTeamId;
+        record.assignedRepo = finalRepo;
+
+        dom.crewPassIdText.textContent = record.pass_id;
+
+        if (syncResult.synced) {
+          dom.sheetSyncStatusPill.textContent = 'SYNCED TO ARENA SERVER ✓';
+          dom.sheetSyncStatusPill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#34A853]/20 border border-[#34A853]/70 text-[#86efac] text-xs font-mono font-bold';
+        } else {
+          dom.sheetSyncStatusPill.textContent = 'PASS ISSUED · VENUE CHECK-IN READY';
+          dom.sheetSyncStatusPill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ffe875]/15 border border-[#ffe875]/50 text-[#ffe875] text-xs font-mono';
+        }
+
+        const ghList = [
+          `@${record.leader_github} (Lead)`,
+          `@${record.member2_github}`,
+          ...(record.member3_github ? [`@${record.member3_github}`] : [])
+        ].join(' · ');
+
+        const fields = [
+          ['Squad Name & Callsign', `[${record.team_tag}] ${record.team_name} · ${record.team_avatar_color}`, false],
+          ['Firebase Node & GitHub Repo', `${finalTeamId} → ${finalRepo}`, true],
+          ['Team Leader (Primary Contact)', `${record.leader_name} (${record.leader_enrollment}) · ${record.leader_branch} (${record.leader_year})`, false],
+          ['Leader WhatsApp & Email', `${record.leader_whatsapp} · ${record.leader_email}`, true],
+          ['Teammate 2', `${record.member2_name} (${record.member2_enrollment}) · ${record.member2_branch} (${record.member2_year}) · ${record.member2_whatsapp}`, false],
+          [
+            'Teammate 3',
+            record.member3_name
+              ? `${record.member3_name} (${record.member3_enrollment}) · ${record.member3_branch} (${record.member3_year}) · ${record.member3_whatsapp}`
+              : '2-Member Squad (No 3rd Teammate)',
+            false
+          ],
+          ['GitHub Repo Collaborators (push)', ghList, true],
+          ['Preferred Debugging Stack', record.preferred_stack, false]
+        ];
+
+        dom.crewPassDetailsGrid.innerHTML = fields
+          .map(
+            ([label, value, isMono]) => `
+            <div class="p-3.5 rounded-lg bg-[#090314]/90 border border-white/10">
+              <span class="block text-[10px] font-mono uppercase tracking-wider text-[#ff4da6]">${escapeHtml(label)}</span>
+              <span class="block text-white font-medium mt-1 break-words ${isMono ? 'font-mono text-xs' : ''}">${escapeHtml(value)}</span>
+            </div>
+          `
+          )
+          .join('');
+
+        dom.wizardProgressSection.classList.add('hidden');
+        dom.form.classList.add('hidden');
+        dom.crewPassSection.classList.remove('hidden');
+        dom.crewPassSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      // =======================================================================
+      // EVENT LISTENERS
+      // =======================================================================
+      dom.step1NextBtn.addEventListener('click', () => {
+        if (validateStep1(true)) {
+          goToStep(2);
+          dom.wizardProgressSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          showToast('Complete Team Identity & Stack details first.');
+        }
+      });
+
+      dom.step2BackBtn.addEventListener('click', () => {
+        goToStep(1);
+      });
+
+      dom.step2NextBtn.addEventListener('click', () => {
+        if (validateStep2(true)) {
+          goToStep(3);
+          dom.wizardProgressSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          showToast('Complete all required Team Leader details first.');
+        }
+      });
+
+      dom.step3BackBtn.addEventListener('click', () => {
+        goToStep(2);
+      });
+
+      dom.stepPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const target = Number(pill.getAttribute('data-step-nav'));
+          if (target === 1) {
+            goToStep(1);
+          } else if (target === 2) {
+            if (validateStep1(true)) goToStep(2);
+            else showToast('Complete Step 1 first.');
+          } else if (target === 3) {
+            if (!validateStep1(true)) {
+              goToStep(1);
+              showToast('Complete Step 1 first.');
+            } else if (!validateStep2(true)) {
+              goToStep(2);
+              showToast('Complete Step 2 first.');
+            } else {
+              goToStep(3);
+            }
+          }
+        });
+      });
+
+      // Step 1 Live Listeners
+      [dom.teamName, dom.teamTag].forEach((el) => {
+        el.addEventListener('input', () => {
+          validateStep1(false);
+        });
+      });
+
+      dom.teamAvatarColor.addEventListener('change', () => {
+        updateMapBadgePreview();
+      });
+
+      dom.preferredStackRadios.forEach((r) => {
+        r.addEventListener('change', () => {
+          validateStep1(false);
+        });
+      });
+
+      // Step 2 Live Listeners
+      [
+        dom.leaderName,
+        dom.leaderEnrollment,
+        dom.leaderWhatsapp,
+        dom.leaderEmail,
+        dom.leaderGithub
+      ].forEach((el) => {
+        el.addEventListener('input', () => {
+          validateStep2(false);
+        });
+      });
+
+      [dom.leaderBranch, dom.leaderYear].forEach((el) => {
+        el.addEventListener('change', () => {
+          validateStep2(false);
+        });
+      });
+
+      // Step 3 Live Listeners & Teammate 3 Toggle
+      dom.toggleMember3Btn.addEventListener('click', () => {
+        hasMember3 = !hasMember3;
+        dom.member3FieldsWrapper.classList.toggle('hidden', !hasMember3);
+        dom.toggleMember3Btn.setAttribute('aria-expanded', String(hasMember3));
+        dom.toggleMember3Btn.textContent = hasMember3 ? '− Remove 3rd Teammate' : '+ Add 3rd Teammate';
+      });
+
+      [
+        dom.m2Name,
+        dom.m2Enrollment,
+        dom.m2Whatsapp,
+        dom.m2Github,
+        dom.m3Name,
+        dom.m3Enrollment,
+        dom.m3Whatsapp,
+        dom.m3Github
+      ].forEach((el) => {
+        el.addEventListener('input', () => {
+          validateStep3(false);
+        });
+      });
+
+      [dom.m2Branch, dom.m2Year, dom.m3Branch, dom.m3Year].forEach((el) => {
+        el.addEventListener('change', () => {
+          validateStep3(false);
+        });
+      });
+
+      // Final Form Submission
+      dom.form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        dom.duplicateWarningBanner.classList.add('hidden');
+
+        if (!validateStep1(true)) {
+          goToStep(1);
+          showToast('Please fix errors in Step 1.');
+          return;
+        }
+        if (!validateStep2(true)) {
+          goToStep(2);
+          showToast('Please fix errors in Step 2.');
+          return;
+        }
+        if (!validateStep3(true)) {
+          showToast('Please complete all required teammate fields.');
+          return;
+        }
+
+        const passId = generateHeistPassId();
+        const record = buildSanitizedPayload(passId);
+
+        const dupMsg = checkDuplicateSquad(record);
+        if (dupMsg) {
+          dom.duplicateWarningText.textContent = dupMsg;
+          dom.duplicateWarningBanner.classList.remove('hidden');
+          dom.duplicateWarningBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+
+        dom.submitRegBtn.disabled = true;
+        dom.submitBtnLabel.textContent = GOOGLE_SHEET_WEBHOOK_URL.trim()
+          ? 'REGISTERING SQUAD...'
+          : 'ISSUING CREW PASS...';
+
+        const syncResult = await syncRecordToGoogleSheet(record);
+
+        dom.submitRegBtn.disabled = false;
+        dom.submitBtnLabel.textContent = 'LOCK IN SQUAD REGISTRATION';
+
+        if (syncResult.reason === 'duplicate') {
+          dom.duplicateWarningText.textContent = `This squad name, callsign, or Team Leader is already registered.`;
+          dom.duplicateWarningBanner.classList.remove('hidden');
+          dom.duplicateWarningBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+
+        saveSubmission(record);
+        renderCrewPass(record, syncResult);
+        showToast('Squad Registered! Crew Pass & +100 Starting Hacker Coins Unlocked.');
+      });
+
+      // Crew Pass Actions
+      dom.copyCrewPassIdBtn.addEventListener('click', () => {
+        copyToClipboard(dom.crewPassIdText.textContent, 'Crew Pass ID copied to clipboard!');
+      });
+
+      dom.printCrewPassBtn.addEventListener('click', () => {
+        window.print();
+      });
+
+      dom.registerAnotherBtn.addEventListener('click', () => {
+        dom.form.reset();
+        hasMember3 = false;
+        dom.member3FieldsWrapper.classList.add('hidden');
+        dom.toggleMember3Btn.setAttribute('aria-expanded', 'false');
+        dom.toggleMember3Btn.textContent = '+ Add 3rd Teammate';
+        document.querySelectorAll('.heist-input').forEach((el) => {
+          el.style.borderColor = '';
+        });
+        dom.leaderWhatsappTag.textContent = '10 DIGITS';
+        dom.leaderWhatsappTag.className = 'text-[11px] font-mono text-slate-400';
+        dom.leaderGithubPreview.textContent = 'github.com/username';
+        dom.duplicateWarningBanner.classList.add('hidden');
+        dom.crewPassSection.classList.add('hidden');
+        dom.wizardProgressSection.classList.remove('hidden');
+        dom.form.classList.remove('hidden');
+        updateMapBadgePreview();
+        goToStep(1);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // =======================================================================
+      // INITIALIZATION
+      // =======================================================================
+      updateMapBadgePreview();
+      goToStep(1);
+    })();
+  </script>
+</body>
+</html>
