@@ -213,20 +213,6 @@
         0 0 14px rgba(255, 232, 117, 0.45);
     }
 
-    /* Custom Scrollbar */
-    pre::-webkit-scrollbar {
-      height: 6px;
-      width: 6px;
-    }
-    pre::-webkit-scrollbar-track {
-      background: rgba(9, 3, 20, 0.8);
-      border-radius: 4px;
-    }
-    pre::-webkit-scrollbar-thumb {
-      background: rgba(255, 30, 138, 0.5);
-      border-radius: 4px;
-    }
-
     @media print {
       body { background: #090314 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       header, #wizardProgressSection, #codeHeistWizardForm, footer, .no-print { display: none !important; }
@@ -245,7 +231,6 @@
     <div class="absolute inset-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
       <svg class="w-full h-full object-cover" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMid slice">
         <defs>
-          <!-- Twilight Sky Gradient -->
           <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
             <stop offset="0%" stop-color="#090314" />
             <stop offset="30%" stop-color="#240b44" />
@@ -254,7 +239,6 @@
             <stop offset="100%" stop-color="#ff6b35" />
           </linearGradient>
 
-          <!-- Striped Synthwave Sunset Orb Gradient -->
           <linearGradient id="sunGrad" x1="0%" y1="0%" x2="0%" y2="100%">
             <stop offset="0%" stop-color="#fff3b0" />
             <stop offset="38%" stop-color="#ffe875" />
@@ -262,7 +246,6 @@
             <stop offset="100%" stop-color="#ff1e8a" />
           </linearGradient>
 
-          <!-- Cutout Mask for Synthwave Sun Stripes -->
           <mask id="sunStripeMask">
             <rect x="0" y="0" width="1440" height="560" fill="white" />
             <rect x="520" y="285" width="400" height="4" fill="black" />
@@ -273,21 +256,18 @@
             <rect x="520" y="377" width="400" height="12" fill="black" />
           </mask>
 
-          <!-- Water Reflection Gradient -->
           <linearGradient id="waterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
             <stop offset="0%" stop-color="#2b0849" />
             <stop offset="35%" stop-color="#140729" />
             <stop offset="100%" stop-color="#090314" />
           </linearGradient>
 
-          <!-- Helicopter Searchlight Beam -->
           <linearGradient id="beamGrad" x1="0%" y1="0%" x2="0%" y2="100%">
             <stop offset="0%" stop-color="#fff3b0" stop-opacity="0.65" />
             <stop offset="55%" stop-color="#ff4da6" stop-opacity="0.22" />
             <stop offset="100%" stop-color="#ff1e8a" stop-opacity="0" />
           </linearGradient>
 
-          <!-- Neon Glow Filter -->
           <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
             <feGaussianBlur stdDeviation="4" result="blur" />
             <feMerge>
@@ -297,10 +277,8 @@
           </filter>
         </defs>
 
-        <!-- Sky Backdrop -->
         <rect width="1440" height="415" fill="url(#skyGrad)" />
 
-        <!-- Twinkling Stars -->
         <g fill="#fff3b0" opacity="0.55">
           <circle cx="140" cy="48" r="1.3" />
           <circle cx="290" cy="82" r="1" />
@@ -312,10 +290,8 @@
           <circle cx="560" cy="64" r="1.2" />
         </g>
 
-        <!-- Golden Striped Setting Sun -->
         <circle cx="720" cy="290" r="144" fill="url(#sunGrad)" mask="url(#sunStripeMask)" opacity="0.92" />
 
-        <!-- Helicopter Silhouette & Searchlight Beam -->
         <g transform="translate(1150, 62)">
           <polygon points="18,22 -55,195 38,195" fill="url(#beamGrad)" />
           <ellipse cx="26" cy="18" rx="22" ry="9" fill="#0d031c" />
@@ -327,7 +303,6 @@
           <circle cx="18" cy="23" r="2.8" fill="#fff3b0" filter="url(#neonGlow)" />
         </g>
 
-        <!-- Downtown Skyline Silhouette -->
         <g fill="#120526">
           <rect x="190" y="335" width="34" height="80" />
           <rect x="230" y="310" width="42" height="105" />
@@ -344,7 +319,6 @@
           <rect x="1015" y="315" width="42" height="100" />
         </g>
 
-        <!-- Right-Side Neon 'LNCTS' Rooftop Building -->
         <g transform="translate(1070, 300)">
           <rect x="0" y="18" width="175" height="97" rx="3" fill="#170733" stroke="#ff4da6" stroke-width="1.5" />
           <g fill="#4285F4" opacity="0.45">
@@ -363,7 +337,6 @@
           </text>
         </g>
 
-        <!-- Horizon Water & Shimmering Neon Reflections -->
         <rect x="0" y="415" width="1440" height="145" fill="url(#waterGrad)" />
         <line x1="0" y1="415" x2="1440" y2="415" stroke="#ff4da6" stroke-width="2" opacity="0.85" />
         <g fill="#ff9e2c" opacity="0.45">
@@ -379,27 +352,19 @@
           <rect x="240" y="432" width="110" height="2" rx="1" />
         </g>
 
-        <!-- Cyberpunk Sports Car Silhouette (Bottom-Left Waterfront) -->
         <g transform="translate(155, 438)">
-          <!-- Underglow -->
           <ellipse cx="120" cy="48" rx="115" ry="7" fill="#ff1e8a" opacity="0.45" filter="url(#neonGlow)" />
-          <!-- Sleek Wedge Chassis -->
           <path d="M12,38 L38,20 L95,12 L162,13 L216,24 L236,34 L232,44 L10,44 Z" fill="#0d031e" stroke="#ff4da6" stroke-width="1.3" />
-          <!-- Rear Spoiler -->
           <path d="M16,22 L8,13 L34,13 L30,21 Z" fill="#090314" stroke="#ffe875" stroke-width="1" />
-          <!-- Tinted Cabin Glass -->
           <path d="M84,15 L148,15 L182,24 L76,24 Z" fill="#240b44" stroke="#7dd3fc" stroke-width="0.9" />
-          <!-- Neon Tail Light Bar -->
           <path d="M16,31 L56,31 L62,27" stroke="#ff1e8a" stroke-width="3" stroke-linecap="round" fill="none" filter="url(#neonGlow)" />
           <line x1="18" y1="35" x2="52" y2="35" stroke="#ffe875" stroke-width="1.5" />
-          <!-- Wheels -->
           <circle cx="58" cy="43" r="13" fill="#070210" stroke="#ff4da6" stroke-width="1.5" />
           <circle cx="58" cy="43" r="6" fill="#1b0636" stroke="#ffe875" stroke-width="1" />
           <circle cx="186" cy="43" r="13" fill="#070210" stroke="#ff4da6" stroke-width="1.5" />
           <circle cx="186" cy="43" r="6" fill="#1b0636" stroke="#ffe875" stroke-width="1" />
         </g>
 
-        <!-- Left Palm Tree Silhouette -->
         <g fill="#080212">
           <path d="M55,560 Q72,375 95,185 L106,187 Q86,375 72,560 Z" />
           <path d="M98,187 Q45,150 5,180 Q48,167 94,193 Z" />
@@ -409,7 +374,6 @@
           <path d="M102,188 Q158,157 195,190 Q152,173 102,192 Z" />
         </g>
 
-        <!-- Right Palm Tree Silhouette -->
         <g fill="#080212">
           <path d="M1385,560 Q1365,385 1340,210 L1330,212 Q1352,385 1368,560 Z" />
           <path d="M1336,212 Q1388,177 1430,203 Q1385,191 1340,217 Z" />
@@ -425,7 +389,7 @@
     <!-- Hero Foreground Content -->
     <div class="relative z-10 max-w-5xl mx-auto px-3.5 sm:px-6 pt-4 pb-7 sm:pt-7 sm:pb-10 text-center">
 
-      <!-- Top Brand Bar: 4-Color GDG '<>' Emblem | Google Developer Groups on Campus • LNCTS -->
+      <!-- Top Brand Bar -->
       <div class="inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-[#090314]/85 border border-white/15 backdrop-blur-md max-w-full">
         <svg class="w-6 h-4 sm:w-7 sm:h-5 shrink-0" viewBox="0 0 44 28" fill="none" aria-hidden="true">
           <path d="M16 4L5 14" stroke="#4285F4" stroke-width="4.5" stroke-linecap="round" />
@@ -439,7 +403,6 @@
         </span>
       </div>
 
-      <!-- Wide-Tracked PRESENTS -->
       <p class="mt-2.5 sm:mt-3 text-[10px] sm:text-xs font-condensed font-bold uppercase tracking-[0.28em] sm:tracking-[0.45em] text-white/90">
         PRESENTS
       </p>
@@ -463,12 +426,11 @@
           </div>
         </div>
 
-        <!-- White Brush-Script Subtitle -->
         <p class="script-subtitle text-lg sm:text-2xl md:text-3xl -mt-0.5 sm:-mt-2 px-2">
           Not Your Ordinary Hackathon
         </p>
 
-        <!-- Skewed Neon-Pink & Gold Ribbon: REGISTRATIONS OPEN NOW -->
+        <!-- Skewed Ribbon: REGISTRATIONS OPEN NOW -->
         <div class="mt-4 sm:mt-5 px-2 max-w-full">
           <div class="skew-ribbon px-5 sm:px-9 py-2 sm:py-3 rounded-md inline-block">
             <div class="skew-ribbon-inner text-center">
@@ -482,7 +444,7 @@
           </div>
         </div>
 
-        <!-- Motto Strip: PATCH. TEST. RACE. -->
+        <!-- Motto Strip -->
         <div class="mt-4 sm:mt-5 space-y-2 sm:space-y-2.5">
           <p class="font-condensed font-extrabold italic text-base sm:text-xl tracking-[0.14em] sm:tracking-[0.16em] text-white uppercase drop-shadow-[0_2px_10px_rgba(255,30,138,0.7)]">
             PATCH. <span class="text-[#ffe875]">TEST.</span> RACE.
@@ -513,64 +475,27 @@
   <!-- =======================================================================
        MAIN REGISTRATION WORKSPACE
        ======================================================================= -->
-  <main class="flex-1 max-w-4xl w-full mx-auto px-3.5 sm:px-6 py-5 sm:py-10 space-y-5 sm:space-y-7">
+  <main class="flex-1 max-w-4xl w-full mx-auto px-3.5 sm:px-6 py-5 sm:py-9 space-y-5 sm:space-y-6">
 
-    <!-- EXACT PAGE 1 EVENT BRIEFING BANNER -->
-    <section class="heist-card rounded-xl p-4 sm:p-7 space-y-3.5 sm:space-y-4 border-[#ff1e8a]/60">
+    <!-- COMPACT EVENT BRIEFING -->
+    <section class="heist-card rounded-xl p-4 sm:p-6 space-y-3.5 border-[#ff1e8a]/60">
       <span class="corner-bracket corner-tl"></span>
       <span class="corner-bracket corner-tr"></span>
       <span class="corner-bracket corner-bl"></span>
       <span class="corner-bracket corner-br"></span>
 
-      <!-- System Instability Warning Badge -->
-      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#2b0614] border border-[#ff1e8a] shadow-[0_0_16px_rgba(255,30,138,0.4)] max-w-full">
-        <span class="text-[11px] sm:text-sm font-mono font-semibold text-[#ffe875] leading-snug">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#2b0614] border border-[#ff1e8a] text-[11px] sm:text-xs font-mono font-semibold text-[#ffe875]">
           Warning: System instability detected across campus. 🔴
+        </span>
+        <span class="text-[11px] font-mono text-[#ffe875] font-bold">
+          ⚡ +100 STARTING HACKER COINS
         </span>
       </div>
 
-      <!-- Format Pitch -->
-      <div class="space-y-1.5">
-        <p class="text-sm sm:text-base text-slate-100 leading-relaxed">
-          GDG on Campus LNCTS is planning a brand-new, high-energy competitive format:
-          <strong class="text-[#ffe875] font-semibold">The Code Heist — Bug Bounty Checkpoint Race.</strong>
-        </p>
-        <p class="font-condensed font-extrabold uppercase tracking-wider text-base sm:text-lg text-[#ff4da6] pt-1">
-          What’s the format?
-        </p>
-      </div>
-
-      <!-- 3 Format Highlights -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-        <div class="p-3.5 rounded-lg bg-[#090314]/85 border border-white/10 space-y-1">
-          <span class="inline-block font-mono text-[10px] font-bold uppercase tracking-widest text-[#ffe875]">01 // CHECKPOINTS</span>
-          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
-            <strong class="text-white">No boring lectures:</strong> Just you, a broken full-stack app, and 10 sequential bug checkpoints to fix.
-          </p>
-        </div>
-
-        <div class="p-3.5 rounded-lg bg-[#090314]/85 border border-white/10 space-y-1">
-          <span class="inline-block font-mono text-[10px] font-bold uppercase tracking-widest text-[#7dd3fc]">02 // LIVE RADAR</span>
-          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
-            <strong class="text-white">Live Seminar Hall Map:</strong> Watch your team's avatar climb the interactive progression map in real time on the big screen.
-          </p>
-        </div>
-
-        <div class="p-3.5 rounded-lg bg-[#090314]/85 border border-white/10 space-y-1">
-          <span class="inline-block font-mono text-[10px] font-bold uppercase tracking-widest text-[#ff4da6]">03 // HACKER COINS</span>
-          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
-            <strong class="text-white">Tactical Sabotage:</strong> Solve bugs fast to earn Hacker Coins and deploy debuffs against rival squads—or buy a Firewall Shield to defend yourself.
-          </p>
-        </div>
-      </div>
-
-      <!-- Official Registration Bounty Callout -->
-      <div class="p-3.5 sm:p-4 rounded-lg bg-gradient-to-r from-[#ff1e8a]/20 via-[#240b44]/80 to-[#ff6b35]/20 border border-[#ffe875]/60 flex items-start gap-3">
-        <span class="text-lg shrink-0" aria-hidden="true">⚡</span>
-        <p class="text-xs sm:text-sm text-white leading-relaxed">
-          Complete your official 2–3 member squad registration for <strong class="text-[#ffe875] font-bold">The Code Heist</strong> to provision your private GitHub repository, seed your Firebase RTDB arena node, and unlock <strong class="text-[#ffe875] font-bold">+100 starting Hacker Coins</strong>!
-        </p>
-      </div>
+      <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+        <strong class="text-[#ffe875]">The Code Heist — Bug Bounty Checkpoint Race:</strong> Fix 10 sequential full-stack bug checkpoints, climb the <strong class="text-white">Live Seminar Hall Map</strong> in real time, and spend earned Hacker Coins on tactical debuffs or Firewall Shields.
+      </p>
     </section>
 
     <!-- =====================================================================
@@ -598,7 +523,7 @@
             OFFICIAL HEIST CREW PASS
           </h2>
           <p class="text-xs sm:text-sm font-mono text-[#ffe875] font-bold">
-            🪙 +100 STARTING HACKER COINS CREDITED TO YOUR SQUAD
+            🪙 +100 STARTING HACKER COINS CREDITED
           </p>
         </div>
 
@@ -610,7 +535,7 @@
             <button
               type="button"
               id="copyCrewPassIdBtn"
-              class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:py-1.5 rounded bg-[#ff1e8a]/25 hover:bg-[#ff1e8a]/40 border border-[#ff1e8a] text-xs font-mono font-semibold text-white transition min-h-[40px] sm:min-h-0"
+              class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:py-1.5 rounded bg-[#ff1e8a]/25 hover:bg-[#ff1e8a]/40 border border-[#ff1e8a] text-xs font-mono font-semibold text-white transition min-h-[44px] sm:min-h-0"
             >
               <svg class="w-3.5 h-3.5 text-[#ffe875] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
@@ -621,7 +546,7 @@
             <button
               type="button"
               id="printCrewPassBtn"
-              class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:py-1.5 rounded bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-mono font-semibold text-slate-200 transition min-h-[40px] sm:min-h-0"
+              class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:py-1.5 rounded bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-mono font-semibold text-slate-200 transition min-h-[44px] sm:min-h-0"
             >
               Print
             </button>
@@ -644,13 +569,13 @@
           id="registerAnotherBtn"
           class="w-full sm:w-auto px-5 py-3 sm:py-2.5 rounded-lg bg-[#ffe875] hover:bg-[#fff3b0] text-[#090314] text-xs font-mono font-bold uppercase tracking-wider transition min-h-[44px]"
         >
-          + Register Another Squad
+          + Register Another Entry
         </button>
       </div>
     </section>
 
     <!-- =====================================================================
-         3-STEP WIZARD PROGRESS STEPPER
+         DYNAMIC WIZARD PROGRESS STEPPER (2 Steps for Solo · 3 Steps for Team)
          ===================================================================== -->
     <section id="wizardProgressSection" class="heist-card rounded-xl p-3.5 sm:p-5">
       <span class="corner-bracket corner-tl" style="width: 11px; height: 11px;"></span>
@@ -660,9 +585,9 @@
 
       <div class="flex items-center justify-between gap-2 mb-2.5 sm:mb-3">
         <span id="wizardStepIndicatorText" class="font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#ffe875] leading-snug">
-          STEP 1 OF 3 · TEAM IDENTITY &amp; ARENA SETUP
+          STEP 1 OF 2 · SELECT ENTRY FORMAT
         </span>
-        <span id="wizardPercentText" class="font-mono text-xs font-bold text-[#ff4da6] shrink-0">33%</span>
+        <span id="wizardPercentText" class="font-mono text-xs font-bold text-[#ff4da6] shrink-0">50%</span>
       </div>
 
       <!-- Neon Progress Bar -->
@@ -670,19 +595,19 @@
         <div
           id="wizardProgressBar"
           class="h-full bg-gradient-to-r from-[#ff1e8a] via-[#ff6b35] to-[#ffe875] transition-all duration-300"
-          style="width: 33.33%"
+          style="width: 50%"
         ></div>
       </div>
 
-      <!-- Clickable Step Pills (Stacked icon+label on narrow mobile, horizontal on sm+) -->
-      <div class="grid grid-cols-3 gap-1.5 sm:gap-3">
+      <!-- Clickable Step Pills (Adapts between 2 columns for Solo & 3 columns for Team) -->
+      <div id="stepPillsGrid" class="grid grid-cols-2 gap-2 sm:gap-3">
         <button
           type="button"
           data-step-nav="1"
           class="step-pill p-2 sm:p-2.5 rounded-lg border text-center sm:text-left transition flex flex-col sm:flex-row items-center gap-1 sm:gap-2 bg-[#ff1e8a]/20 border-[#ffe875] text-white min-w-0"
         >
           <span class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[#ffe875] text-[#090314] font-mono text-[11px] sm:text-xs font-extrabold flex items-center justify-center shrink-0">1</span>
-          <span class="text-[10px] sm:text-xs font-condensed font-bold uppercase tracking-wider leading-tight truncate w-full">Team &amp; Arena</span>
+          <span id="step1PillLabel" class="text-[10px] sm:text-xs font-condensed font-bold uppercase tracking-wider leading-tight truncate w-full">Entry Mode</span>
         </button>
 
         <button
@@ -691,27 +616,28 @@
           class="step-pill p-2 sm:p-2.5 rounded-lg border text-center sm:text-left transition flex flex-col sm:flex-row items-center gap-1 sm:gap-2 bg-[#090314]/70 border-white/15 text-slate-400 min-w-0"
         >
           <span class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-white/10 text-slate-300 font-mono text-[11px] sm:text-xs font-extrabold flex items-center justify-center shrink-0">2</span>
-          <span class="text-[10px] sm:text-xs font-condensed font-bold uppercase tracking-wider leading-tight truncate w-full">Team Leader</span>
+          <span id="step2PillLabel" class="text-[10px] sm:text-xs font-condensed font-bold uppercase tracking-wider leading-tight truncate w-full">Solo Details</span>
         </button>
 
         <button
           type="button"
+          id="step3PillBtn"
           data-step-nav="3"
-          class="step-pill p-2 sm:p-2.5 rounded-lg border text-center sm:text-left transition flex flex-col sm:flex-row items-center gap-1 sm:gap-2 bg-[#090314]/70 border-white/15 text-slate-400 min-w-0"
+          class="step-pill hidden p-2 sm:p-2.5 rounded-lg border text-center sm:text-left transition flex flex-col sm:flex-row items-center gap-1 sm:gap-2 bg-[#090314]/70 border-white/15 text-slate-400 min-w-0"
         >
           <span class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-white/10 text-slate-300 font-mono text-[11px] sm:text-xs font-extrabold flex items-center justify-center shrink-0">3</span>
-          <span class="text-[10px] sm:text-xs font-condensed font-bold uppercase tracking-wider leading-tight truncate w-full">Squad Roster</span>
+          <span class="text-[10px] sm:text-xs font-condensed font-bold uppercase tracking-wider leading-tight truncate w-full">Squad 2 &amp; 3</span>
         </button>
       </div>
     </section>
 
     <!-- =====================================================================
-         3-STEP INTERACTIVE WIZARD FORM
+         REGISTRATION WIZARD FORM
          ===================================================================== -->
     <form id="codeHeistWizardForm" novalidate class="space-y-5 sm:space-y-6">
 
       <!-- ===================================================================
-           STEP 1 — TEAM IDENTITY & ARENA SETUP (Maps Directly to Firebase RTDB)
+           STEP 1 — CLEAN ENTRY SELECTION (And Team Arena Setup if Team Chosen)
            =================================================================== -->
       <section id="wizardStep1" class="heist-card rounded-xl p-4 sm:p-7 space-y-5 sm:space-y-6">
         <span class="corner-bracket corner-tl"></span>
@@ -725,176 +651,155 @@
               STEP 01
             </span>
             <h2 class="font-condensed font-extrabold text-lg sm:text-2xl tracking-wide uppercase text-white">
-              Team Identity &amp; Arena Setup
+              Choose How You Enter the Heist
             </h2>
           </div>
-          <span class="text-[10px] sm:text-[11px] font-mono text-[#7dd3fc]">FIREBASE RTDB /TEAMS NODE</span>
+          <span class="text-[10px] sm:text-[11px] font-mono text-[#7dd3fc]">SOLO OR 2–3 MEMBER SQUAD</span>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-          <!-- 1. Team Name (Required, max 18 chars) -->
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between">
-              <label for="teamName" class="block text-xs sm:text-sm font-semibold text-slate-100">
-                Team Name <span class="text-[#ff1e8a]">*</span>
-              </label>
-              <span id="teamNameCounter" class="text-[11px] font-mono text-slate-400">0 / 18</span>
-            </div>
+        <!-- Two Clean Selection Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <label class="flex items-start gap-3.5 p-4 rounded-xl bg-[#090314]/90 border border-white/15 hover:border-[#ffe875] cursor-pointer transition has-[:checked]:border-[#ffe875] has-[:checked]:bg-[#ff1e8a]/15 has-[:checked]:shadow-[0_0_22px_rgba(255,30,138,0.28)]">
             <input
-              type="text"
-              id="teamName"
-              name="teamName"
-              maxlength="18"
-              placeholder="e.g. Byte Bandits"
-              autocomplete="off"
-              class="heist-input w-full px-3.5 py-2.5 rounded-lg text-sm"
+              type="radio"
+              name="entryMode"
+              value="solo"
+              checked
+              class="w-4 h-4 mt-1 shrink-0 accent-[#ff1e8a]"
             />
-            <p class="text-[11px] text-slate-400">Displays on the live projector leaderboard &amp; checkpoint map (max 18 chars).</p>
-            <p id="teamNameError" class="hidden text-xs font-medium text-[#ff4da6]"></p>
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="text-sm sm:text-base font-bold text-white">Solo Entry</span>
+                <span class="px-2 py-0.5 rounded bg-white/10 font-mono text-[10px] text-[#7dd3fc]">1 MEMBER</span>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Compete solo. Move straight to your personal details &amp; lock in your private repo.
+              </p>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3.5 p-4 rounded-xl bg-[#090314]/90 border border-white/15 hover:border-[#ffe875] cursor-pointer transition has-[:checked]:border-[#ffe875] has-[:checked]:bg-[#ff1e8a]/15 has-[:checked]:shadow-[0_0_22px_rgba(255,30,138,0.28)]">
+            <input
+              type="radio"
+              name="entryMode"
+              value="squad"
+              class="w-4 h-4 mt-1 shrink-0 accent-[#ff1e8a]"
+            />
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="text-sm sm:text-base font-bold text-white">Team Entry</span>
+                <span class="px-2 py-0.5 rounded bg-[#ff1e8a]/25 font-mono text-[10px] text-[#ffe875]">2–3 MEMBERS</span>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Configure your Team Name, 3-Letter Callsign &amp; Arena Badge, then add Leader + Teammates.
+              </p>
+            </div>
+          </label>
+        </div>
+
+        <!-- =================================================================
+             TEAM IDENTITY & ARENA SETUP (Shown ONLY when Team Entry is selected)
+             ================================================================= -->
+        <div id="teamArenaSetupWrapper" class="hidden pt-5 border-t border-white/10 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-condensed font-extrabold text-base sm:text-xl tracking-wide uppercase text-[#ffe875]">
+              Team Identity &amp; Arena Setup
+            </h3>
+            <span class="text-[10px] sm:text-[11px] font-mono text-[#7dd3fc]">FIREBASE RTDB /TEAMS NODE</span>
           </div>
 
-          <!-- 2. Team Tag / 3-Letter Callsign (Required) -->
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between">
-              <label for="teamTag" class="block text-xs sm:text-sm font-semibold text-slate-100">
-                Team Tag / 3-Letter Callsign <span class="text-[#ff1e8a]">*</span>
-              </label>
-              <span class="text-[11px] font-mono text-[#ffe875]">3 CHARS</span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+            <!-- Team Name -->
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between">
+                <label for="teamName" class="block text-xs sm:text-sm font-semibold text-slate-100">
+                  Team Name <span class="text-[#ff1e8a]">*</span>
+                </label>
+                <span id="teamNameCounter" class="text-[11px] font-mono text-slate-400">0 / 18</span>
+              </div>
+              <input
+                type="text"
+                id="teamName"
+                name="teamName"
+                maxlength="18"
+                placeholder="e.g. Null Pointers"
+                autocomplete="off"
+                class="heist-input w-full px-3.5 py-2.5 rounded-lg"
+              />
+              <p class="text-[11px] text-slate-400">Displays on the live projector leaderboard &amp; checkpoint map.</p>
+              <p id="teamNameError" class="hidden text-xs font-medium text-[#ff4da6]"></p>
             </div>
-            <input
-              type="text"
-              id="teamTag"
-              name="teamTag"
-              maxlength="3"
-              placeholder="e.g. ALP, SYN"
-              autocomplete="off"
-              class="heist-input w-full px-3.5 py-2.5 rounded-lg text-sm font-mono uppercase tracking-widest"
-            />
-            <p class="text-[11px] text-slate-400">Clean 3-letter identifier for compact seminar hall map badges.</p>
-            <p id="teamTagError" class="hidden text-xs font-medium text-[#ff4da6]"></p>
+
+            <!-- Team Tag / 3-Letter Callsign -->
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between">
+                <label for="teamTag" class="block text-xs sm:text-sm font-semibold text-slate-100">
+                  Team Tag / 3-Letter Callsign <span class="text-[#ff1e8a]">*</span>
+                </label>
+                <span class="text-[11px] font-mono text-[#ffe875]">3 CHARS</span>
+              </div>
+              <input
+                type="text"
+                id="teamTag"
+                name="teamTag"
+                maxlength="3"
+                placeholder="e.g. ALP"
+                autocomplete="off"
+                class="heist-input w-full px-3.5 py-2.5 rounded-lg font-mono uppercase tracking-widest"
+              />
+              <p class="text-[11px] text-slate-400">Clean fallback identifier for compact Seminar Hall Map badges.</p>
+              <p id="teamTagError" class="hidden text-xs font-medium text-[#ff4da6]"></p>
+            </div>
           </div>
 
-          <!-- 3. Team Avatar / Color Preference (Optional Dropdown) -->
-          <div class="sm:col-span-2 space-y-1.5">
-            <div class="flex items-center justify-between">
+          <!-- Team Avatar / Color Preference + Live Map Badge Preview -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 items-end">
+            <div class="space-y-1.5">
               <label for="teamAvatarColor" class="block text-xs sm:text-sm font-semibold text-slate-100">
-                Team Avatar / Color Preference
+                Team Avatar / Color Preference <span class="text-slate-400 text-xs font-normal">(Optional)</span>
               </label>
-              <span class="text-[11px] font-mono text-slate-400">OPTIONAL</span>
+              <select id="teamAvatarColor" name="teamAvatarColor" class="heist-input w-full px-3.5 py-2.5 rounded-lg">
+                <option value="Neon Magenta|#ff1e8a|⚡">⚡ Neon Magenta (#FF1E8A)</option>
+                <option value="Heist Gold|#ffe875|👑">👑 Heist Gold (#FFE875)</option>
+                <option value="Cyber Cyan|#38bdf8|🛰️">🛰️ Cyber Cyan (#38BDF8)</option>
+                <option value="Emerald Matrix|#34A853|🛡️">🛡️ Emerald Matrix (#34A853)</option>
+                <option value="Sunset Coral|#ff6b35|🔥">🔥 Sunset Coral (#FF6B35)</option>
+                <option value="Electric Violet|#a855f7|👾">👾 Electric Violet (#A855F7)</option>
+              </select>
+              <p class="text-[11px] text-slate-400">Sets your squad's icon &amp; accent color on the Seminar Hall Map.</p>
             </div>
-            <select id="teamAvatarColor" name="teamAvatarColor" class="heist-input w-full px-3.5 py-2.5 rounded-lg text-sm">
-              <option value="Neon Magenta|#ff1e8a|⚡">⚡ Neon Magenta (#ff1e8a) — Arena Default</option>
-              <option value="Heist Gold|#ffe875|👑">👑 Heist Gold (#ffe875)</option>
-              <option value="Cyber Cyan|#38bdf8|🛰️">🛰️ Cyber Cyan (#38bdf8)</option>
-              <option value="Sunset Coral|#ff6b35|🔥">🔥 Sunset Coral (#ff6b35)</option>
-              <option value="Emerald Matrix|#34a853|👾">👾 Emerald Matrix (#34a853)</option>
-              <option value="Electric Violet|#a855f7|🔮">🔮 Electric Violet (#a855f7)</option>
-            </select>
-          </div>
-        </div>
 
-        <!-- Live Seminar Hall Map Badge Preview -->
-        <div id="previewBadgeCard" class="p-3.5 sm:p-4 rounded-lg bg-[#090314]/90 border border-[#ff1e8a]/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="flex items-center gap-3 min-w-0">
-            <div
-              id="previewBadgeIcon"
-              class="w-10 h-10 sm:w-11 sm:h-11 rounded-lg flex items-center justify-center text-lg sm:text-xl font-bold shrink-0 border"
-              style="background: rgba(255, 30, 138, 0.18); border-color: #ff1e8a; color: #ff1e8a;"
-            >
-              ⚡
-            </div>
-            <div class="min-w-0 flex-1">
-              <span class="block text-[9px] sm:text-[10px] font-mono uppercase tracking-widest text-slate-400">
-                LIVE SEMINAR HALL MAP AVATAR PREVIEW
-              </span>
-              <div class="flex items-center gap-2 mt-0.5 min-w-0">
-                <span
-                  id="previewBadgeTag"
-                  class="px-2 py-0.5 rounded font-mono text-xs font-extrabold tracking-widest border shrink-0"
-                  style="background: rgba(255, 30, 138, 0.2); border-color: #ff1e8a; color: #ffe875;"
-                >
-                  TAG
+            <!-- Live Seminar Hall Map Badge Preview -->
+            <div id="previewBadgeCard" class="p-3.5 rounded-lg bg-[#090314]/95 border border-[#ff1e8a]/60 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <span id="previewBadgeIcon" class="w-10 h-10 rounded-lg flex items-center justify-center text-lg bg-[#ff1e8a]/20 border border-[#ff1e8a] text-[#ff1e8a] shrink-0">
+                  ⚡
                 </span>
-                <span id="previewBadgeName" class="font-condensed font-extrabold text-base sm:text-lg tracking-wide text-white uppercase truncate">
-                  YOUR TEAM NAME
-                </span>
+                <div class="min-w-0">
+                  <span class="block text-[10px] font-mono uppercase tracking-widest text-slate-400">LIVE MAP BADGE</span>
+                  <div class="flex items-center gap-1.5 mt-0.5">
+                    <span id="previewBadgeTag" class="px-1.5 py-0.5 rounded bg-white/10 font-mono text-xs font-bold text-[#ffe875] border border-[#ff1e8a]/50 shrink-0">TAG</span>
+                    <span id="previewBadgeName" class="text-sm font-bold text-white truncate">YOUR TEAM NAME</span>
+                  </div>
+                </div>
+              </div>
+              <div class="text-right font-mono text-[10px] text-slate-400 shrink-0">
+                <span class="block text-[#ffe875] font-bold">CP 0/10</span>
+                <span>READY</span>
               </div>
             </div>
           </div>
-          <div class="text-left sm:text-right font-mono text-[11px] text-slate-300 border-t sm:border-t-0 border-white/10 pt-2 sm:pt-0">
-            <span class="block text-[#ffe875] font-bold">CHECKPOINT 0 / 10</span>
-            <span id="previewBadgeStack" class="text-slate-400 block truncate">Stack: Not selected</span>
-          </div>
         </div>
 
-        <!-- 4. Preferred Debugging Tech Stack (Kept as-is) -->
-        <fieldset class="space-y-2.5 pt-1">
-          <legend class="text-xs sm:text-sm font-semibold text-white leading-snug">
-            Which tech stack would you feel most comfortable debugging during the event? <span class="text-[#ff1e8a]">*</span>
-          </legend>
-          <div class="space-y-2.5">
-            <label class="flex items-start sm:items-center gap-3 p-3 sm:p-3.5 rounded-lg bg-[#090314]/85 border border-white/15 hover:border-[#ffe875] cursor-pointer transition has-[:checked]:border-[#ffe875] has-[:checked]:bg-[#ff1e8a]/15">
-              <input
-                type="radio"
-                name="preferredStack"
-                value="React (Vite) + Node.js / Express (Modern JavaScript full-stack)"
-                class="w-4 h-4 mt-0.5 sm:mt-0 shrink-0 accent-[#ff1e8a]"
-              />
-              <span class="text-xs sm:text-sm font-medium text-white leading-snug">React (Vite) + Node.js / Express (Modern JavaScript full-stack)</span>
-            </label>
-
-            <label class="flex items-start sm:items-center gap-3 p-3 sm:p-3.5 rounded-lg bg-[#090314]/85 border border-white/15 hover:border-[#ffe875] cursor-pointer transition has-[:checked]:border-[#ffe875] has-[:checked]:bg-[#ff1e8a]/15">
-              <input
-                type="radio"
-                name="preferredStack"
-                value="HTML / CSS / Vanilla JS + Node.js / Express (Lightweight web fundamentals)"
-                class="w-4 h-4 mt-0.5 sm:mt-0 shrink-0 accent-[#ff1e8a]"
-              />
-              <span class="text-xs sm:text-sm font-medium text-white leading-snug">HTML / CSS / Vanilla JS + Node.js / Express (Lightweight web fundamentals)</span>
-            </label>
-
-            <label class="flex items-start sm:items-center gap-3 p-3 sm:p-3.5 rounded-lg bg-[#090314]/85 border border-white/15 hover:border-[#ffe875] cursor-pointer transition has-[:checked]:border-[#ffe875] has-[:checked]:bg-[#ff1e8a]/15">
-              <input
-                type="radio"
-                name="preferredStack"
-                value="Next.js (Full-Stack React) (Unified frontend & backend)"
-                class="w-4 h-4 mt-0.5 sm:mt-0 shrink-0 accent-[#ff1e8a]"
-              />
-              <span class="text-xs sm:text-sm font-medium text-white leading-snug">Next.js (Full-Stack React) (Unified frontend &amp; backend)</span>
-            </label>
-
-            <label class="flex items-start sm:items-center gap-3 p-3 sm:p-3.5 rounded-lg bg-[#090314]/85 border border-white/15 hover:border-[#ffe875] cursor-pointer transition has-[:checked]:border-[#ffe875] has-[:checked]:bg-[#ff1e8a]/15">
-              <input
-                type="radio"
-                name="preferredStack"
-                value="Python (Flask / FastAPI) + HTML / JS (Python backend with web frontend)"
-                class="w-4 h-4 mt-0.5 sm:mt-0 shrink-0 accent-[#ff1e8a]"
-              />
-              <span class="text-xs sm:text-sm font-medium text-white leading-snug">Python (Flask / FastAPI) + HTML / JS (Python backend with web frontend)</span>
-            </label>
-
-            <label class="flex items-start sm:items-center gap-3 p-3 sm:p-3.5 rounded-lg bg-[#090314]/85 border border-white/15 hover:border-[#ffe875] cursor-pointer transition has-[:checked]:border-[#ffe875] has-[:checked]:bg-[#ff1e8a]/15">
-              <input
-                type="radio"
-                name="preferredStack"
-                value="Any stack works — I'm here for the chaos!"
-                class="w-4 h-4 mt-0.5 sm:mt-0 shrink-0 accent-[#ff1e8a]"
-              />
-              <span class="text-xs sm:text-sm font-medium text-white leading-snug">Any stack works — I'm here for the chaos!</span>
-            </label>
-          </div>
-          <p id="preferredStackError" class="hidden text-xs font-medium text-[#ff4da6]"></p>
-        </fieldset>
-
         <!-- Step 1 Navigation -->
-        <div class="pt-4 border-t border-white/10 flex items-center justify-end">
+        <div class="pt-4 border-t border-white/10 flex justify-end">
           <button
             type="button"
             id="step1NextBtn"
             class="heist-cta-btn w-full sm:w-auto px-7 py-3 rounded-lg font-condensed font-extrabold text-base sm:text-lg tracking-widest uppercase text-white flex items-center justify-center gap-2"
           >
-            <span>NEXT: TEAM LEADER DETAILS</span>
-            <svg class="w-5 h-5 text-[#ffe875]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <span id="step1NextBtnLabel">NEXT: SOLO OPERATIVE DETAILS</span>
+            <svg class="w-5 h-5 text-[#ffe875] shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
             </svg>
           </button>
@@ -902,7 +807,7 @@
       </section>
 
       <!-- ===================================================================
-           STEP 2 — TEAM LEADER DETAILS (Primary Point of Contact)
+           STEP 2 — SOLO OPERATIVE DETAILS OR TEAM LEADER DETAILS
            =================================================================== -->
       <section id="wizardStep2" class="hidden heist-card rounded-xl p-4 sm:p-7 space-y-5 sm:space-y-6">
         <span class="corner-bracket corner-tl"></span>
@@ -915,11 +820,11 @@
             <span class="px-2 sm:px-2.5 py-1 rounded bg-[#ff1e8a]/25 border border-[#ff1e8a] font-mono text-[11px] sm:text-xs font-bold text-[#ffe875] shrink-0">
               STEP 02
             </span>
-            <h2 class="font-condensed font-extrabold text-lg sm:text-2xl tracking-wide uppercase text-white">
-              Team Leader Details (Primary Point of Contact)
+            <h2 id="step2Heading" class="font-condensed font-extrabold text-lg sm:text-2xl tracking-wide uppercase text-white">
+              Solo Operative Details
             </h2>
           </div>
-          <span class="text-[10px] sm:text-[11px] font-mono text-[#7dd3fc]">SQUAD LEAD · REPO OWNER</span>
+          <span id="step2Badge" class="text-[10px] sm:text-[11px] font-mono text-[#7dd3fc]">SOLO OPERATIVE · REPO OWNER</span>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
@@ -932,9 +837,9 @@
               type="text"
               id="leaderName"
               name="leaderName"
-              placeholder="Team Leader full name"
+              placeholder="Your full name"
               autocomplete="off"
-              class="heist-input w-full px-3.5 py-2.5 rounded-lg text-sm"
+              class="heist-input w-full px-3.5 py-2.5 rounded-lg"
             />
             <p id="leaderNameError" class="hidden text-xs font-medium text-[#ff4da6]"></p>
           </div>
@@ -950,7 +855,7 @@
               name="leaderEnrollment"
               placeholder="e.g. 0157CS231001"
               autocomplete="off"
-              class="heist-input w-full px-3.5 py-2.5 rounded-lg text-sm font-mono uppercase"
+              class="heist-input w-full px-3.5 py-2.5 rounded-lg font-mono uppercase"
             />
             <p id="leaderEnrollmentError" class="hidden text-xs font-medium text-[#ff4da6]"></p>
           </div>
@@ -960,7 +865,7 @@
             <label for="leaderBranch" class="block text-xs sm:text-sm font-semibold text-slate-100">
               Branch <span class="text-[#ff1e8a]">*</span>
             </label>
-            <select id="leaderBranch" name="leaderBranch" class="heist-input w-full px-3.5 py-2.5 rounded-lg text-sm">
+            <select id="leaderBranch" name="leaderBranch" class="heist-input w-full px-3.5 py-2.5 rounded-lg">
               <option value="">Select branch...</option>
               <option value="CSE">CSE</option>
               <option value="CSE - AIML">CSE - AIML</option>
@@ -977,7 +882,7 @@
             <label for="leaderYear" class="block text-xs sm:text-sm font-semibold text-slate-100">
               Year of Study <span class="text-[#ff1e8a]">*</span>
             </label>
-            <select id="leaderYear" name="leaderYear" class="heist-input w-full px-3.5 py-2.5 rounded-lg text-sm">
+            <select id="leaderYear" name="leaderYear" class="heist-input w-full px-3.5 py-2.5 rounded-lg">
               <option value="">Select year...</option>
               <option value="1st Year">1st Year</option>
               <option value="2nd Year">2nd Year</option>
@@ -993,7 +898,7 @@
               <label for="leaderWhatsapp" class="block text-xs sm:text-sm font-semibold text-slate-100">
                 WhatsApp Number <span class="text-[#ff1e8a]">*</span>
               </label>
-              <span id="leaderWhatsappTag" class="text-[11px] font-mono text-slate-400">10 DIGITS</span>
+              <span class="text-[11px] font-mono text-slate-400">10 DIGITS</span>
             </div>
             <div class="flex items-stretch">
               <span class="px-3 flex items-center rounded-l-lg bg-[#140729] border border-r-0 border-[#ff4da6]/35 text-xs font-mono text-[#ffe875] shrink-0">
@@ -1023,7 +928,7 @@
               type="email"
               id="leaderEmail"
               name="leaderEmail"
-              placeholder="leader@example.com"
+              placeholder="you@example.com"
               autocomplete="off"
               class="heist-input w-full px-3.5 py-2.5 rounded-lg"
             />
@@ -1054,26 +959,84 @@
               />
             </div>
             <p class="text-[11px] text-slate-400">
-              Required to programmatically grant repository <code class="text-[#ffe875]">push</code> access via GitHub's Collaborator REST API.
+              Required so our GitHub collaborator API can grant push access to your private checkpoint repository.
             </p>
             <p id="leaderGithubError" class="hidden text-xs font-medium text-[#ff4da6]"></p>
           </div>
         </div>
 
-        <!-- Step 2 Navigation -->
+        <!-- Preferred Debugging Tech Stack -->
+        <fieldset class="space-y-2.5 pt-2 border-t border-white/10">
+          <legend class="text-xs sm:text-sm font-semibold text-slate-100">
+            Which tech stack would you feel most comfortable debugging during the event? <span class="text-[#ff1e8a]">*</span>
+          </legend>
+          <div class="space-y-2">
+            <label class="flex items-start sm:items-center gap-3 p-3 rounded-lg bg-[#090314]/85 border border-white/15 hover:border-[#ffe875] cursor-pointer transition has-[:checked]:border-[#ffe875] has-[:checked]:bg-[#ff1e8a]/15">
+              <input type="radio" name="preferredStack" value="React (Vite) + Node.js / Express (Modern JavaScript full-stack)" class="w-4 h-4 mt-0.5 sm:mt-0 shrink-0 accent-[#ff1e8a]" />
+              <span class="text-xs sm:text-sm text-slate-100 leading-snug">React (Vite) + Node.js / Express (Modern JavaScript full-stack)</span>
+            </label>
+
+            <label class="flex items-start sm:items-center gap-3 p-3 rounded-lg bg-[#090314]/85 border border-white/15 hover:border-[#ffe875] cursor-pointer transition has-[:checked]:border-[#ffe875] has-[:checked]:bg-[#ff1e8a]/15">
+              <input type="radio" name="preferredStack" value="HTML / CSS / Vanilla JS + Node.js / Express (Lightweight web fundamentals)" class="w-4 h-4 mt-0.5 sm:mt-0 shrink-0 accent-[#ff1e8a]" />
+              <span class="text-xs sm:text-sm text-slate-100 leading-snug">HTML / CSS / Vanilla JS + Node.js / Express (Lightweight web fundamentals)</span>
+            </label>
+
+            <label class="flex items-start sm:items-center gap-3 p-3 rounded-lg bg-[#090314]/85 border border-white/15 hover:border-[#ffe875] cursor-pointer transition has-[:checked]:border-[#ffe875] has-[:checked]:bg-[#ff1e8a]/15">
+              <input type="radio" name="preferredStack" value="Next.js (Full-Stack React) (Unified frontend & backend)" class="w-4 h-4 mt-0.5 sm:mt-0 shrink-0 accent-[#ff1e8a]" />
+              <span class="text-xs sm:text-sm text-slate-100 leading-snug">Next.js (Full-Stack React) (Unified frontend &amp; backend)</span>
+            </label>
+
+            <label class="flex items-start sm:items-center gap-3 p-3 rounded-lg bg-[#090314]/85 border border-white/15 hover:border-[#ffe875] cursor-pointer transition has-[:checked]:border-[#ffe875] has-[:checked]:bg-[#ff1e8a]/15">
+              <input type="radio" name="preferredStack" value="Python (Flask / FastAPI) + HTML / JS (Python backend with web frontend)" class="w-4 h-4 mt-0.5 sm:mt-0 shrink-0 accent-[#ff1e8a]" />
+              <span class="text-xs sm:text-sm text-slate-100 leading-snug">Python (Flask / FastAPI) + HTML / JS (Python backend with web frontend)</span>
+            </label>
+
+            <label class="flex items-start sm:items-center gap-3 p-3 rounded-lg bg-[#090314]/85 border border-white/15 hover:border-[#ffe875] cursor-pointer transition has-[:checked]:border-[#ffe875] has-[:checked]:bg-[#ff1e8a]/15">
+              <input type="radio" name="preferredStack" value="Any stack works — I'm here for the chaos!" class="w-4 h-4 mt-0.5 sm:mt-0 shrink-0 accent-[#ff1e8a]" />
+              <span class="text-xs sm:text-sm text-slate-100 leading-snug">Any stack works — I'm here for the chaos!</span>
+            </label>
+          </div>
+          <p id="preferredStackError" class="hidden text-xs font-medium text-[#ff4da6]"></p>
+        </fieldset>
+
+        <!-- Duplicate Warning Banner (Used on Step 2 when Solo submits directly) -->
+        <div id="soloDuplicateWarningBanner" class="hidden p-4 rounded-lg bg-[#2b0614] border-2 border-[#ff1e8a] shadow-[0_0_24px_rgba(255,30,138,0.4)] flex items-start gap-3">
+          <svg class="w-5 h-5 text-[#ffe875] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+          </svg>
+          <div class="text-xs sm:text-sm space-y-1">
+            <p class="font-mono font-bold uppercase text-[#ffe875]">Duplicate Registration Blocked</p>
+            <p id="soloDuplicateWarningText" class="text-rose-100 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- Step 2 Navigation (Solo submits directly · Team advances to Step 3) -->
         <div class="pt-4 border-t border-white/10 flex flex-col-reverse sm:flex-row items-center justify-between gap-3">
           <button
             type="button"
             id="step2BackBtn"
             class="w-full sm:w-auto px-5 py-3 rounded-lg bg-white/10 hover:bg-white/15 border border-white/20 font-condensed font-bold text-base tracking-wider uppercase text-slate-200 transition min-h-[46px]"
           >
-            ← Back to Team Setup
+            ← Back
           </button>
 
+          <!-- Shown when entryMode === 'solo' -->
+          <button
+            type="submit"
+            id="soloSubmitBtn"
+            class="heist-cta-btn w-full sm:w-auto px-7 sm:px-8 py-3.5 rounded-lg font-condensed font-extrabold text-base sm:text-xl tracking-widest uppercase text-white flex items-center justify-center gap-2.5 disabled:opacity-60 disabled:cursor-not-allowed"
+          >
+            <span id="soloSubmitBtnLabel">LOCK IN SOLO REGISTRATION</span>
+            <svg class="w-5 h-5 text-[#ffe875] shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </button>
+
+          <!-- Shown when entryMode === 'squad' -->
           <button
             type="button"
             id="step2NextBtn"
-            class="heist-cta-btn w-full sm:w-auto px-7 py-3 rounded-lg font-condensed font-extrabold text-base sm:text-lg tracking-widest uppercase text-white flex items-center justify-center gap-2"
+            class="hidden heist-cta-btn w-full sm:w-auto px-7 py-3 rounded-lg font-condensed font-extrabold text-base sm:text-lg tracking-widest uppercase text-white flex items-center justify-center gap-2"
           >
             <span>NEXT: TEAMMATE 2 &amp; 3 DETAILS</span>
             <svg class="w-5 h-5 text-[#ffe875] shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -1084,7 +1047,7 @@
       </section>
 
       <!-- ===================================================================
-           STEP 3 — TEAMMATE 2 & TEAMMATE 3 DETAILS (2–3 Member Squad Roster)
+           STEP 3 — TEAMMATE 2 & TEAMMATE 3 DETAILS (Team Entry Only)
            =================================================================== -->
       <section id="wizardStep3" class="hidden heist-card rounded-xl p-4 sm:p-7 space-y-5 sm:space-y-6">
         <span class="corner-bracket corner-tl"></span>
@@ -1114,7 +1077,6 @@
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <!-- Full Name -->
             <div class="space-y-1.5">
               <label for="m2Name" class="block text-xs font-semibold text-slate-100">
                 Full Name <span class="text-[#ff1e8a]">*</span>
@@ -1125,12 +1087,11 @@
                 name="m2Name"
                 placeholder="Teammate 2 full name"
                 autocomplete="off"
-                class="heist-input w-full px-3.5 py-2.5 rounded-lg text-sm"
+                class="heist-input w-full px-3.5 py-2.5 rounded-lg"
               />
               <p id="m2NameError" class="hidden text-xs font-medium text-[#ff4da6]"></p>
             </div>
 
-            <!-- Enrollment Number -->
             <div class="space-y-1.5">
               <label for="m2Enrollment" class="block text-xs font-semibold text-slate-100">
                 Enrollment Number <span class="text-[#ff1e8a]">*</span>
@@ -1141,17 +1102,16 @@
                 name="m2Enrollment"
                 placeholder="e.g. 0157AL231042"
                 autocomplete="off"
-                class="heist-input w-full px-3.5 py-2.5 rounded-lg text-sm font-mono uppercase"
+                class="heist-input w-full px-3.5 py-2.5 rounded-lg font-mono uppercase"
               />
               <p id="m2EnrollmentError" class="hidden text-xs font-medium text-[#ff4da6]"></p>
             </div>
 
-            <!-- Branch & Year -->
             <div class="space-y-1.5">
               <label for="m2Branch" class="block text-xs font-semibold text-slate-100">
                 Branch <span class="text-[#ff1e8a]">*</span>
               </label>
-              <select id="m2Branch" name="m2Branch" class="heist-input w-full px-3.5 py-2.5 rounded-lg text-sm">
+              <select id="m2Branch" name="m2Branch" class="heist-input w-full px-3.5 py-2.5 rounded-lg">
                 <option value="">Select branch...</option>
                 <option value="CSE">CSE</option>
                 <option value="CSE - AIML">CSE - AIML</option>
@@ -1168,7 +1128,7 @@
               <label for="m2Year" class="block text-xs font-semibold text-slate-100">
                 Year of Study <span class="text-[#ff1e8a]">*</span>
               </label>
-              <select id="m2Year" name="m2Year" class="heist-input w-full px-3.5 py-2.5 rounded-lg text-sm">
+              <select id="m2Year" name="m2Year" class="heist-input w-full px-3.5 py-2.5 rounded-lg">
                 <option value="">Select year...</option>
                 <option value="1st Year">1st Year</option>
                 <option value="2nd Year">2nd Year</option>
@@ -1178,7 +1138,6 @@
               <p id="m2YearError" class="hidden text-xs font-medium text-[#ff4da6]"></p>
             </div>
 
-            <!-- WhatsApp Number -->
             <div class="space-y-1.5">
               <label for="m2Whatsapp" class="block text-xs font-semibold text-slate-100">
                 WhatsApp Number <span class="text-[#ff1e8a]">*</span>
@@ -1201,7 +1160,6 @@
               <p id="m2WhatsappError" class="hidden text-xs font-medium text-[#ff4da6]"></p>
             </div>
 
-            <!-- GitHub Username -->
             <div class="space-y-1.5">
               <label for="m2Github" class="block text-xs font-semibold text-slate-100">
                 GitHub Username <span class="text-[#ff1e8a]">*</span>
@@ -1247,7 +1205,6 @@
           </div>
 
           <div id="member3FieldsWrapper" class="hidden pt-3 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <!-- Full Name -->
             <div class="space-y-1.5">
               <label for="m3Name" class="block text-xs font-semibold text-slate-100">
                 Full Name <span class="text-[#ff1e8a]">*</span>
@@ -1258,12 +1215,11 @@
                 name="m3Name"
                 placeholder="Teammate 3 full name"
                 autocomplete="off"
-                class="heist-input w-full px-3.5 py-2.5 rounded-lg text-sm"
+                class="heist-input w-full px-3.5 py-2.5 rounded-lg"
               />
               <p id="m3NameError" class="hidden text-xs font-medium text-[#ff4da6]"></p>
             </div>
 
-            <!-- Enrollment Number -->
             <div class="space-y-1.5">
               <label for="m3Enrollment" class="block text-xs font-semibold text-slate-100">
                 Enrollment Number <span class="text-[#ff1e8a]">*</span>
@@ -1274,17 +1230,16 @@
                 name="m3Enrollment"
                 placeholder="e.g. 0157CY231019"
                 autocomplete="off"
-                class="heist-input w-full px-3.5 py-2.5 rounded-lg text-sm font-mono uppercase"
+                class="heist-input w-full px-3.5 py-2.5 rounded-lg font-mono uppercase"
               />
               <p id="m3EnrollmentError" class="hidden text-xs font-medium text-[#ff4da6]"></p>
             </div>
 
-            <!-- Branch & Year -->
             <div class="space-y-1.5">
               <label for="m3Branch" class="block text-xs font-semibold text-slate-100">
                 Branch <span class="text-[#ff1e8a]">*</span>
               </label>
-              <select id="m3Branch" name="m3Branch" class="heist-input w-full px-3.5 py-2.5 rounded-lg text-sm">
+              <select id="m3Branch" name="m3Branch" class="heist-input w-full px-3.5 py-2.5 rounded-lg">
                 <option value="">Select branch...</option>
                 <option value="CSE">CSE</option>
                 <option value="CSE - AIML">CSE - AIML</option>
@@ -1301,7 +1256,7 @@
               <label for="m3Year" class="block text-xs font-semibold text-slate-100">
                 Year of Study <span class="text-[#ff1e8a]">*</span>
               </label>
-              <select id="m3Year" name="m3Year" class="heist-input w-full px-3.5 py-2.5 rounded-lg text-sm">
+              <select id="m3Year" name="m3Year" class="heist-input w-full px-3.5 py-2.5 rounded-lg">
                 <option value="">Select year...</option>
                 <option value="1st Year">1st Year</option>
                 <option value="2nd Year">2nd Year</option>
@@ -1311,7 +1266,6 @@
               <p id="m3YearError" class="hidden text-xs font-medium text-[#ff4da6]"></p>
             </div>
 
-            <!-- WhatsApp Number -->
             <div class="space-y-1.5">
               <label for="m3Whatsapp" class="block text-xs font-semibold text-slate-100">
                 WhatsApp Number <span class="text-[#ff1e8a]">*</span>
@@ -1334,7 +1288,6 @@
               <p id="m3WhatsappError" class="hidden text-xs font-medium text-[#ff4da6]"></p>
             </div>
 
-            <!-- GitHub Username -->
             <div class="space-y-1.5">
               <label for="m3Github" class="block text-xs font-semibold text-slate-100">
                 GitHub Username <span class="text-[#ff1e8a]">*</span>
@@ -1364,7 +1317,7 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
           </svg>
           <div class="text-xs sm:text-sm space-y-1">
-            <p class="font-mono font-bold uppercase text-[#ffe875]">Duplicate Squad / Operative Blocked</p>
+            <p class="font-mono font-bold uppercase text-[#ffe875]">Duplicate Squad Blocked</p>
             <p id="duplicateWarningText" class="text-rose-100 leading-relaxed"></p>
           </div>
         </div>
@@ -1376,15 +1329,15 @@
             id="step3BackBtn"
             class="w-full sm:w-auto px-5 py-3 rounded-lg bg-white/10 hover:bg-white/15 border border-white/20 font-condensed font-bold text-base tracking-wider uppercase text-slate-200 transition min-h-[46px]"
           >
-            ← Back to Team Leader
+            ← Back to Leader Details
           </button>
 
           <button
             type="submit"
-            id="submitRegBtn"
+            id="squadSubmitBtn"
             class="heist-cta-btn w-full sm:w-auto px-7 sm:px-8 py-3.5 rounded-lg font-condensed font-extrabold text-base sm:text-xl tracking-widest uppercase text-white flex items-center justify-center gap-2.5 disabled:opacity-60 disabled:cursor-not-allowed"
           >
-            <span id="submitBtnLabel">LOCK IN SQUAD REGISTRATION</span>
+            <span id="squadSubmitBtnLabel">LOCK IN SQUAD REGISTRATION</span>
             <svg class="w-5 h-5 text-[#ffe875] shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
             </svg>
@@ -1402,7 +1355,7 @@
     </p>
   </footer>
 
-  <!-- Non-Blocking Toast Notification (Mobile-Centered Bottom Bar) -->
+  <!-- Non-Blocking Toast Notification -->
   <div id="toastBanner" class="fixed bottom-4 left-3.5 right-3.5 sm:left-auto sm:right-5 sm:bottom-5 z-50 hidden sm:max-w-sm px-4 py-3 rounded-lg bg-[#140729] border border-[#ffe875] shadow-[0_0_20px_rgba(255,30,138,0.55)] text-xs font-mono text-white flex items-center gap-2.5">
     <span class="w-2 h-2 rounded-full bg-[#ff1e8a] shrink-0"></span>
     <span id="toastMessage" class="leading-snug">Notification</span>
@@ -1415,104 +1368,91 @@
       // =======================================================================
       // CONFIGURATION & VALIDATION REGEXES
       // =======================================================================
-      // Connected Google Apps Script Web App (/exec) endpoint:
       const GOOGLE_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwEzL7KwOhCpIsMSOS71aluaWrZrpVGFMEBg9B6tNOut4uYmulH9adG-lqhE1rbjFO3LA/exec';
       const STORAGE_KEY = 'gdg_lncts_the_code_heist_squads_v2';
 
-      const TEAM_TAG_REGEX = /^[A-Z0-9]{3}$/;
-      const MOBILE_REGEX = /^[6-9]\d{9}$/;
-      const EMAIL_REGEX = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
-      const ENROLLMENT_REGEX = /^[A-Z0-9]{8,16}$/;
-      const GITHUB_USERNAME_REGEX = /^[a-zA-Z0-9](?:[a-zA-Z0-9]|-(?=[a-zA-Z0-9])){0,38}$/;
+      const REGEX = {
+        teamTag: /^[A-Z0-9]{3}$/,
+        phone: /^[6-9]\d{9}$/,
+        email: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+        enrollment: /^[A-Z0-9-]{6,20}$/,
+        github: /^[a-zA-Z0-9](?:[a-zA-Z0-9]|-(?=[a-zA-Z0-9])){0,38}$/
+      };
 
-      // =======================================================================
-      // DOM REFERENCES
-      // =======================================================================
+      const state = {
+        currentStep: 1,
+        entryMode: 'solo', // 'solo' (2 steps total) | 'squad' (3 steps total)
+        hasMember3: false,
+        lastPassId: ''
+      };
+
       const dom = {
         form: document.getElementById('codeHeistWizardForm'),
-        wizardProgressSection: document.getElementById('wizardProgressSection'),
-        wizardStepIndicatorText: document.getElementById('wizardStepIndicatorText'),
-        wizardPercentText: document.getElementById('wizardPercentText'),
-        wizardProgressBar: document.getElementById('wizardProgressBar'),
-        stepPills: document.querySelectorAll('.step-pill'),
-
-        // Steps
-        step1: document.getElementById('wizardStep1'),
-        step2: document.getElementById('wizardStep2'),
-        step3: document.getElementById('wizardStep3'),
-
-        // Step 1: Team Identity & Arena Setup
+        progressSection: document.getElementById('wizardProgressSection'),
+        stepIndicatorText: document.getElementById('wizardStepIndicatorText'),
+        percentText: document.getElementById('wizardPercentText'),
+        progressBar: document.getElementById('wizardProgressBar'),
+        stepPillsGrid: document.getElementById('stepPillsGrid'),
+        stepPills: Array.from(document.querySelectorAll('.step-pill')),
+        step1PillLabel: document.getElementById('step1PillLabel'),
+        step2PillLabel: document.getElementById('step2PillLabel'),
+        step3PillBtn: document.getElementById('step3PillBtn'),
+        steps: {
+          1: document.getElementById('wizardStep1'),
+          2: document.getElementById('wizardStep2'),
+          3: document.getElementById('wizardStep3')
+        },
+        // Step 1
+        entryModeRadios: Array.from(document.querySelectorAll('input[name="entryMode"]')),
+        teamArenaSetupWrapper: document.getElementById('teamArenaSetupWrapper'),
         teamName: document.getElementById('teamName'),
         teamNameCounter: document.getElementById('teamNameCounter'),
-        teamNameError: document.getElementById('teamNameError'),
         teamTag: document.getElementById('teamTag'),
-        teamTagError: document.getElementById('teamTagError'),
         teamAvatarColor: document.getElementById('teamAvatarColor'),
         previewBadgeCard: document.getElementById('previewBadgeCard'),
         previewBadgeIcon: document.getElementById('previewBadgeIcon'),
         previewBadgeTag: document.getElementById('previewBadgeTag'),
         previewBadgeName: document.getElementById('previewBadgeName'),
-        previewBadgeStack: document.getElementById('previewBadgeStack'),
-        preferredStackRadios: document.querySelectorAll('input[name="preferredStack"]'),
-        preferredStackError: document.getElementById('preferredStackError'),
         step1NextBtn: document.getElementById('step1NextBtn'),
-
-        // Step 2: Team Leader Details
+        step1NextBtnLabel: document.getElementById('step1NextBtnLabel'),
+        // Step 2
+        step2Heading: document.getElementById('step2Heading'),
+        step2Badge: document.getElementById('step2Badge'),
         leaderName: document.getElementById('leaderName'),
-        leaderNameError: document.getElementById('leaderNameError'),
         leaderEnrollment: document.getElementById('leaderEnrollment'),
-        leaderEnrollmentError: document.getElementById('leaderEnrollmentError'),
         leaderBranch: document.getElementById('leaderBranch'),
-        leaderBranchError: document.getElementById('leaderBranchError'),
         leaderYear: document.getElementById('leaderYear'),
-        leaderYearError: document.getElementById('leaderYearError'),
         leaderWhatsapp: document.getElementById('leaderWhatsapp'),
-        leaderWhatsappTag: document.getElementById('leaderWhatsappTag'),
-        leaderWhatsappError: document.getElementById('leaderWhatsappError'),
         leaderEmail: document.getElementById('leaderEmail'),
-        leaderEmailError: document.getElementById('leaderEmailError'),
         leaderGithub: document.getElementById('leaderGithub'),
         leaderGithubPreview: document.getElementById('leaderGithubPreview'),
-        leaderGithubError: document.getElementById('leaderGithubError'),
+        soloDuplicateBanner: document.getElementById('soloDuplicateWarningBanner'),
+        soloDuplicateText: document.getElementById('soloDuplicateWarningText'),
         step2BackBtn: document.getElementById('step2BackBtn'),
+        soloSubmitBtn: document.getElementById('soloSubmitBtn'),
+        soloSubmitBtnLabel: document.getElementById('soloSubmitBtnLabel'),
         step2NextBtn: document.getElementById('step2NextBtn'),
-
-        // Step 3: Teammate 2 & Teammate 3 Details
+        // Step 3
         m2Name: document.getElementById('m2Name'),
-        m2NameError: document.getElementById('m2NameError'),
         m2Enrollment: document.getElementById('m2Enrollment'),
-        m2EnrollmentError: document.getElementById('m2EnrollmentError'),
         m2Branch: document.getElementById('m2Branch'),
-        m2BranchError: document.getElementById('m2BranchError'),
         m2Year: document.getElementById('m2Year'),
-        m2YearError: document.getElementById('m2YearError'),
         m2Whatsapp: document.getElementById('m2Whatsapp'),
-        m2WhatsappError: document.getElementById('m2WhatsappError'),
         m2Github: document.getElementById('m2Github'),
-        m2GithubError: document.getElementById('m2GithubError'),
-
         toggleMember3Btn: document.getElementById('toggleMember3Btn'),
         member3FieldsWrapper: document.getElementById('member3FieldsWrapper'),
         m3Name: document.getElementById('m3Name'),
-        m3NameError: document.getElementById('m3NameError'),
         m3Enrollment: document.getElementById('m3Enrollment'),
-        m3EnrollmentError: document.getElementById('m3EnrollmentError'),
         m3Branch: document.getElementById('m3Branch'),
-        m3BranchError: document.getElementById('m3BranchError'),
         m3Year: document.getElementById('m3Year'),
-        m3YearError: document.getElementById('m3YearError'),
         m3Whatsapp: document.getElementById('m3Whatsapp'),
-        m3WhatsappError: document.getElementById('m3WhatsappError'),
         m3Github: document.getElementById('m3Github'),
-        m3GithubError: document.getElementById('m3GithubError'),
-
-        duplicateWarningBanner: document.getElementById('duplicateWarningBanner'),
-        duplicateWarningText: document.getElementById('duplicateWarningText'),
+        duplicateBanner: document.getElementById('duplicateWarningBanner'),
+        duplicateText: document.getElementById('duplicateWarningText'),
         step3BackBtn: document.getElementById('step3BackBtn'),
-        submitRegBtn: document.getElementById('submitRegBtn'),
-        submitBtnLabel: document.getElementById('submitBtnLabel'),
-
-        // Crew Pass Controls
+        squadSubmitBtn: document.getElementById('squadSubmitBtn'),
+        squadSubmitBtnLabel: document.getElementById('squadSubmitBtnLabel'),
+        // Crew Pass
         crewPassSection: document.getElementById('crewPassSection'),
         sheetSyncStatusPill: document.getElementById('sheetSyncStatusPill'),
         crewPassIdText: document.getElementById('crewPassIdText'),
@@ -1520,58 +1460,34 @@
         printCrewPassBtn: document.getElementById('printCrewPassBtn'),
         crewPassDetailsGrid: document.getElementById('crewPassDetailsGrid'),
         registerAnotherBtn: document.getElementById('registerAnotherBtn'),
-
         // Toast
         toastBanner: document.getElementById('toastBanner'),
         toastMessage: document.getElementById('toastMessage')
       };
 
-      let currentStep = 1;
-      let hasMember3 = false;
-      let toastTimer = null;
-
       // =======================================================================
-      // HELPERS & STORAGE
+      // SANITIZATION & UI HELPERS
       // =======================================================================
-      function showToast(msg) {
-        dom.toastMessage.textContent = msg;
-        dom.toastBanner.classList.remove('hidden');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          dom.toastBanner.classList.add('hidden');
-        }, 3000);
+      function sanitizeName(val) {
+        return String(val || '').replace(/\s+/g, ' ').trim();
       }
 
-      function copyToClipboard(text, feedback) {
-        const temp = document.createElement('textarea');
-        temp.value = text;
-        temp.style.position = 'fixed';
-        temp.style.opacity = '0';
-        document.body.appendChild(temp);
-        temp.select();
-        try {
-          document.execCommand('copy');
-          showToast(feedback);
-        } catch (err) {
-          showToast('Unable to copy text.');
+      function sanitizePhone(val) {
+        let digits = String(val || '').replace(/\D/g, '');
+        if (digits.length === 12 && digits.startsWith('91')) {
+          digits = digits.slice(2);
+        } else if (digits.length === 11 && digits.startsWith('0')) {
+          digits = digits.slice(1);
         }
-        document.body.removeChild(temp);
+        return digits;
       }
 
-      function escapeHtml(val) {
-        return String(val)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
+      function sanitizeEnrollment(val) {
+        return String(val || '').replace(/\s+/g, '').toUpperCase();
       }
 
-      function sanitizeIndianMobile(raw) {
-        return raw.trim().replace(/^\+?91[\s-]*/, '').replace(/\D/g, '').slice(0, 10);
-      }
-
-      function sanitizeGithubUsername(raw) {
-        return raw
+      function sanitizeGithub(val) {
+        return String(val || '')
           .trim()
           .replace(/^https?:\/\/(www\.)?github\.com\//i, '')
           .replace(/^@+/, '')
@@ -1579,742 +1495,595 @@
           .trim();
       }
 
-      function getRadioValue(nodeList) {
-        for (const r of nodeList) {
-          if (r.checked) return r.value;
-        }
-        return '';
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
       }
 
-      function parseAvatarPreference() {
-        const parts = (dom.teamAvatarColor.value || 'Neon Magenta|#ff1e8a|⚡').split('|');
-        return {
-          label: parts[0] || 'Neon Magenta',
-          hex: parts[1] || '#ff1e8a',
-          icon: parts[2] || '⚡'
-        };
+      let toastTimer = null;
+      function showToast(msg) {
+        dom.toastMessage.textContent = msg;
+        dom.toastBanner.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          dom.toastBanner.classList.add('hidden');
+        }, 3600);
       }
 
-      function getStoredSubmissions() {
+      function copyTextSafe(text) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        let copied = false;
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          return raw ? JSON.parse(raw) : [];
-        } catch (e) {
-          return [];
-        }
-      }
-
-      function saveSubmission(record) {
-        const list = getStoredSubmissions();
-        list.push(record);
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-        } catch (e) {
-          // Ignore quota limits
-        }
-      }
-
-      async function syncRecordToGoogleSheet(record) {
-        const webhookUrl = GOOGLE_SHEET_WEBHOOK_URL.trim();
-        if (!webhookUrl) {
-          return { synced: false, reason: 'no_url' };
-        }
-
-        try {
-          const response = await fetch(webhookUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(record)
-          });
-          const result = await response.json();
-          if (result && result.status === 'duplicate') {
-            return { synced: false, reason: 'duplicate' };
-          }
-          if (result && result.status === 'ok') {
-            return {
-              synced: true,
-              mode: 'verified',
-              teamId: result.team_id || record.teamId,
-              assignedRepo: result.assigned_repo || record.assignedRepo
-            };
-          }
-          return { synced: true, mode: 'sent', teamId: record.teamId, assignedRepo: record.assignedRepo };
+          copied = document.execCommand('copy');
         } catch (err) {
-          try {
-            await fetch(webhookUrl, {
-              method: 'POST',
-              mode: 'no-cors',
-              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-              body: JSON.stringify(record)
-            });
-            return { synced: true, mode: 'no_cors', teamId: record.teamId, assignedRepo: record.assignedRepo };
-          } catch (fallbackErr) {
-            return { synced: false, reason: 'network_error' };
-          }
+          copied = false;
+        }
+        document.body.removeChild(textarea);
+        if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => {});
         }
       }
 
-      function showFieldError(inputEl, errorEl, msg) {
-        if (msg) {
-          errorEl.textContent = msg;
-          errorEl.classList.remove('hidden');
-          if (inputEl) inputEl.style.borderColor = '#ff1e8a';
+      function setFieldError(inputEl, errorId, message) {
+        const errEl = document.getElementById(errorId);
+        if (!errEl) return;
+        if (message) {
+          errEl.textContent = message;
+          errEl.classList.remove('hidden');
+          if (inputEl) inputEl.classList.add('border-[#ff1e8a]');
         } else {
-          errorEl.classList.add('hidden');
-          if (inputEl) {
-            inputEl.style.borderColor = inputEl.value.trim() ? '#34A853' : '';
-          }
+          errEl.textContent = '';
+          errEl.classList.add('hidden');
+          if (inputEl) inputEl.classList.remove('border-[#ff1e8a]');
         }
       }
 
       // =======================================================================
-      // LIVE MAP BADGE PREVIEW
+      // ENTRY MODE SWITCHER (SOLO = 2 PAGES · TEAM = 3 PAGES)
       // =======================================================================
-      function updateMapBadgePreview() {
-        const nameVal = dom.teamName.value.trim().replace(/\s+/g, ' ');
-        const tagVal = dom.teamTag.value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 3);
-        const avatar = parseAvatarPreference();
-        const stackVal = getRadioValue(dom.preferredStackRadios);
+      function setEntryMode(mode) {
+        state.entryMode = mode === 'squad' ? 'squad' : 'solo';
+        const isSolo = state.entryMode === 'solo';
 
-        dom.teamNameCounter.textContent = `${dom.teamName.value.length} / 18`;
-        dom.previewBadgeName.textContent = nameVal || 'YOUR TEAM NAME';
-        dom.previewBadgeTag.textContent = tagVal || 'TAG';
-        dom.previewBadgeIcon.textContent = avatar.icon;
-        dom.previewBadgeIcon.style.borderColor = avatar.hex;
-        dom.previewBadgeIcon.style.color = avatar.hex;
-        dom.previewBadgeCard.style.borderColor = avatar.hex;
-        dom.previewBadgeTag.style.borderColor = avatar.hex;
-        dom.previewBadgeStack.textContent = stackVal
-          ? `Stack: ${stackVal.split('(')[0].trim()}`
-          : 'Stack: Not selected';
+        dom.entryModeRadios.forEach((r) => {
+          r.checked = r.value === state.entryMode;
+        });
+
+        if (isSolo) {
+          // Clean Step 1 for Solo Entry
+          dom.teamArenaSetupWrapper.classList.add('hidden');
+          dom.step1NextBtnLabel.textContent = 'NEXT: SOLO OPERATIVE DETAILS';
+
+          // 2-Step Stepper
+          dom.stepPillsGrid.className = 'grid grid-cols-2 gap-2 sm:gap-3';
+          dom.step1PillLabel.textContent = 'Entry Mode';
+          dom.step2PillLabel.textContent = 'Solo Details';
+          dom.step3PillBtn.classList.add('hidden');
+
+          // Step 2 configured as Solo Operative Details + Direct Submit
+          dom.step2Heading.textContent = 'Solo Operative Details';
+          dom.step2Badge.textContent = 'SOLO OPERATIVE · REPO OWNER';
+          dom.leaderName.placeholder = 'Your full name';
+          dom.leaderEmail.placeholder = 'you@example.com';
+          dom.soloSubmitBtn.classList.remove('hidden');
+          dom.step2NextBtn.classList.add('hidden');
+        } else {
+          // Reveal Team Identity & Arena Setup on Step 1 for Team Entry
+          dom.teamArenaSetupWrapper.classList.remove('hidden');
+          dom.step1NextBtnLabel.textContent = 'NEXT: TEAM LEADER DETAILS';
+
+          // 3-Step Stepper
+          dom.stepPillsGrid.className = 'grid grid-cols-3 gap-1.5 sm:gap-3';
+          dom.step1PillLabel.textContent = 'Team & Arena';
+          dom.step2PillLabel.textContent = 'Team Leader';
+          dom.step3PillBtn.classList.remove('hidden');
+
+          // Step 2 configured as Team Leader Details + Next to Step 3
+          dom.step2Heading.textContent = 'Team Leader Details (Primary Point of Contact)';
+          dom.step2Badge.textContent = 'SQUAD LEAD · REPO OWNER';
+          dom.leaderName.placeholder = 'Team Leader full name';
+          dom.leaderEmail.placeholder = 'leader@example.com';
+          dom.soloSubmitBtn.classList.add('hidden');
+          dom.step2NextBtn.classList.remove('hidden');
+        }
+
+        updateStepperVisuals(state.currentStep);
       }
 
-      // =======================================================================
-      // WIZARD STEP NAVIGATION
-      // =======================================================================
-      function goToStep(stepNum) {
-        currentStep = stepNum;
-        dom.step1.classList.toggle('hidden', stepNum !== 1);
-        dom.step2.classList.toggle('hidden', stepNum !== 2);
-        dom.step3.classList.toggle('hidden', stepNum !== 3);
+      function updateStepperVisuals(stepNum) {
+        const isSolo = state.entryMode === 'solo';
+        const totalSteps = isSolo ? 2 : 3;
+        const pct = Math.round((stepNum / totalSteps) * 100);
 
-        const titles = {
-          1: 'STEP 1 OF 3 · TEAM IDENTITY & ARENA SETUP',
-          2: 'STEP 2 OF 3 · TEAM LEADER DETAILS (PRIMARY CONTACT)',
-          3: 'STEP 3 OF 3 · TEAMMATE 2 & TEAMMATE 3 DETAILS'
-        };
-        const percents = { 1: 33, 2: 67, 3: 100 };
+        dom.progressBar.style.width = `${pct}%`;
+        dom.percentText.textContent = `${pct}%`;
 
-        dom.wizardStepIndicatorText.textContent = titles[stepNum];
-        dom.wizardPercentText.textContent = `${percents[stepNum]}%`;
-        dom.wizardProgressBar.style.width = `${(stepNum / 3) * 100}%`;
+        if (isSolo) {
+          dom.stepIndicatorText.textContent =
+            stepNum === 1
+              ? 'STEP 1 OF 2 · SELECT ENTRY FORMAT'
+              : 'STEP 2 OF 2 · SOLO OPERATIVE DETAILS';
+        } else {
+          const titles = {
+            1: 'STEP 1 OF 3 · TEAM IDENTITY & ARENA SETUP',
+            2: 'STEP 2 OF 3 · TEAM LEADER DETAILS',
+            3: 'STEP 3 OF 3 · TEAMMATE 2 & 3 DETAILS'
+          };
+          dom.stepIndicatorText.textContent = titles[stepNum];
+        }
 
         dom.stepPills.forEach((pill) => {
-          const s = Number(pill.getAttribute('data-step-nav'));
+          const s = Number(pill.dataset.stepNav);
           const badge = pill.querySelector('span:first-child');
           if (s === stepNum) {
-            pill.className = 'step-pill p-2 sm:p-2.5 rounded-lg border text-center sm:text-left transition flex flex-col sm:flex-row items-center gap-1 sm:gap-2 bg-[#ff1e8a]/25 border-[#ffe875] text-white min-w-0';
+            pill.classList.remove('bg-[#090314]/70', 'border-white/15', 'text-slate-400', 'bg-[#34A853]/15', 'border-[#34A853]/60', 'text-[#86efac]');
+            pill.classList.add('bg-[#ff1e8a]/20', 'border-[#ffe875]', 'text-white');
             badge.className = 'w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[#ffe875] text-[#090314] font-mono text-[11px] sm:text-xs font-extrabold flex items-center justify-center shrink-0';
           } else if (s < stepNum) {
-            pill.className = 'step-pill p-2 sm:p-2.5 rounded-lg border text-center sm:text-left transition flex flex-col sm:flex-row items-center gap-1 sm:gap-2 bg-[#34A853]/15 border-[#34A853]/60 text-[#86efac] min-w-0';
+            pill.classList.remove('bg-[#090314]/70', 'border-white/15', 'text-slate-400', 'bg-[#ff1e8a]/20', 'border-[#ffe875]', 'text-white');
+            pill.classList.add('bg-[#34A853]/15', 'border-[#34A853]/60', 'text-[#86efac]');
             badge.className = 'w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[#34A853] text-[#090314] font-mono text-[11px] sm:text-xs font-extrabold flex items-center justify-center shrink-0';
           } else {
-            pill.className = 'step-pill p-2 sm:p-2.5 rounded-lg border text-center sm:text-left transition flex flex-col sm:flex-row items-center gap-1 sm:gap-2 bg-[#090314]/70 border-white/15 text-slate-400 min-w-0';
+            pill.classList.remove('bg-[#ff1e8a]/20', 'border-[#ffe875]', 'text-white', 'bg-[#34A853]/15', 'border-[#34A853]/60', 'text-[#86efac]');
+            pill.classList.add('bg-[#090314]/70', 'border-white/15', 'text-slate-400');
             badge.className = 'w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-white/10 text-slate-300 font-mono text-[11px] sm:text-xs font-extrabold flex items-center justify-center shrink-0';
           }
         });
       }
 
-      // =======================================================================
-      // STEP 1 VALIDATION (TEAM IDENTITY & ARENA SETUP)
-      // =======================================================================
-      function validateStep1(showErrors = true) {
-        let valid = true;
+      function updateArenaBadgePreview() {
+        const rawName = sanitizeName(dom.teamName.value);
+        dom.teamNameCounter.textContent = `${dom.teamName.value.length} / 18`;
+        dom.previewBadgeName.textContent = rawName ? rawName.toUpperCase() : 'YOUR TEAM NAME';
 
-        // 1. Team Name (2..18 chars)
-        const cleanTeamName = dom.teamName.value.trim().replace(/\s+/g, ' ');
-        if (!cleanTeamName || cleanTeamName.length < 2 || cleanTeamName.length > 18) {
-          if (showErrors) {
-            showFieldError(dom.teamName, dom.teamNameError, 'Team Name is required (2 to 18 characters).');
+        const cleanTag = dom.teamTag.value.replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(0, 3);
+        dom.teamTag.value = cleanTag;
+        dom.previewBadgeTag.textContent = cleanTag || 'TAG';
+
+        const [, hex, emoji] = (dom.teamAvatarColor.value || 'Neon Magenta|#ff1e8a|⚡').split('|');
+        dom.previewBadgeIcon.textContent = emoji || '⚡';
+        dom.previewBadgeIcon.style.borderColor = hex;
+        dom.previewBadgeIcon.style.color = hex;
+        dom.previewBadgeIcon.style.backgroundColor = `${hex}26`;
+        dom.previewBadgeTag.style.borderColor = hex;
+        dom.previewBadgeCard.style.borderColor = `${hex}80`;
+      }
+
+      function goToStep(stepNum) {
+        state.currentStep = stepNum;
+        [1, 2, 3].forEach((s) => {
+          if (s === stepNum) {
+            dom.steps[s].classList.remove('hidden');
+          } else {
+            dom.steps[s].classList.add('hidden');
           }
-          valid = false;
-        } else {
-          showFieldError(dom.teamName, dom.teamNameError, '');
-        }
-
-        // 2. Team Tag / 3-Letter Callsign
-        const cleanTag = dom.teamTag.value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 3);
-        if (dom.teamTag.value !== cleanTag) {
-          dom.teamTag.value = cleanTag;
-        }
-        if (!TEAM_TAG_REGEX.test(cleanTag)) {
-          if (showErrors) {
-            showFieldError(dom.teamTag, dom.teamTagError, 'Enter an exact 3-character callsign (e.g. ALP, SYN).');
-          }
-          valid = false;
-        } else {
-          showFieldError(dom.teamTag, dom.teamTagError, '');
-        }
-
-        // 3. Preferred Debugging Tech Stack
-        const stack = getRadioValue(dom.preferredStackRadios);
-        if (!stack) {
-          if (showErrors) {
-            dom.preferredStackError.textContent = 'Please select your squad’s preferred debugging tech stack.';
-            dom.preferredStackError.classList.remove('hidden');
-          }
-          valid = false;
-        } else {
-          dom.preferredStackError.classList.add('hidden');
-        }
-
-        updateMapBadgePreview();
-        return valid;
+        });
+        updateStepperVisuals(stepNum);
+        dom.progressSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
 
       // =======================================================================
-      // STEP 2 VALIDATION (TEAM LEADER DETAILS)
+      // VALIDATION PER STEP
       // =======================================================================
-      function validateStep2(showErrors = true) {
+      function validateStep1() {
+        // Solo entry needs no extra fields on Step 1 — moves cleanly to Step 2
+        if (state.entryMode === 'solo') {
+          setFieldError(dom.teamName, 'teamNameError', '');
+          setFieldError(dom.teamTag, 'teamTagError', '');
+          return true;
+        }
+
+        let valid = true;
+        const name = sanitizeName(dom.teamName.value);
+        if (name.length < 2 || name.length > 18) {
+          setFieldError(dom.teamName, 'teamNameError', 'Enter a team name between 2 and 18 characters.');
+          valid = false;
+        } else {
+          setFieldError(dom.teamName, 'teamNameError', '');
+        }
+
+        const tag = dom.teamTag.value.trim().toUpperCase();
+        if (!REGEX.teamTag.test(tag)) {
+          setFieldError(dom.teamTag, 'teamTagError', 'Enter an exact 3-letter/digit callsign (e.g. ALP, SYN).');
+          valid = false;
+        } else {
+          setFieldError(dom.teamTag, 'teamTagError', '');
+        }
+
+        return valid;
+      }
+
+      function validateStep2() {
         let valid = true;
 
-        // 1. Leader Full Name
-        const lName = dom.leaderName.value.trim().replace(/\s+/g, ' ');
-        if (!lName || lName.length < 2) {
-          if (showErrors) showFieldError(dom.leaderName, dom.leaderNameError, 'Team Leader full name is required.');
+        const name = sanitizeName(dom.leaderName.value);
+        if (name.length < 2) {
+          setFieldError(dom.leaderName, 'leaderNameError', 'Enter full name (at least 2 characters).');
           valid = false;
         } else {
-          showFieldError(dom.leaderName, dom.leaderNameError, '');
+          setFieldError(dom.leaderName, 'leaderNameError', '');
         }
 
-        // 2. Enrollment Number / Scholar ID
-        const lEnroll = dom.leaderEnrollment.value.trim().toUpperCase().replace(/\s+/g, '');
-        if (dom.leaderEnrollment.value !== lEnroll) dom.leaderEnrollment.value = lEnroll;
-        if (!ENROLLMENT_REGEX.test(lEnroll)) {
-          if (showErrors) showFieldError(dom.leaderEnrollment, dom.leaderEnrollmentError, 'Enter a valid alphanumeric LNCTS Enrollment / Scholar ID.');
+        const enroll = sanitizeEnrollment(dom.leaderEnrollment.value);
+        dom.leaderEnrollment.value = enroll;
+        if (!REGEX.enrollment.test(enroll)) {
+          setFieldError(dom.leaderEnrollment, 'leaderEnrollmentError', 'Enter a valid Enrollment Number / Scholar ID.');
           valid = false;
         } else {
-          showFieldError(dom.leaderEnrollment, dom.leaderEnrollmentError, '');
+          setFieldError(dom.leaderEnrollment, 'leaderEnrollmentError', '');
         }
 
-        // 3. Branch & Year
         if (!dom.leaderBranch.value) {
-          if (showErrors) showFieldError(dom.leaderBranch, dom.leaderBranchError, 'Select branch.');
+          setFieldError(dom.leaderBranch, 'leaderBranchError', 'Select branch.');
           valid = false;
         } else {
-          showFieldError(dom.leaderBranch, dom.leaderBranchError, '');
+          setFieldError(dom.leaderBranch, 'leaderBranchError', '');
         }
 
         if (!dom.leaderYear.value) {
-          if (showErrors) showFieldError(dom.leaderYear, dom.leaderYearError, 'Select year of study.');
+          setFieldError(dom.leaderYear, 'leaderYearError', 'Select year of study.');
           valid = false;
         } else {
-          showFieldError(dom.leaderYear, dom.leaderYearError, '');
+          setFieldError(dom.leaderYear, 'leaderYearError', '');
         }
 
-        // 4. WhatsApp Number
-        const lPhone = sanitizeIndianMobile(dom.leaderWhatsapp.value);
-        if (dom.leaderWhatsapp.value !== lPhone) dom.leaderWhatsapp.value = lPhone;
-        if (!lPhone) {
-          dom.leaderWhatsappTag.textContent = '0/10 DIGITS';
-          dom.leaderWhatsappTag.className = 'text-[11px] font-mono text-slate-400';
-          if (showErrors) showFieldError(dom.leaderWhatsapp, dom.leaderWhatsappError, '10-digit WhatsApp number is required.');
-          valid = false;
-        } else if (!MOBILE_REGEX.test(lPhone)) {
-          dom.leaderWhatsappTag.textContent = `${lPhone.length}/10 INVALID`;
-          dom.leaderWhatsappTag.className = 'text-[11px] font-mono text-[#ff4da6]';
-          if (showErrors) showFieldError(dom.leaderWhatsapp, dom.leaderWhatsappError, 'Must be a valid 10-digit Indian mobile number.');
+        const phone = sanitizePhone(dom.leaderWhatsapp.value);
+        dom.leaderWhatsapp.value = phone;
+        if (!REGEX.phone.test(phone)) {
+          setFieldError(dom.leaderWhatsapp, 'leaderWhatsappError', 'Enter a valid 10-digit Indian WhatsApp number.');
           valid = false;
         } else {
-          dom.leaderWhatsappTag.textContent = '10/10 VALID ✓';
-          dom.leaderWhatsappTag.className = 'text-[11px] font-mono text-[#86efac] font-bold';
-          showFieldError(dom.leaderWhatsapp, dom.leaderWhatsappError, '');
+          setFieldError(dom.leaderWhatsapp, 'leaderWhatsappError', '');
         }
 
-        // 5. Email Address
-        const lEmail = dom.leaderEmail.value.trim().toLowerCase();
-        if (!lEmail || !EMAIL_REGEX.test(lEmail)) {
-          if (showErrors) showFieldError(dom.leaderEmail, dom.leaderEmailError, 'Enter a valid email address.');
+        const email = dom.leaderEmail.value.trim().toLowerCase();
+        dom.leaderEmail.value = email;
+        if (!REGEX.email.test(email)) {
+          setFieldError(dom.leaderEmail, 'leaderEmailError', 'Enter a valid email address.');
           valid = false;
         } else {
-          showFieldError(dom.leaderEmail, dom.leaderEmailError, '');
+          setFieldError(dom.leaderEmail, 'leaderEmailError', '');
         }
 
-        // 6. GitHub Username
-        const lGh = sanitizeGithubUsername(dom.leaderGithub.value);
-        if (dom.leaderGithub.value !== lGh) dom.leaderGithub.value = lGh;
-        dom.leaderGithubPreview.textContent = lGh ? `github.com/${lGh}` : 'github.com/username';
-        if (!lGh || !GITHUB_USERNAME_REGEX.test(lGh)) {
-          if (showErrors) {
-            showFieldError(dom.leaderGithub, dom.leaderGithubError, 'Enter a valid GitHub username (alphanumeric or single hyphens, not an email).');
-          }
+        const gh = sanitizeGithub(dom.leaderGithub.value);
+        dom.leaderGithub.value = gh;
+        if (!REGEX.github.test(gh)) {
+          setFieldError(dom.leaderGithub, 'leaderGithubError', 'Enter a valid GitHub username (letters, numbers, single hyphens — not an email).');
           valid = false;
         } else {
-          showFieldError(dom.leaderGithub, dom.leaderGithubError, '');
+          setFieldError(dom.leaderGithub, 'leaderGithubError', '');
+        }
+
+        const stack = document.querySelector('input[name="preferredStack"]:checked');
+        if (!stack) {
+          setFieldError(null, 'preferredStackError', 'Select your preferred debugging tech stack.');
+          valid = false;
+        } else {
+          setFieldError(null, 'preferredStackError', '');
         }
 
         return valid;
       }
 
-      // =======================================================================
-      // STEP 3 VALIDATION (TEAMMATE 2 REQUIRED & TEAMMATE 3 OPTIONAL)
-      // =======================================================================
-      function validateStep3(showErrors = true) {
+      function validateMemberBlock(prefix, label, leaderData, otherMemberData) {
         let valid = true;
+        const nameEl = dom[`${prefix}Name`];
+        const enrollEl = dom[`${prefix}Enrollment`];
+        const branchEl = dom[`${prefix}Branch`];
+        const yearEl = dom[`${prefix}Year`];
+        const phoneEl = dom[`${prefix}Whatsapp`];
+        const ghEl = dom[`${prefix}Github`];
 
-        const lEnroll = dom.leaderEnrollment.value.trim().toUpperCase();
-        const lGh = sanitizeGithubUsername(dom.leaderGithub.value).toLowerCase();
-
-        // --- TEAMMATE 2 (MANDATORY) ---
-        const m2Name = dom.m2Name.value.trim().replace(/\s+/g, ' ');
-        if (!m2Name || m2Name.length < 2) {
-          if (showErrors) showFieldError(dom.m2Name, dom.m2NameError, 'Teammate 2 full name is required.');
+        const name = sanitizeName(nameEl.value);
+        if (name.length < 2) {
+          setFieldError(nameEl, `${prefix}NameError`, `Enter ${label}'s full name.`);
           valid = false;
         } else {
-          showFieldError(dom.m2Name, dom.m2NameError, '');
+          setFieldError(nameEl, `${prefix}NameError`, '');
         }
 
-        const m2Enroll = dom.m2Enrollment.value.trim().toUpperCase().replace(/\s+/g, '');
-        if (dom.m2Enrollment.value !== m2Enroll) dom.m2Enrollment.value = m2Enroll;
-        if (!ENROLLMENT_REGEX.test(m2Enroll)) {
-          if (showErrors) showFieldError(dom.m2Enrollment, dom.m2EnrollmentError, 'Enter a valid Enrollment Number.');
+        const enroll = sanitizeEnrollment(enrollEl.value);
+        enrollEl.value = enroll;
+        if (!REGEX.enrollment.test(enroll)) {
+          setFieldError(enrollEl, `${prefix}EnrollmentError`, `Enter ${label}'s valid Enrollment Number.`);
           valid = false;
-        } else if (m2Enroll === lEnroll) {
-          if (showErrors) showFieldError(dom.m2Enrollment, dom.m2EnrollmentError, 'Teammate 2 Enrollment cannot match Team Leader.');
+        } else if (enroll === leaderData.enrollment || (otherMemberData && enroll === otherMemberData.enrollment)) {
+          setFieldError(enrollEl, `${prefix}EnrollmentError`, 'Duplicate enrollment number within the same squad.');
           valid = false;
         } else {
-          showFieldError(dom.m2Enrollment, dom.m2EnrollmentError, '');
+          setFieldError(enrollEl, `${prefix}EnrollmentError`, '');
         }
 
-        if (!dom.m2Branch.value) {
-          if (showErrors) showFieldError(dom.m2Branch, dom.m2BranchError, 'Select branch.');
+        if (!branchEl.value) {
+          setFieldError(branchEl, `${prefix}BranchError`, 'Select branch.');
           valid = false;
         } else {
-          showFieldError(dom.m2Branch, dom.m2BranchError, '');
+          setFieldError(branchEl, `${prefix}BranchError`, '');
         }
 
-        if (!dom.m2Year.value) {
-          if (showErrors) showFieldError(dom.m2Year, dom.m2YearError, 'Select year.');
+        if (!yearEl.value) {
+          setFieldError(yearEl, `${prefix}YearError`, 'Select year.');
           valid = false;
         } else {
-          showFieldError(dom.m2Year, dom.m2YearError, '');
+          setFieldError(yearEl, `${prefix}YearError`, '');
         }
 
-        const m2Phone = sanitizeIndianMobile(dom.m2Whatsapp.value);
-        if (dom.m2Whatsapp.value !== m2Phone) dom.m2Whatsapp.value = m2Phone;
-        if (!MOBILE_REGEX.test(m2Phone)) {
-          if (showErrors) showFieldError(dom.m2Whatsapp, dom.m2WhatsappError, 'Enter a valid 10-digit WhatsApp number.');
+        const phone = sanitizePhone(phoneEl.value);
+        phoneEl.value = phone;
+        if (!REGEX.phone.test(phone)) {
+          setFieldError(phoneEl, `${prefix}WhatsappError`, 'Enter a valid 10-digit WhatsApp number.');
+          valid = false;
+        } else if (phone === leaderData.whatsapp || (otherMemberData && phone === otherMemberData.whatsapp)) {
+          setFieldError(phoneEl, `${prefix}WhatsappError`, 'Duplicate WhatsApp number within the same squad.');
           valid = false;
         } else {
-          showFieldError(dom.m2Whatsapp, dom.m2WhatsappError, '');
+          setFieldError(phoneEl, `${prefix}WhatsappError`, '');
         }
 
-        const m2Gh = sanitizeGithubUsername(dom.m2Github.value);
-        if (dom.m2Github.value !== m2Gh) dom.m2Github.value = m2Gh;
-        if (!m2Gh || !GITHUB_USERNAME_REGEX.test(m2Gh)) {
-          if (showErrors) showFieldError(dom.m2Github, dom.m2GithubError, 'Enter a valid GitHub username.');
+        const gh = sanitizeGithub(ghEl.value);
+        ghEl.value = gh;
+        if (!REGEX.github.test(gh)) {
+          setFieldError(ghEl, `${prefix}GithubError`, 'Enter a valid GitHub username (not email).');
           valid = false;
-        } else if (m2Gh.toLowerCase() === lGh) {
-          if (showErrors) showFieldError(dom.m2Github, dom.m2GithubError, 'Teammate 2 GitHub username cannot match Team Leader.');
+        } else if (gh.toLowerCase() === leaderData.github.toLowerCase() || (otherMemberData && gh.toLowerCase() === otherMemberData.github.toLowerCase())) {
+          setFieldError(ghEl, `${prefix}GithubError`, 'Duplicate GitHub username within the same squad.');
           valid = false;
         } else {
-          showFieldError(dom.m2Github, dom.m2GithubError, '');
-        }
-
-        // --- TEAMMATE 3 (OPTIONAL — VALIDATE ALL 6 IF TOGGLED OPEN) ---
-        if (hasMember3) {
-          const m3Name = dom.m3Name.value.trim().replace(/\s+/g, ' ');
-          if (!m3Name || m3Name.length < 2) {
-            if (showErrors) showFieldError(dom.m3Name, dom.m3NameError, 'Teammate 3 full name is required (or collapse section).');
-            valid = false;
-          } else {
-            showFieldError(dom.m3Name, dom.m3NameError, '');
-          }
-
-          const m3Enroll = dom.m3Enrollment.value.trim().toUpperCase().replace(/\s+/g, '');
-          if (dom.m3Enrollment.value !== m3Enroll) dom.m3Enrollment.value = m3Enroll;
-          if (!ENROLLMENT_REGEX.test(m3Enroll)) {
-            if (showErrors) showFieldError(dom.m3Enrollment, dom.m3EnrollmentError, 'Enter a valid Enrollment Number.');
-            valid = false;
-          } else if (m3Enroll === lEnroll || m3Enroll === m2Enroll) {
-            if (showErrors) showFieldError(dom.m3Enrollment, dom.m3EnrollmentError, 'Enrollment ID already used in this squad.');
-            valid = false;
-          } else {
-            showFieldError(dom.m3Enrollment, dom.m3EnrollmentError, '');
-          }
-
-          if (!dom.m3Branch.value) {
-            if (showErrors) showFieldError(dom.m3Branch, dom.m3BranchError, 'Select branch.');
-            valid = false;
-          } else {
-            showFieldError(dom.m3Branch, dom.m3BranchError, '');
-          }
-
-          if (!dom.m3Year.value) {
-            if (showErrors) showFieldError(dom.m3Year, dom.m3YearError, 'Select year.');
-            valid = false;
-          } else {
-            showFieldError(dom.m3Year, dom.m3YearError, '');
-          }
-
-          const m3Phone = sanitizeIndianMobile(dom.m3Whatsapp.value);
-          if (dom.m3Whatsapp.value !== m3Phone) dom.m3Whatsapp.value = m3Phone;
-          if (!MOBILE_REGEX.test(m3Phone)) {
-            if (showErrors) showFieldError(dom.m3Whatsapp, dom.m3WhatsappError, 'Enter a valid 10-digit WhatsApp number.');
-            valid = false;
-          } else {
-            showFieldError(dom.m3Whatsapp, dom.m3WhatsappError, '');
-          }
-
-          const m3Gh = sanitizeGithubUsername(dom.m3Github.value);
-          if (dom.m3Github.value !== m3Gh) dom.m3Github.value = m3Gh;
-          if (!m3Gh || !GITHUB_USERNAME_REGEX.test(m3Gh)) {
-            if (showErrors) showFieldError(dom.m3Github, dom.m3GithubError, 'Enter a valid GitHub username.');
-            valid = false;
-          } else if (m3Gh.toLowerCase() === lGh || m3Gh.toLowerCase() === m2Gh.toLowerCase()) {
-            if (showErrors) showFieldError(dom.m3Github, dom.m3GithubError, 'GitHub username already listed in this squad.');
-            valid = false;
-          } else {
-            showFieldError(dom.m3Github, dom.m3GithubError, '');
-          }
+          setFieldError(ghEl, `${prefix}GithubError`, '');
         }
 
         return valid;
       }
 
-      // =======================================================================
-      // BUILD SANITIZED PAYLOAD + FIREBASE RTDB SEED PREVIEW
-      // =======================================================================
-      function getNextLocalTeamHelperIds() {
-        const nextIndex = getStoredSubmissions().length + 1;
-        const padded = String(nextIndex).padStart(2, '0');
-        return {
-          teamId: `team_${padded}`,
-          assignedRepo: `code-heist-team-${padded}`
+      function validateStep3() {
+        if (state.entryMode === 'solo') return true;
+
+        const leaderData = {
+          enrollment: sanitizeEnrollment(dom.leaderEnrollment.value),
+          whatsapp: sanitizePhone(dom.leaderWhatsapp.value),
+          github: sanitizeGithub(dom.leaderGithub.value)
         };
+
+        const m2Valid = validateMemberBlock('m2', 'Teammate 2', leaderData, null);
+        let m3Valid = true;
+
+        if (state.hasMember3) {
+          const m2Data = {
+            enrollment: sanitizeEnrollment(dom.m2Enrollment.value),
+            whatsapp: sanitizePhone(dom.m2Whatsapp.value),
+            github: sanitizeGithub(dom.m2Github.value)
+          };
+          m3Valid = validateMemberBlock('m3', 'Teammate 3', leaderData, m2Data);
+        }
+
+        return m2Valid && m3Valid;
       }
 
-      function buildSanitizedPayload(passId = 'PREVIEW-UNSUBMITTED') {
-        const avatar = parseAvatarPreference();
-        const helperIds = getNextLocalTeamHelperIds();
+      // =======================================================================
+      // STORAGE, PAYLOAD & SUBMISSION
+      // =======================================================================
+      function getStoredRegistrations() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : [];
+        } catch (err) {
+          return [];
+        }
+      }
 
-        const lPhone = sanitizeIndianMobile(dom.leaderWhatsapp.value);
-        const lGh = sanitizeGithubUsername(dom.leaderGithub.value);
+      function saveStoredRegistration(record) {
+        try {
+          const list = getStoredRegistrations();
+          list.push(record);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        } catch (err) {
+          // Ignore storage quota errors
+        }
+      }
 
-        const m2Phone = sanitizeIndianMobile(dom.m2Whatsapp.value);
-        const m2Gh = sanitizeGithubUsername(dom.m2Github.value);
+      function deriveSoloTag(name, github) {
+        const letters = (name || github || 'SOL')
+          .replace(/[^a-zA-Z0-9]/g, '')
+          .toUpperCase();
+        return (letters + 'SOL').slice(0, 3);
+      }
 
-        const m3Phone = hasMember3 ? sanitizeIndianMobile(dom.m3Whatsapp.value) : '';
-        const m3Gh = hasMember3 ? sanitizeGithubUsername(dom.m3Github.value) : '';
+      function buildPayload(passId) {
+        const isSolo = state.entryMode === 'solo';
+        const includeM3 = !isSolo && state.hasMember3;
+        const squadSize = isSolo ? 1 : includeM3 ? 3 : 2;
+        const stackEl = document.querySelector('input[name="preferredStack"]:checked');
 
-        const collaborators = [lGh, m2Gh, ...(hasMember3 && m3Gh ? [m3Gh] : [])].filter(Boolean);
+        const leaderName = sanitizeName(dom.leaderName.value);
+        const leaderGithub = sanitizeGithub(dom.leaderGithub.value);
+
+        const resolvedTeamName = isSolo
+          ? `Solo · ${leaderName}`.slice(0, 26)
+          : sanitizeName(dom.teamName.value);
+        const resolvedTeamTag = isSolo
+          ? deriveSoloTag(leaderName, leaderGithub)
+          : dom.teamTag.value.trim().toUpperCase();
 
         return {
           submitted_at: new Date().toISOString(),
           pass_id: passId,
-          teamId: helperIds.teamId,
-          assignedRepo: helperIds.assignedRepo,
-          team_name: dom.teamName.value.trim().replace(/\s+/g, ' ') || null,
-          team_tag: dom.teamTag.value.trim().toUpperCase() || null,
-          team_avatar_color: `${avatar.icon} ${avatar.label} (${avatar.hex})`,
-          preferred_stack: getRadioValue(dom.preferredStackRadios) || null,
-
-          leader_name: dom.leaderName.value.trim().replace(/\s+/g, ' ') || null,
-          leader_enrollment: dom.leaderEnrollment.value.trim().toUpperCase() || null,
-          leader_branch: dom.leaderBranch.value || null,
-          leader_year: dom.leaderYear.value || null,
-          leader_whatsapp: lPhone ? `+91${lPhone}` : null,
-          leader_email: dom.leaderEmail.value.trim().toLowerCase() || null,
-          leader_github: lGh || null,
-
-          member2_name: dom.m2Name.value.trim().replace(/\s+/g, ' ') || null,
-          member2_enrollment: dom.m2Enrollment.value.trim().toUpperCase() || null,
-          member2_branch: dom.m2Branch.value || null,
-          member2_year: dom.m2Year.value || null,
-          member2_whatsapp: m2Phone ? `+91${m2Phone}` : null,
-          member2_github: m2Gh || null,
-
-          member3_name: hasMember3 ? (dom.m3Name.value.trim().replace(/\s+/g, ' ') || null) : null,
-          member3_enrollment: hasMember3 ? (dom.m3Enrollment.value.trim().toUpperCase() || null) : null,
-          member3_branch: hasMember3 ? (dom.m3Branch.value || null) : null,
-          member3_year: hasMember3 ? (dom.m3Year.value || null) : null,
-          member3_whatsapp: hasMember3 && m3Phone ? `+91${m3Phone}` : null,
-          member3_github: hasMember3 ? (m3Gh || null) : null,
-
-          firebase_rtdb_seed: {
-            [`/teams/${helperIds.teamId}`]: {
-              name: dom.teamName.value.trim().replace(/\s+/g, ' ') || 'YOUR_TEAM',
-              tag: dom.teamTag.value.trim().toUpperCase() || 'TAG',
-              color: avatar.hex,
-              icon: avatar.icon,
-              repo: helperIds.assignedRepo,
-              collaborators: collaborators,
-              coins: 100,
-              checkpoint: 0
-            }
-          }
+          entry_mode: state.entryMode,
+          squad_size: squadSize,
+          team_name: resolvedTeamName,
+          team_tag: resolvedTeamTag,
+          team_avatar_color: isSolo ? 'Cyber Cyan|#38bdf8|🛰️' : dom.teamAvatarColor.value,
+          preferred_stack: stackEl ? stackEl.value : '',
+          leader_name: leaderName,
+          leader_enrollment: sanitizeEnrollment(dom.leaderEnrollment.value),
+          leader_branch: dom.leaderBranch.value,
+          leader_year: dom.leaderYear.value,
+          leader_whatsapp: sanitizePhone(dom.leaderWhatsapp.value),
+          leader_email: dom.leaderEmail.value.trim().toLowerCase(),
+          leader_github: leaderGithub,
+          member2_name: isSolo ? '' : sanitizeName(dom.m2Name.value),
+          member2_enrollment: isSolo ? '' : sanitizeEnrollment(dom.m2Enrollment.value),
+          member2_branch: isSolo ? '' : dom.m2Branch.value,
+          member2_year: isSolo ? '' : dom.m2Year.value,
+          member2_whatsapp: isSolo ? '' : sanitizePhone(dom.m2Whatsapp.value),
+          member2_github: isSolo ? '' : sanitizeGithub(dom.m2Github.value),
+          member3_name: includeM3 ? sanitizeName(dom.m3Name.value) : '',
+          member3_enrollment: includeM3 ? sanitizeEnrollment(dom.m3Enrollment.value) : '',
+          member3_branch: includeM3 ? dom.m3Branch.value : '',
+          member3_year: includeM3 ? dom.m3Year.value : '',
+          member3_whatsapp: includeM3 ? sanitizePhone(dom.m3Whatsapp.value) : '',
+          member3_github: includeM3 ? sanitizeGithub(dom.m3Github.value) : ''
         };
       }
 
-      // =======================================================================
-      // DUPLICATE GUARD & CREW PASS RENDERING
-      // =======================================================================
-      function checkDuplicateSquad(record) {
-        const existing = getStoredSubmissions();
-        for (const item of existing) {
-          if (item.team_name && item.team_name.toLowerCase() === record.team_name.toLowerCase()) {
-            return `Team Name "${record.team_name}" is already claimed (${item.pass_id}).`;
-          }
-          if (item.team_tag && item.team_tag === record.team_tag) {
-            return `3-Letter Callsign [${record.team_tag}] is already taken by "${item.team_name}".`;
-          }
-          if (item.leader_email === record.leader_email) {
-            return `Team Leader email (${record.leader_email}) is already registered under "${item.team_name}".`;
-          }
-          if (item.leader_enrollment === record.leader_enrollment) {
-            return `Enrollment ID (${record.leader_enrollment}) is already registered under "${item.team_name}".`;
-          }
-        }
-        return null;
-      }
+      function renderCrewPass(payload, serverMeta) {
+        state.lastPassId = payload.pass_id;
+        dom.crewPassIdText.textContent = payload.pass_id;
 
-      function generateHeistPassId() {
-        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-        let code = '';
-        for (let i = 0; i < 6; i++) {
-          code += chars.charAt(Math.floor(Math.random() * chars.length));
-        }
-        return `GDG-HEIST-${code}`;
-      }
-
-      function renderCrewPass(record, syncResult = { synced: false, reason: 'no_url' }) {
-        const finalTeamId = syncResult.teamId || record.teamId;
-        const finalRepo = syncResult.assignedRepo || record.assignedRepo;
-        record.teamId = finalTeamId;
-        record.assignedRepo = finalRepo;
-
-        dom.crewPassIdText.textContent = record.pass_id;
-
-        if (syncResult.synced) {
-          dom.sheetSyncStatusPill.textContent = 'SYNCED TO ARENA SERVER ✓';
-          dom.sheetSyncStatusPill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#34A853]/20 border border-[#34A853]/70 text-[#86efac] text-xs font-mono font-bold';
+        if (serverMeta && serverMeta.status === 'ok') {
+          dom.sheetSyncStatusPill.textContent = `SYNCED TO ARENA SERVER ✓ (${serverMeta.team_id || 'REGISTERED'})`;
+          dom.sheetSyncStatusPill.className = 'inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-[#34A853]/20 border border-[#34A853]/70 text-[#86efac] text-[11px] sm:text-xs font-mono font-bold';
         } else {
-          dom.sheetSyncStatusPill.textContent = 'PASS ISSUED · VENUE CHECK-IN READY';
-          dom.sheetSyncStatusPill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ffe875]/15 border border-[#ffe875]/50 text-[#ffe875] text-xs font-mono';
+          dom.sheetSyncStatusPill.textContent = 'QUEUED FOR ARENA SYNC ✓';
+          dom.sheetSyncStatusPill.className = 'inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-[#ffe875]/15 border border-[#ffe875]/60 text-[#ffe875] text-[11px] sm:text-xs font-mono font-bold';
         }
 
-        const ghList = [
-          `@${record.leader_github} (Lead)`,
-          `@${record.member2_github}`,
-          ...(record.member3_github ? [`@${record.member3_github}`] : [])
-        ].join(' · ');
-
-        const fields = [
-          ['Squad Name & Callsign', `[${record.team_tag}] ${record.team_name} · ${record.team_avatar_color}`, false],
-          ['Firebase Node & GitHub Repo', `${finalTeamId} → ${finalRepo}`, true],
-          ['Team Leader (Primary Contact)', `${record.leader_name} (${record.leader_enrollment}) · ${record.leader_branch} (${record.leader_year})`, false],
-          ['Leader WhatsApp & Email', `${record.leader_whatsapp} · ${record.leader_email}`, true],
-          ['Teammate 2', `${record.member2_name} (${record.member2_enrollment}) · ${record.member2_branch} (${record.member2_year}) · ${record.member2_whatsapp}`, false],
-          [
-            'Teammate 3',
-            record.member3_name
-              ? `${record.member3_name} (${record.member3_enrollment}) · ${record.member3_branch} (${record.member3_year}) · ${record.member3_whatsapp}`
-              : '2-Member Squad (No 3rd Teammate)',
-            false
-          ],
-          ['GitHub Repo Collaborators (push)', ghList, true],
-          ['Preferred Debugging Stack', record.preferred_stack, false]
+        const isSolo = payload.squad_size === 1;
+        const cards = [
+          {
+            label: isSolo ? 'OPERATIVE HANDLE' : 'TEAM / CALLSIGN',
+            value: `[${escapeHtml(payload.team_tag)}] ${escapeHtml(payload.team_name)}`
+          },
+          {
+            label: 'ENTRY FORMAT & BOUNTY',
+            value: `${isSolo ? 'Solo Entry (1 Member)' : `Team Entry (${payload.squad_size} Members)`} · +100 Hacker Coins`
+          },
+          {
+            label: isSolo ? 'SOLO OPERATIVE' : 'TEAM LEADER (LEAD)',
+            value: `${escapeHtml(payload.leader_name)} (${escapeHtml(payload.leader_enrollment)}) · @${escapeHtml(payload.leader_github)}`
+          },
+          {
+            label: 'DEBUGGING TECH STACK',
+            value: escapeHtml(payload.preferred_stack.split('(')[0].trim())
+          }
         ];
 
-        dom.crewPassDetailsGrid.innerHTML = fields
+        if (payload.squad_size >= 2) {
+          cards.push({
+            label: 'TEAMMATE 02',
+            value: `${escapeHtml(payload.member2_name)} (${escapeHtml(payload.member2_enrollment)}) · @${escapeHtml(payload.member2_github)}`
+          });
+        }
+
+        if (payload.squad_size === 3) {
+          cards.push({
+            label: 'TEAMMATE 03',
+            value: `${escapeHtml(payload.member3_name)} (${escapeHtml(payload.member3_enrollment)}) · @${escapeHtml(payload.member3_github)}`
+          });
+        }
+
+        if (serverMeta && serverMeta.assigned_repo) {
+          cards.push({
+            label: 'ASSIGNED ARENA REPO',
+            value: `${escapeHtml(serverMeta.team_id)} → ${escapeHtml(serverMeta.assigned_repo)}`
+          });
+        }
+
+        dom.crewPassDetailsGrid.innerHTML = cards
           .map(
-            ([label, value, isMono]) => `
-            <div class="p-3.5 rounded-lg bg-[#090314]/90 border border-white/10">
-              <span class="block text-[10px] font-mono uppercase tracking-wider text-[#ff4da6]">${escapeHtml(label)}</span>
-              <span class="block text-white font-medium mt-1 break-words ${isMono ? 'font-mono text-xs' : ''}">${escapeHtml(value)}</span>
-            </div>
-          `
+            (c) => `
+            <div class="p-3.5 rounded-lg bg-[#090314]/90 border border-white/15 space-y-1">
+              <span class="block text-[10px] font-mono uppercase tracking-widest text-[#ff4da6]">${c.label}</span>
+              <span class="block font-semibold text-white break-words">${c.value}</span>
+            </div>`
           )
           .join('');
 
-        dom.wizardProgressSection.classList.add('hidden');
         dom.form.classList.add('hidden');
+        dom.progressSection.classList.add('hidden');
         dom.crewPassSection.classList.remove('hidden');
         dom.crewPassSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
 
       // =======================================================================
-      // EVENT LISTENERS
+      // EVENT WIRING
       // =======================================================================
-      dom.step1NextBtn.addEventListener('click', () => {
-        if (validateStep1(true)) {
-          goToStep(2);
-          dom.wizardProgressSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      dom.entryModeRadios.forEach((radio) => {
+        radio.addEventListener('change', (e) => {
+          setEntryMode(e.target.value);
+        });
+      });
+
+      dom.teamName.addEventListener('input', updateArenaBadgePreview);
+      dom.teamTag.addEventListener('input', updateArenaBadgePreview);
+      dom.teamAvatarColor.addEventListener('change', updateArenaBadgePreview);
+
+      dom.leaderGithub.addEventListener('input', () => {
+        const clean = sanitizeGithub(dom.leaderGithub.value);
+        dom.leaderGithubPreview.textContent = clean ? `github.com/${clean}` : 'github.com/username';
+      });
+
+      dom.toggleMember3Btn.addEventListener('click', () => {
+        state.hasMember3 = !state.hasMember3;
+        if (state.hasMember3) {
+          dom.member3FieldsWrapper.classList.remove('hidden');
+          dom.toggleMember3Btn.textContent = '− Remove 3rd Teammate';
+          dom.toggleMember3Btn.setAttribute('aria-expanded', 'true');
         } else {
-          showToast('Complete Team Identity & Stack details first.');
+          dom.member3FieldsWrapper.classList.add('hidden');
+          dom.toggleMember3Btn.textContent = '+ Add 3rd Teammate';
+          dom.toggleMember3Btn.setAttribute('aria-expanded', 'false');
         }
       });
 
-      dom.step2BackBtn.addEventListener('click', () => {
-        goToStep(1);
+      dom.step1NextBtn.addEventListener('click', () => {
+        if (validateStep1()) {
+          goToStep(2);
+        } else {
+          showToast('Complete your Team Name and 3-Letter Callsign first.');
+        }
       });
+
+      dom.step2BackBtn.addEventListener('click', () => goToStep(1));
 
       dom.step2NextBtn.addEventListener('click', () => {
-        if (validateStep2(true)) {
+        if (validateStep2()) {
           goToStep(3);
-          dom.wizardProgressSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
         } else {
-          showToast('Complete all required Team Leader details first.');
+          showToast('Please fix the highlighted Team Leader fields.');
         }
       });
 
-      dom.step3BackBtn.addEventListener('click', () => {
-        goToStep(2);
-      });
+      dom.step3BackBtn.addEventListener('click', () => goToStep(2));
 
       dom.stepPills.forEach((pill) => {
         pill.addEventListener('click', () => {
-          const target = Number(pill.getAttribute('data-step-nav'));
+          const target = Number(pill.dataset.stepNav);
           if (target === 1) {
             goToStep(1);
           } else if (target === 2) {
-            if (validateStep1(true)) goToStep(2);
+            if (validateStep1()) goToStep(2);
             else showToast('Complete Step 1 first.');
-          } else if (target === 3) {
-            if (!validateStep1(true)) {
-              goToStep(1);
-              showToast('Complete Step 1 first.');
-            } else if (!validateStep2(true)) {
-              goToStep(2);
-              showToast('Complete Step 2 first.');
-            } else {
-              goToStep(3);
-            }
+          } else if (target === 3 && state.entryMode === 'squad') {
+            if (validateStep1() && validateStep2()) goToStep(3);
+            else showToast('Complete Steps 1 & 2 first.');
           }
         });
       });
 
-      // Step 1 Live Listeners
-      [dom.teamName, dom.teamTag].forEach((el) => {
-        el.addEventListener('input', () => {
-          validateStep1(false);
-        });
-      });
-
-      dom.teamAvatarColor.addEventListener('change', () => {
-        updateMapBadgePreview();
-      });
-
-      dom.preferredStackRadios.forEach((r) => {
-        r.addEventListener('change', () => {
-          validateStep1(false);
-        });
-      });
-
-      // Step 2 Live Listeners
-      [
-        dom.leaderName,
-        dom.leaderEnrollment,
-        dom.leaderWhatsapp,
-        dom.leaderEmail,
-        dom.leaderGithub
-      ].forEach((el) => {
-        el.addEventListener('input', () => {
-          validateStep2(false);
-        });
-      });
-
-      [dom.leaderBranch, dom.leaderYear].forEach((el) => {
-        el.addEventListener('change', () => {
-          validateStep2(false);
-        });
-      });
-
-      // Step 3 Live Listeners & Teammate 3 Toggle
-      dom.toggleMember3Btn.addEventListener('click', () => {
-        hasMember3 = !hasMember3;
-        dom.member3FieldsWrapper.classList.toggle('hidden', !hasMember3);
-        dom.toggleMember3Btn.setAttribute('aria-expanded', String(hasMember3));
-        dom.toggleMember3Btn.textContent = hasMember3 ? '− Remove 3rd Teammate' : '+ Add 3rd Teammate';
-      });
-
-      [
-        dom.m2Name,
-        dom.m2Enrollment,
-        dom.m2Whatsapp,
-        dom.m2Github,
-        dom.m3Name,
-        dom.m3Enrollment,
-        dom.m3Whatsapp,
-        dom.m3Github
-      ].forEach((el) => {
-        el.addEventListener('input', () => {
-          validateStep3(false);
-        });
-      });
-
-      [dom.m2Branch, dom.m2Year, dom.m3Branch, dom.m3Year].forEach((el) => {
-        el.addEventListener('change', () => {
-          validateStep3(false);
-        });
-      });
-
-      // Final Form Submission
-      dom.form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        dom.duplicateWarningBanner.classList.add('hidden');
-
-        if (!validateStep1(true)) {
-          goToStep(1);
-          showToast('Please fix errors in Step 1.');
-          return;
-        }
-        if (!validateStep2(true)) {
-          goToStep(2);
-          showToast('Please fix errors in Step 2.');
-          return;
-        }
-        if (!validateStep3(true)) {
-          showToast('Please complete all required teammate fields.');
-          return;
-        }
-
-        const passId = generateHeistPassId();
-        const record = buildSanitizedPayload(passId);
-
-        const dupMsg = checkDuplicateSquad(record);
-        if (dupMsg) {
-          dom.duplicateWarningText.textContent = dupMsg;
-          dom.duplicateWarningBanner.classList.remove('hidden');
-          dom.duplicateWarningBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          return;
-        }
-
-        dom.submitRegBtn.disabled = true;
-        dom.submitBtnLabel.textContent = GOOGLE_SHEET_WEBHOOK_URL.trim()
-          ? 'REGISTERING SQUAD...'
-          : 'ISSUING CREW PASS...';
-
-        const syncResult = await syncRecordToGoogleSheet(record);
-
-        dom.submitRegBtn.disabled = false;
-        dom.submitBtnLabel.textContent = 'LOCK IN SQUAD REGISTRATION';
-
-        if (syncResult.reason === 'duplicate') {
-          dom.duplicateWarningText.textContent = `This squad name, callsign, or Team Leader is already registered.`;
-          dom.duplicateWarningBanner.classList.remove('hidden');
-          dom.duplicateWarningBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          return;
-        }
-
-        saveSubmission(record);
-        renderCrewPass(record, syncResult);
-        showToast('Squad Registered! Crew Pass & +100 Starting Hacker Coins Unlocked.');
-      });
-
-      // Crew Pass Actions
       dom.copyCrewPassIdBtn.addEventListener('click', () => {
-        copyToClipboard(dom.crewPassIdText.textContent, 'Crew Pass ID copied to clipboard!');
+        if (!state.lastPassId) return;
+        copyTextSafe(state.lastPassId);
+        showToast(`Copied ${state.lastPassId} to clipboard!`);
       });
 
       dom.printCrewPassBtn.addEventListener('click', () => {
@@ -2323,30 +2092,113 @@
 
       dom.registerAnotherBtn.addEventListener('click', () => {
         dom.form.reset();
-        hasMember3 = false;
+        state.hasMember3 = false;
         dom.member3FieldsWrapper.classList.add('hidden');
-        dom.toggleMember3Btn.setAttribute('aria-expanded', 'false');
         dom.toggleMember3Btn.textContent = '+ Add 3rd Teammate';
-        document.querySelectorAll('.heist-input').forEach((el) => {
-          el.style.borderColor = '';
-        });
-        dom.leaderWhatsappTag.textContent = '10 DIGITS';
-        dom.leaderWhatsappTag.className = 'text-[11px] font-mono text-slate-400';
-        dom.leaderGithubPreview.textContent = 'github.com/username';
-        dom.duplicateWarningBanner.classList.add('hidden');
+        dom.toggleMember3Btn.setAttribute('aria-expanded', 'false');
+        dom.duplicateBanner.classList.add('hidden');
+        dom.soloDuplicateBanner.classList.add('hidden');
+        setEntryMode('solo');
+        updateArenaBadgePreview();
         dom.crewPassSection.classList.add('hidden');
-        dom.wizardProgressSection.classList.remove('hidden');
+        dom.progressSection.classList.remove('hidden');
         dom.form.classList.remove('hidden');
-        updateMapBadgePreview();
         goToStep(1);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
       });
 
-      // =======================================================================
-      // INITIALIZATION
-      // =======================================================================
-      updateMapBadgePreview();
-      goToStep(1);
+      dom.form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        dom.duplicateBanner.classList.add('hidden');
+        dom.soloDuplicateBanner.classList.add('hidden');
+
+        if (!validateStep1()) {
+          goToStep(1);
+          showToast('Please complete Step 1.');
+          return;
+        }
+        if (!validateStep2()) {
+          goToStep(2);
+          showToast('Please fill all required fields.');
+          return;
+        }
+        if (state.entryMode === 'squad' && !validateStep3()) {
+          showToast('Please complete all required teammate fields.');
+          return;
+        }
+
+        const isSolo = state.entryMode === 'solo';
+        const activeDupBanner = isSolo ? dom.soloDuplicateBanner : dom.duplicateBanner;
+        const activeDupText = isSolo ? dom.soloDuplicateText : dom.duplicateText;
+
+        const randomCode = Math.floor(100000 + Math.random() * 900000);
+        const passId = `GDG-HEIST-${randomCode}`;
+        const payload = buildPayload(passId);
+
+        // Local duplicate check
+        const existing = getStoredRegistrations();
+        const localDup = existing.find(
+          (r) =>
+            (!isSolo && (r.team_name || '').toLowerCase() === payload.team_name.toLowerCase()) ||
+            (!isSolo && (r.team_tag || '').toUpperCase() === payload.team_tag.toUpperCase()) ||
+            (r.leader_enrollment || '').toUpperCase() === payload.leader_enrollment.toUpperCase() ||
+            (r.leader_email || '').toLowerCase() === payload.leader_email.toLowerCase()
+        );
+
+        if (localDup) {
+          activeDupText.textContent = `A registration already exists on this browser for ${localDup.leader_name} (${localDup.leader_enrollment}) · Pass ID: ${localDup.pass_id}.`;
+          activeDupBanner.classList.remove('hidden');
+          showToast('Duplicate registration blocked.');
+          return;
+        }
+
+        const activeBtn = isSolo ? dom.soloSubmitBtn : dom.squadSubmitBtn;
+        const activeLabel = isSolo ? dom.soloSubmitBtnLabel : dom.squadSubmitBtnLabel;
+        const prevBtnLabel = activeLabel.textContent;
+
+        activeBtn.disabled = true;
+        activeLabel.textContent = 'PROVISIONING ARENA PASS...';
+
+        let serverMeta = null;
+        try {
+          if (GOOGLE_SHEET_WEBHOOK_URL) {
+            const res = await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(payload)
+            });
+            const json = await res.json();
+            if (json && json.status === 'duplicate') {
+              activeDupText.textContent =
+                'This Team Name, Callsign, Enrollment Number, or Email is already registered on the Arena Server.';
+              activeDupBanner.classList.remove('hidden');
+              activeBtn.disabled = false;
+              activeLabel.textContent = prevBtnLabel;
+              showToast('Duplicate entry rejected by server.');
+              return;
+            }
+            if (json && json.status === 'closed') {
+              activeDupText.textContent = 'Registration cap has been reached for The Code Heist.';
+              activeDupBanner.classList.remove('hidden');
+              activeBtn.disabled = false;
+              activeLabel.textContent = prevBtnLabel;
+              return;
+            }
+            serverMeta = json;
+          }
+        } catch (err) {
+          serverMeta = null;
+        }
+
+        saveStoredRegistration(payload);
+        activeBtn.disabled = false;
+        activeLabel.textContent = prevBtnLabel;
+        renderCrewPass(payload, serverMeta);
+        showToast('Registration locked in! +100 Hacker Coins unlocked.');
+      });
+
+      // Initialize default clean state (Solo Entry selected -> clean 2-step flow)
+      setEntryMode('solo');
+      updateArenaBadgePreview();
     })();
   </script>
 </body>
